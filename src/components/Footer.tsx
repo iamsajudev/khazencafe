@@ -1,0 +1,268 @@
+"use client";
+
+import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  CheckCircle2,
+  Send,
+} from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const QUICK_LINKS = [
+  { label: "About Us", href: "/about" },
+  { label: "Our Menu", href: "/menu" },
+  { label: "Latest Blog", href: "/blog" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const SUPPORT_LINKS = [
+  { label: "FAQ", href: "/faq" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Track Order", href: "/tracking" },
+];
+
+const CONTACT_ITEMS = [
+  { icon: MapPin, text: "123 Coffee Street, NY", href: "https://maps.google.com" },
+  { icon: Phone, text: "(208) 555-0112", href: "tel:+12085550112" },
+  { icon: Mail, text: "hello@khazencafe.com", href: "mailto:hello@khazencafe.com" },
+];
+
+const SOCIAL_LINKS = [
+  { name: "Facebook", icon: Facebook, href: "https://facebook.com" },
+  { name: "Instagram", icon: Instagram, href: "https://instagram.com" },
+  { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
+];
+
+export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState("");
+
+  useGSAP(
+    () => {
+      // Staggered entrance for footer columns on scroll
+      gsap.from(".footer-col", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: "top 90%",
+          once: true,
+        },
+      });
+
+      // Subtle floating motion on ambient glow (গোল্ডেন গ্লো)
+      gsap.to(".footer-glow", {
+        scale: 1.15,
+        opacity: 0.8,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    },
+    { scope: footerRef }
+  );
+
+  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = email.trim();
+
+    if (!trimmed || !trimmed.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    setError("");
+    setSubscribed(true);
+    setEmail("");
+  };
+
+  return (
+    <footer
+      ref={footerRef}
+      className="relative bg-[#0a0a0a] text-stone-300 border-t border-white/10 overflow-hidden font-sans"
+    >
+      {/* গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
+      <div
+        aria-hidden="true"
+        className="footer-glow pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full bg-[#c8a951]/10 blur-[100px]"
+      />
+
+      <div className="relative max-w-[1400px] mx-auto px-6 md:px-8 pt-20 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16">
+          
+          {/* Brand & Contact */}
+          <div className="footer-col lg:col-span-4 space-y-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-2xl font-black tracking-tight text-white group"
+            >
+              <span className="text-[#c8a951] text-3xl transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                ✧
+              </span>
+              <span>
+                Khazen Cafe<span className="text-[#c8a951]">.</span>
+              </span>
+            </Link>
+
+            <p className="text-[15px] text-stone-400 leading-relaxed max-w-sm font-light">
+              Experience the best coffee and pastries in town. Freshly brewed, baked with love every single day. Crafted for those who appreciate the finer things.
+            </p>
+
+            <ul className="space-y-4 text-sm pt-2">
+              {CONTACT_ITEMS.map(({ icon: Icon, text, href }) => (
+                <li key={text}>
+                  <a
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group inline-flex items-center gap-4 text-stone-300 hover:text-white transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#c8a951] group-hover:bg-[#c8a951] group-hover:text-black group-hover:border-[#c8a951] transition-all duration-300">
+                      <Icon size={16} />
+                    </span>
+                    <span className="tracking-wide">{text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Quick Links */}
+          <div className="footer-col lg:col-span-2">
+            <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
+              Quick Links
+            </h3>
+            <ul className="space-y-3.5 text-[15px]">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#c8a951] transition-colors"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">
+                      {link.label}
+                    </span>
+                    <ArrowUpRight
+                      size={14}
+                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#c8a951] transition-all duration-300"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div className="footer-col lg:col-span-2">
+            <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
+              Support
+            </h3>
+            <ul className="space-y-3.5 text-[15px]">
+              {SUPPORT_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#c8a951] transition-colors"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">
+                      {link.label}
+                    </span>
+                    <ArrowUpRight
+                      size={14}
+                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#c8a951] transition-all duration-300"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Newsletter & Socials */}
+          <div className="footer-col lg:col-span-4 space-y-5">
+            <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase">
+              Newsletter
+            </h3>
+            <p className="text-[15px] text-stone-400 leading-relaxed font-light">
+              Subscribe to get fresh roast alerts, seasonal bakes, and member offers directly to your inbox.
+            </p>
+
+            <form onSubmit={handleSubscribe} noValidate className="space-y-3">
+              <div className="flex items-center p-1.5 rounded-none bg-white/5 border border-white/10 focus-within:border-[#c8a951] transition-colors duration-300">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError("");
+                    if (subscribed) setSubscribed(false);
+                  }}
+                  placeholder="Your email address"
+                  aria-label="Your email address"
+                  className="w-full bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-stone-500 outline-none"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c8a951] hover:bg-white text-black text-sm font-bold uppercase tracking-wider shrink-0 transition-all duration-300 cursor-pointer"
+                >
+                  <span>Subscribe</span>
+                  <Send size={14} />
+                </button>
+              </div>
+
+              {error && <p className="text-xs text-rose-400 pl-1">{error}</p>}
+              {subscribed && (
+                <p className="inline-flex items-center gap-1.5 text-xs text-[#c8a951] pl-1 font-medium">
+                  <CheckCircle2 size={14} />
+                  <span>Welcome to the Khazen Cafe circle!</span>
+                </p>
+              )}
+            </form>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 pt-3">
+              {SOCIAL_LINKS.map(({ name, icon: Icon, href }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-stone-300 hover:-translate-y-1 active:scale-95 hover:bg-[#c8a951] hover:border-[#c8a951] hover:text-black transition-all duration-300"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 tracking-wide">
+          <p>&copy; {new Date().getFullYear()} Khazen Cafe. All rights reserved.</p>
+          <p className="text-stone-500">
+            Crafted with <span className="text-[#c8a951]">♥</span> for coffee lovers
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
