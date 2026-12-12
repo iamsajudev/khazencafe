@@ -1,1 +1,58 @@
 @import "tailwindcss";
+
+/* ===== Print Styles ===== */
+@media print {
+
+    /* ১. পুরো বডির সবকিছু লুকিয়ে ফেলুন */
+    body * {
+        visibility: hidden;
+    }
+
+    /* ২. শুধুমাত্র ইনভয়েস এরিয়াটি দৃশ্যমান করুন */
+    #print-invoice-area,
+    #print-invoice-area * {
+        visibility: visible;
+    }
+
+    /* ৩. ইনভয়েসটিকে একদম পেজের উপরে বসান এবং সাইজ ঠিক করুন */
+    #print-invoice-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        /* ফাঁকা জায়গা কমানোর জন্য */
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12px;
+        /* ফন্ট সাইজ ছোট করা হলো যাতে এক পেজে ধরে */
+        line-height: 1.4;
+    }
+
+    /* ৪. বাটন ও অপ্রয়োজনীয় জিনিস লুকান */
+    .no-print,
+    button,
+    .print\:hidden {
+        display: none !important;
+    }
+
+    /* ৫. ইনভয়েসের ভেতরের বর্ডার ও শ্যাডো সরান */
+    #print-invoice-area .border,
+    #print-invoice-area .shadow-2xl {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* ৬. পেজ সেটিংস (মার্জিন কমানো) */
+    @page {
+        size: A4;
+        margin: 0.5cm;
+    }
+
+    /* ৭. টেবিলের সারি যাতে ভেঙে না যায় */
+    tr {
+        page-break-inside: avoid;
+    }
+}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function AuthLayout({
@@ -18,10 +19,15 @@ export default function AuthLayout({
 
                 {/* ইমেজের ওপর লোগো ও টেক্সট */}
                 <div className="relative z-10 p-12 flex flex-col justify-between h-full">
-                    <Link href="/" className="flex items-center gap-2 group w-max">
-                        <div className="text-2xl font-black text-white flex items-center tracking-tight">
-                            <span className="text-[#c8a951] mr-1 group-hover:rotate-12 transition-transform duration-300">✧</span>
-                            Khazen Cafe<span className="text-[#c8a951]">.</span>
+                    <Link href="/" className="flex items-center z-50 relative group">
+                        <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[100px] flex justify-start items-center transition-transform duration-300 group-hover:scale-105">
+                            <Image
+                                src="/KhazenCaffeLogo.png"
+                                alt="Khazen Cafe Logo"
+                                fill
+                                priority
+                                className="object-contain object-left origin-left"
+                            />
                         </div>
                     </Link>
                     <div>

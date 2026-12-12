@@ -1,18 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle } from "lucide-react";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export default function LoginComponent() {
+    const router = useRouter();
+    const { login } = useAuthStore();
+
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
+    const submitIntent = useRef(false);
+    const isSubmitting = useRef(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    // ফর্ম স্টেট
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!submitIntent.current || isSubmitting.current) {
+            submitIntent.current = false;
+            return;
+        }
+        submitIntent.current = false;
+
+        isSubmitting.current = true;
         setIsLoading(true);
-        // এখানে API কল হবে
-        setTimeout(() => setIsLoading(false), 1500);
+        setError("");
+
+        try {
+            // সরাসরি ব্যাকএন্ডের বদলে আমাদের নিজের Next.js API-তে কল করুন
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Invalid credentials");
+            }
+
+            // স্টোরে শুধু ইউজারের ডাটা সেভ করুন (টোকেন সেভ করবেন না)
+            login(data.user);
+
+            router.push('/');
+            router.refresh();
+
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "An unexpected error occurred.");
+        } finally {
+            isSubmitting.current = false;
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -25,7 +70,7 @@ export default function LoginComponent() {
 
             {/* সোশ্যাল লগইন */}
             <div className="grid grid-cols-2 gap-4 mb-8">
-                <button className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
+                <button type="button" className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                         <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -34,7 +79,7 @@ export default function LoginComponent() {
                     </svg>
                     Google
                 </button>
-                <button className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
+                <button type="button" className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     </svg>
@@ -51,13 +96,34 @@ export default function LoginComponent() {
                 </div>
             </div>
 
+            {/* এরর মেসেজ */}
+            {error && (
+                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3">
+                    <AlertCircle size={18} className="text-red-400 shrink-0 mt-0.5" />
+                    <p className="text-sm text-red-400">{error}</p>
+                </div>
+            )}
+
             {/* ফর্ম */}
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form
+                onSubmit={handleSubmit}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter" && e.nativeEvent.isTrusted) {
+                        submitIntent.current = true;
+                    }
+                }}
+                onInvalidCapture={() => {
+                    submitIntent.current = false;
+                }}
+                className="space-y-5"
+            >
                 <div className="relative">
                     <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
                     <input
                         type="email"
                         required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="Email Address"
                         className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
                     />
@@ -68,6 +134,8 @@ export default function LoginComponent() {
                     <input
                         type={showPassword ? "text" : "password"}
                         required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         placeholder="Password"
                         className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
                     />
@@ -89,8 +157,11 @@ export default function LoginComponent() {
 
                 <button
                     type="submit"
+                    onClick={(e) => {
+                        submitIntent.current = e.nativeEvent.isTrusted;
+                    }}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70"
+                    className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                     {isLoading ? "Signing In..." : "Sign In"}
                     {!isLoading && <ArrowRight size={18} />}

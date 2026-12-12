@@ -6,12 +6,23 @@ import { ReactLenis } from "lenis/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = {
+  title: "Khazen Cafe | Premium Coffee & Pastries",
+  description: "Experience the best coffee in town.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ReactLenis root>{children}</ReactLenis>
+          <ReactLenis root>
+            {children}
+          </ReactLenis>
         </ThemeProvider>
       </body>
     </html>

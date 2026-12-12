@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Send,
 } from "lucide-react";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -107,47 +108,49 @@ export default function Footer() {
       />
 
       <div className="relative max-w-[1400px] mx-auto px-6 md:px-8 pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16">
-          
-          {/* Brand & Contact */}
-          <div className="footer-col lg:col-span-4 space-y-6">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 text-2xl font-black tracking-tight text-white group"
-            >
-              <span className="text-[#c8a951] text-3xl transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
-                ✧
-              </span>
-              <span>
-                Khazen Cafe<span className="text-[#c8a951]">.</span>
-              </span>
-            </Link>
 
-            <p className="text-[15px] text-stone-400 leading-relaxed max-w-sm font-light">
-              Experience the best coffee and pastries in town. Freshly brewed, baked with love every single day. Crafted for those who appreciate the finer things.
-            </p>
+        {/* --- নতুন সেকশন: লোগো এবং কন্টাক্ট (সেন্টার করা) --- */}
+        <div className="footer-col flex flex-col items-center justify-center text-center border-b border-white/10 pb-12 mb-12 space-y-6">
+          <Link href="/" className="flex items-center justify-center relative group">
+            <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[180px] flex justify-center items-center transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/KhazenCaffeLogo.png"
+                alt="Khazen Cafe Logo"
+                fill
+                priority
+                className="object-contain" // সেন্টারে রাখার জন্য object-contain
+              />
+            </div>
+          </Link>
 
-            <ul className="space-y-4 text-sm pt-2">
-              {CONTACT_ITEMS.map(({ icon: Icon, text, href }) => (
-                <li key={text}>
-                  <a
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-4 text-stone-300 hover:text-white transition-colors"
-                  >
-                    <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#c8a951] group-hover:bg-[#c8a951] group-hover:text-black group-hover:border-[#c8a951] transition-all duration-300">
-                      <Icon size={16} />
-                    </span>
-                    <span className="tracking-wide">{text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <p className="text-[15px] text-stone-400 leading-relaxed max-w-xl font-light">
+            Experience the best coffee and pastries in town. Freshly brewed, baked with love every single day. Crafted for those who appreciate the finer things.
+          </p>
+
+          {/* কন্টাক্ট আইটেম রো (সেন্টার করা) */}
+          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 pt-4">
+            {CONTACT_ITEMS.map(({ icon: Icon, text, href }) => (
+              <a
+                key={text}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="group flex items-center gap-3 text-stone-300 hover:text-[#c8a951] transition-colors"
+              >
+                <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#c8a951] group-hover:bg-[#c8a951] group-hover:text-black group-hover:border-[#c8a951] transition-all duration-300">
+                  <Icon size={16} />
+                </span>
+                <span className="tracking-wide text-sm">{text}</span>
+              </a>
+            ))}
           </div>
+        </div>
+
+        {/* --- মূল ফুটার লিংকসমূহ --- */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16">
 
           {/* Quick Links */}
-          <div className="footer-col lg:col-span-2">
+          <div className="footer-col text-center md:text-left">
             <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
               Quick Links
             </h3>
@@ -172,7 +175,7 @@ export default function Footer() {
           </div>
 
           {/* Support */}
-          <div className="footer-col lg:col-span-2">
+          <div className="footer-col text-center md:text-left">
             <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
               Support
             </h3>
@@ -197,7 +200,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter & Socials */}
-          <div className="footer-col lg:col-span-4 space-y-5">
+          <div className="footer-col text-center md:text-left space-y-5">
             <h3 className="text-white font-bold text-sm tracking-[0.2em] uppercase">
               Newsletter
             </h3>
@@ -228,7 +231,7 @@ export default function Footer() {
                 </button>
               </div>
 
-              {error && <p className="text-xs text-rose-400 pl-1">{error}</p>}
+              {error && <p className="text-xs text-rose-400 pl-1 text-left">{error}</p>}
               {subscribed && (
                 <p className="inline-flex items-center gap-1.5 text-xs text-[#c8a951] pl-1 font-medium">
                   <CheckCircle2 size={14} />
@@ -238,7 +241,7 @@ export default function Footer() {
             </form>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-3">
+            <div className="flex items-center justify-center md:justify-start gap-3 pt-3">
               {SOCIAL_LINKS.map(({ name, icon: Icon, href }) => (
                 <a
                   key={name}

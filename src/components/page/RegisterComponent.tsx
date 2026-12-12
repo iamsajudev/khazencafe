@@ -1,31 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { User, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { User, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
+import { apiFetch } from "@/lib/api";
 
 export default function RegisterComponent() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
+  const submitIntent = useRef(false);
+  const isSubmitting = useRef(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    password_confirmation: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // এখানে API কল হবে
-    setTimeout(() => setIsLoading(false), 1500);
+    setError("");
+    setIsSuccess(false);
+
+    if (formData.password !== formData.password_confirmation) {
+      setError("Passwords do not match.");
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      // Next.js API রুটে POST রিকোয়েস্ট
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to create account.");
+      }
+
+      setIsSuccess(true);
+      setTimeout(() => {
+        router.push('/login');
+      }, 2000);
+
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  if (isSuccess) {
+    return (
+      <div className="w-full text-center py-12">
+        <div className="w-20 h-20 rounded-full bg-green-500/10 border-2 border-green-500/20 flex items-center justify-center mx-auto mb-6">
+          <CheckCircle2 size={40} className="text-green-500" />
+        </div>
+        <h2 className="text-3xl font-black text-white mb-3">Account Created!</h2>
+        <p className="text-stone-400 mb-8">Your account has been created successfully. Redirecting to login...</p>
+        <div className="w-8 h-8 border-4 border-[#c8a951] border-t-transparent rounded-full animate-spin mx-auto"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">
-      {/* হেডার */}
       <div className="mb-8 text-center lg:text-left">
         <h2 className="text-3xl md:text-4xl font-black text-white mb-2">Create an Account</h2>
         <p className="text-stone-400 text-sm">Join us to order your favorite coffee and pastries.</p>
       </div>
 
-      {/* সোশ্যাল লগইন */}
       <div className="grid grid-cols-2 gap-4 mb-8">
-        <button className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
+        <button type="button" className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -34,7 +96,7 @@ export default function RegisterComponent() {
           </svg>
           Google
         </button>
-        <button className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
+        <button type="button" className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors text-white text-sm font-medium">
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
           </svg>
@@ -51,13 +113,33 @@ export default function RegisterComponent() {
         </div>
       </div>
 
-      {/* ফর্ম */}
-      <form onSubmit={handleSubmit} className="space-y-5">
+      {error && (
+        <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3">
+          <AlertCircle size={18} className="text-red-400 shrink-0 mt-0.5" />
+          <p className="text-sm text-red-400">{error}</p>
+        </div>
+      )}
+
+      <form
+        onSubmit={handleSubmit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.nativeEvent.isTrusted) {
+            submitIntent.current = true;
+          }
+        }}
+        onInvalidCapture={() => {
+          submitIntent.current = false;
+        }}
+        className="space-y-5"
+      >
         <div className="relative">
           <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
           <input
             type="text"
+            name="name"
             required
+            value={formData.name}
+            onChange={handleInputChange}
             placeholder="Full Name"
             className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
           />
@@ -67,7 +149,10 @@ export default function RegisterComponent() {
           <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
           <input
             type="email"
+            name="email"
             required
+            value={formData.email}
+            onChange={handleInputChange}
             placeholder="Email Address"
             className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
           />
@@ -77,7 +162,10 @@ export default function RegisterComponent() {
           <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
           <input
             type={showPassword ? "text" : "password"}
+            name="password"
             required
+            value={formData.password}
+            onChange={handleInputChange}
             placeholder="Password"
             className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
           />
@@ -90,17 +178,32 @@ export default function RegisterComponent() {
           </button>
         </div>
 
+        <div className="relative">
+          <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+          <input
+            type={showPassword ? "text" : "password"}
+            name="password_confirmation"
+            required
+            value={formData.password_confirmation}
+            onChange={handleInputChange}
+            placeholder="Confirm Password"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+          />
+        </div>
+
         <button
           type="submit"
+          onClick={(e) => {
+            submitIntent.current = e.nativeEvent.isTrusted;
+          }}
           disabled={isLoading}
-          className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70"
+          className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? "Creating Account..." : "Create Account"}
           {!isLoading && <ArrowRight size={18} />}
         </button>
       </form>
 
-      {/* ফুটার লিংক */}
       <p className="text-center text-sm text-stone-400 mt-8">
         Already have an account?{" "}
         <Link href="/login" className="text-[#c8a951] font-bold hover:underline">
