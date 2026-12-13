@@ -118,13 +118,14 @@ const FilterSidebar = ({
 }: FilterSidebarProps) => (
   <div className="space-y-8">
     <div className="flex items-center justify-between">
-      <h3 className="text-white font-black text-lg uppercase tracking-wider">
+      <h3 className="text-stone-900 dark:text-white font-black text-lg uppercase tracking-wider">
         Filters
       </h3>
       <button
         type="button"
+        data-no-loader
         onClick={clearFilters}
-        className="text-xs text-[#ce893b] hover:underline cursor-pointer"
+        className="text-xs font-semibold text-[#b87328] dark:text-[#ce893b] hover:underline cursor-pointer"
       >
         Clear All
       </button>
@@ -132,7 +133,7 @@ const FilterSidebar = ({
 
     {/* ক্যাটাগরি */}
     <div>
-      <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-white/10 pb-2">
+      <h4 className="text-stone-900 dark:text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-stone-200 dark:border-white/10 pb-2">
         Category
       </h4>
       <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
@@ -146,8 +147,8 @@ const FilterSidebar = ({
           />
           <span
             className={`text-sm ${selectedCategory === null
-                ? "text-[#ce893b] font-bold"
-                : "text-stone-400 group-hover:text-white"
+              ? "text-[#b87328] dark:text-[#ce893b] font-bold"
+              : "text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white"
               }`}
           >
             All Categories
@@ -167,8 +168,8 @@ const FilterSidebar = ({
             />
             <span
               className={`text-sm ${selectedCategory === cat.id
-                  ? "text-[#ce893b] font-bold"
-                  : "text-stone-400 group-hover:text-white"
+                ? "text-[#b87328] dark:text-[#ce893b] font-bold"
+                : "text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white"
                 }`}
             >
               {cat.name}
@@ -181,7 +182,7 @@ const FilterSidebar = ({
     {/* ব্র্যান্ড */}
     {brands.length > 0 && (
       <div>
-        <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-white/10 pb-2">
+        <h4 className="text-stone-900 dark:text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-stone-200 dark:border-white/10 pb-2">
           Brand
         </h4>
         <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
@@ -195,8 +196,8 @@ const FilterSidebar = ({
             />
             <span
               className={`text-sm ${selectedBrand === null
-                  ? "text-[#ce893b] font-bold"
-                  : "text-stone-400 group-hover:text-white"
+                ? "text-[#b87328] dark:text-[#ce893b] font-bold"
+                : "text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white"
                 }`}
             >
               All Brands
@@ -216,8 +217,8 @@ const FilterSidebar = ({
               />
               <span
                 className={`text-sm ${selectedBrand === brand.id
-                    ? "text-[#ce893b] font-bold"
-                    : "text-stone-400 group-hover:text-white"
+                  ? "text-[#b87328] dark:text-[#ce893b] font-bold"
+                  : "text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white"
                   }`}
               >
                 {brand.name}
@@ -230,7 +231,7 @@ const FilterSidebar = ({
 
     {/* প্রাইস */}
     <div>
-      <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-white/10 pb-2">
+      <h4 className="text-stone-900 dark:text-white font-bold text-sm uppercase tracking-wider mb-3 border-b border-stone-200 dark:border-white/10 pb-2">
         Price Range
       </h4>
       <div className="space-y-3">
@@ -246,9 +247,10 @@ const FilterSidebar = ({
               })
             }
             placeholder="Min"
-            className="w-1/2 bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-white text-sm"
+            aria-label="Minimum price"
+            className="w-1/2 bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-lg py-2 px-3 text-stone-900 dark:text-white text-sm focus:outline-none focus:border-[#ce893b]"
           />
-          <span className="text-stone-500">-</span>
+          <span className="text-stone-400 dark:text-stone-500">-</span>
           <input
             type="number"
             min={0}
@@ -260,7 +262,8 @@ const FilterSidebar = ({
               })
             }
             placeholder="Max"
-            className="w-1/2 bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-white text-sm"
+            aria-label="Maximum price"
+            className="w-1/2 bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-lg py-2 px-3 text-stone-900 dark:text-white text-sm focus:outline-none focus:border-[#ce893b]"
           />
         </div>
       </div>
@@ -303,7 +306,7 @@ export default function ShopPageComponent() {
     selectedBrand !== null ||
     searchQuery.trim() !== "";
 
-  // ক্যাটাগরি এবং ব্র্যান্ড লোড
+  // ক্যাটাগরি এবং ব্র্যান্ড লোড + ?category= query sync
   useEffect(() => {
     const fetchFilters = async () => {
       try {
@@ -313,8 +316,27 @@ export default function ShopPageComponent() {
         ]);
         const catData = catRes.ok ? await catRes.json() : [];
         const brandData = brandRes.ok ? await brandRes.json() : [];
-        setCategories(catData.data || catData || []);
-        setBrands(brandData.data || brandData || []);
+        const catList: FilterItem[] = catData.data || catData || [];
+        const brandList: FilterItem[] = brandData.data || brandData || [];
+
+        setCategories(catList);
+        setBrands(brandList);
+
+        if (typeof window !== "undefined") {
+          const params = new URLSearchParams(window.location.search);
+          const categoryParam = params.get("category")?.trim().toLowerCase();
+          if (categoryParam && catList.length > 0) {
+            const matched = catList.find(
+              (c) =>
+                String(c.id) === categoryParam ||
+                c.slug?.toLowerCase() === categoryParam ||
+                c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === categoryParam
+            );
+            if (matched) {
+              setSelectedCategory(Number(matched.id));
+            }
+          }
+        }
       } catch (err) {
         console.error("Failed to load filters:", err);
       }
@@ -451,6 +473,14 @@ export default function ShopPageComponent() {
     getPriceNum,
   ]);
 
+  useEffect(() => {
+    if (isLoading) return;
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isLoading, filteredProducts.length]);
+
   // GSAP অ্যানিমেশন
   useGSAP(
     () => {
@@ -475,6 +505,7 @@ export default function ShopPageComponent() {
     }
   );
 
+  // Pagination এবং সব ফিল্টার পরিবর্তনে smooth top scroll
   const handlePageChange = (page: number) => {
     if (page < 1 || page > lastPage || page === currentPage || isPageSwitching)
       return;
@@ -482,6 +513,42 @@ export default function ShopPageComponent() {
     scrollPageToTopSmooth(700);
     setCurrentPage(page);
   };
+
+  const handleCategoryChange = useCallback((id: number | null) => {
+    setSelectedCategory(id);
+    setCurrentPage(1);
+    scrollPageToTopSmooth(700);
+  }, []);
+
+  const handleBrandChange = useCallback((id: number | null) => {
+    setSelectedBrand(id);
+    setCurrentPage(1);
+    scrollPageToTopSmooth(700);
+  }, []);
+
+  const handlePriceRangeChange = useCallback(
+    (range: { min: number; max: number }) => {
+      setPriceRange(range);
+      setCurrentPage(1);
+      scrollPageToTopSmooth(700);
+    },
+    []
+  );
+
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+    scrollPageToTopSmooth(700);
+  }, []);
+
+  const clearFilters = useCallback(() => {
+    setSelectedCategory(null);
+    setSelectedBrand(null);
+    setPriceRange({ min: 0, max: 1000 });
+    setSearchQuery("");
+    setCurrentPage(1);
+    scrollPageToTopSmooth(700);
+  }, []);
 
   const isInWishlist = (id: number) =>
     wishlistItems.some((item) => item.id === id);
@@ -515,16 +582,8 @@ export default function ShopPageComponent() {
     return pages;
   };
 
-  const clearFilters = () => {
-    setSelectedCategory(null);
-    setSelectedBrand(null);
-    setPriceRange({ min: 0, max: 1000 });
-    setSearchQuery("");
-    setCurrentPage(1);
-  };
-
   return (
-    <div className="min-h-screen bg-[#0a0a0a] pb-24">
+    <div className="min-h-screen bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-900 dark:text-white pb-24 transition-colors duration-300">
       <PageHeader
         title="Shop Collection"
         subtitle="Bring the Khazen Cafe experience home with our premium beans, gear, and merchandise."
@@ -537,8 +596,9 @@ export default function ShopPageComponent() {
         <div className="lg:hidden mb-6">
           <button
             type="button"
+            data-no-loader
             onClick={() => setIsFilterOpen(true)}
-            className="flex items-center gap-2 bg-[#121212] border border-white/10 px-5 py-3 rounded-xl text-white text-sm font-bold w-full justify-center cursor-pointer"
+            className="flex items-center gap-2 bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 px-5 py-3 rounded-xl text-stone-900 dark:text-white text-sm font-bold w-full justify-center cursor-pointer shadow-xs dark:shadow-none"
           >
             <Filter size={18} /> Filters &amp; Search
           </button>
@@ -547,16 +607,16 @@ export default function ShopPageComponent() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* সাইডবার (ডেস্কটপ) */}
           <aside className="hidden lg:block">
-            <div className="bg-[#121212] border border-white/5 rounded-2xl p-6 sticky top-28">
+            <div className="bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 rounded-2xl p-6 sticky top-28 shadow-xs dark:shadow-none transition-colors duration-300">
               <FilterSidebar
                 categories={categories}
                 brands={brands}
                 selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
+                setSelectedCategory={handleCategoryChange}
                 selectedBrand={selectedBrand}
-                setSelectedBrand={setSelectedBrand}
+                setSelectedBrand={handleBrandChange}
                 priceRange={priceRange}
-                setPriceRange={setPriceRange}
+                setPriceRange={handlePriceRangeChange}
                 clearFilters={clearFilters}
               />
             </div>
@@ -565,15 +625,15 @@ export default function ShopPageComponent() {
           {/* মেইন কন্টেন্ট */}
           <main className="lg:col-span-3">
             {/* সার্চ বার */}
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-8 bg-[#121212] p-4 rounded-2xl border border-white/5">
+            <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-8 bg-white dark:bg-[#121212] p-4 rounded-2xl border border-stone-200 dark:border-white/5 shadow-xs dark:shadow-none transition-colors duration-300">
               <div className="flex flex-wrap justify-center gap-2 w-full lg:w-auto">
-                <p className="text-sm text-stone-400 flex items-center gap-2">
+                <p className="text-sm text-stone-600 dark:text-stone-400 flex items-center gap-2">
                   Showing{" "}
-                  <span className="text-[#ce893b] font-bold">
+                  <span className="text-[#b87328] dark:text-[#ce893b] font-bold">
                     {filteredProducts.length}
                   </span>{" "}
                   of{" "}
-                  <span className="text-[#ce893b] font-bold">
+                  <span className="text-[#b87328] dark:text-[#ce893b] font-bold">
                     {totalProducts}
                   </span>{" "}
                   products
@@ -583,14 +643,14 @@ export default function ShopPageComponent() {
               <div className="relative w-full lg:w-72">
                 <Search
                   size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
                 />
                 <input
                   type="text"
                   placeholder="Search products..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                  className="w-full bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                 />
               </div>
             </div>
@@ -598,22 +658,25 @@ export default function ShopPageComponent() {
             {/* লোডিং */}
             {isLoading ? (
               <div className="text-center py-24">
-                <div className="w-10 h-10 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <div className="w-10 h-10 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto" />
               </div>
             ) : error ? (
               <div className="text-center py-24">
-                <p className="text-stone-400">{error}</p>
+                <p className="text-stone-600 dark:text-stone-400">{error}</p>
               </div>
             ) : filteredProducts.length === 0 ? (
-              <div className="text-center py-24">
-                <h3 className="text-xl font-bold text-white mb-2">
+              <div className="text-center py-24 bg-white dark:bg-[#121212] rounded-2xl border border-stone-200 dark:border-white/5 px-4">
+                <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-2">
                   No products found
                 </h3>
-                <p className="text-stone-400">Try adjusting your filters.</p>
+                <p className="text-stone-600 dark:text-stone-400">
+                  Try adjusting your filters.
+                </p>
                 <button
                   type="button"
+                  data-no-loader
                   onClick={clearFilters}
-                  className="mt-4 px-5 py-2.5 bg-[#ce893b] text-black text-xs font-bold uppercase tracking-wider rounded-lg cursor-pointer"
+                  className="mt-4 px-5 py-2.5 bg-[#ce893b] text-black text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-stone-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -623,8 +686,8 @@ export default function ShopPageComponent() {
                 <div
                   ref={gridRef}
                   className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 transition-opacity duration-300 ${isPageSwitching
-                      ? "opacity-50 pointer-events-none"
-                      : "opacity-100"
+                    ? "opacity-50 pointer-events-none"
+                    : "opacity-100"
                     }`}
                 >
                   {filteredProducts.map((item) => {
@@ -636,9 +699,9 @@ export default function ShopPageComponent() {
                     return (
                       <div
                         key={item.id}
-                        className="shop-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col"
+                        className="shop-card group relative bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/60 shadow-xs hover:shadow-lg dark:shadow-none transition-all duration-500 flex flex-col"
                       >
-                        <div className="relative h-64 overflow-hidden">
+                        <div className="relative h-64 overflow-hidden bg-[#faf8f5] dark:bg-stone-900">
                           <Link
                             href={`/product/${item.slug}`}
                             className="block w-full h-full"
@@ -654,7 +717,7 @@ export default function ShopPageComponent() {
                             {tag}
                           </div>
 
-                          <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
+                          <div className="absolute top-4 right-4 bg-white/90 dark:bg-black/60 backdrop-blur-md text-stone-900 dark:text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-stone-200 dark:border-white/10 z-10">
                             <Star
                               size={12}
                               className="text-[#ce893b] fill-[#ce893b]"
@@ -665,6 +728,12 @@ export default function ShopPageComponent() {
                           <div className="absolute top-14 right-4 flex flex-col gap-2 z-20">
                             <button
                               type="button"
+                              data-no-loader
+                              aria-label={
+                                isInWishlist(item.id)
+                                  ? "Remove from wishlist"
+                                  : "Add to wishlist"
+                              }
                               onClick={() => {
                                 if (isInWishlist(item.id))
                                   removeFromWishlist(item.id);
@@ -678,9 +747,9 @@ export default function ShopPageComponent() {
                                     inStock: true,
                                   });
                               }}
-                              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer ${isInWishlist(item.id)
-                                  ? "bg-[#ce893b] text-black"
-                                  : "bg-white text-black hover:bg-[#ce893b]"
+                              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer shadow-md ${isInWishlist(item.id)
+                                ? "bg-[#ce893b] text-black"
+                                : "bg-white text-black hover:bg-[#ce893b]"
                                 }`}
                             >
                               <Heart
@@ -692,6 +761,8 @@ export default function ShopPageComponent() {
                             </button>
                             <button
                               type="button"
+                              data-no-loader
+                              aria-label="Quick view"
                               onClick={() =>
                                 openQuickView({
                                   id: item.id,
@@ -706,7 +777,7 @@ export default function ShopPageComponent() {
                                   tag: tag,
                                 })
                               }
-                              className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer"
+                              className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer shadow-md"
                             >
                               <Eye size={16} />
                             </button>
@@ -714,22 +785,24 @@ export default function ShopPageComponent() {
                         </div>
 
                         <div className="p-6 flex flex-col flex-grow">
-                          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
+                          <h3 className="text-lg font-bold text-stone-900 dark:text-white mb-2 group-hover:text-[#b87328] dark:group-hover:text-[#ce893b] transition-colors">
                             <Link href={`/product/${item.slug}`}>
                               {item.name}
                             </Link>
                           </h3>
-                          <p className="text-sm text-stone-400 leading-relaxed mb-4 flex-grow line-clamp-2">
+                          <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-4 flex-grow line-clamp-2">
                             {item.short_description ||
                               "Premium quality product."}
                           </p>
 
-                          <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-                            <span className="text-xl font-black text-white">
+                          <div className="flex items-center justify-between mt-auto pt-4 border-t border-stone-200 dark:border-white/10">
+                            <span className="text-xl font-black text-stone-900 dark:text-white">
                               {price}
                             </span>
                             <button
                               type="button"
+                              data-no-loader
+                              aria-label="Add to cart"
                               onClick={() => {
                                 addToCart({
                                   id: item.id,
@@ -739,7 +812,7 @@ export default function ShopPageComponent() {
                                 });
                                 openCart();
                               }}
-                              className="w-10 h-10 rounded-lg bg-[#ce893b]/10 text-[#ce893b] hover:bg-[#ce893b] hover:text-black flex items-center justify-center transition-all duration-300 cursor-pointer"
+                              className="w-10 h-10 rounded-lg bg-[#ce893b]/15 dark:bg-[#ce893b]/10 text-[#b87328] dark:text-[#ce893b] hover:bg-[#ce893b] hover:text-black flex items-center justify-center transition-all duration-300 cursor-pointer"
                             >
                               <Plus size={18} />
                             </button>
@@ -752,14 +825,15 @@ export default function ShopPageComponent() {
 
                 {/* পেজিনেশন */}
                 {lastPage > 1 && (
-                  <div className="flex flex-wrap items-center justify-center gap-2 mt-16 pt-8 border-t border-white/10">
+                  <div className="flex flex-wrap items-center justify-center gap-2 mt-16 pt-8 border-t border-stone-200 dark:border-white/10">
                     <button
                       type="button"
+                      data-no-loader
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1 || isPageSwitching}
                       className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider transition-all ${currentPage === 1 || isPageSwitching
-                          ? "text-stone-600 cursor-not-allowed bg-white/5"
-                          : "text-white bg-[#121212] border border-white/10 hover:border-[#ce893b] hover:text-[#ce893b] cursor-pointer"
+                        ? "text-stone-400 dark:text-stone-600 cursor-not-allowed bg-stone-100 dark:bg-white/5"
+                        : "text-stone-900 dark:text-white bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b] cursor-pointer"
                         }`}
                     >
                       <ChevronLeft size={16} /> Prev
@@ -768,12 +842,13 @@ export default function ShopPageComponent() {
                     {getPageNumbers().map((pageNum) => (
                       <button
                         type="button"
+                        data-no-loader
                         key={pageNum}
                         onClick={() => handlePageChange(pageNum)}
                         disabled={isPageSwitching}
                         className={`w-10 h-10 rounded-lg text-sm font-bold transition-all cursor-pointer ${currentPage === pageNum
-                            ? "bg-[#ce893b] text-black"
-                            : "text-white bg-[#121212] border border-white/10 hover:border-[#ce893b] hover:text-[#ce893b]"
+                          ? "bg-[#ce893b] text-black"
+                          : "text-stone-900 dark:text-white bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b]"
                           }`}
                       >
                         {pageNum}
@@ -782,11 +857,12 @@ export default function ShopPageComponent() {
 
                     <button
                       type="button"
+                      data-no-loader
                       onClick={() => handlePageChange(currentPage + 1)}
                       disabled={currentPage === lastPage || isPageSwitching}
                       className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider transition-all ${currentPage === lastPage || isPageSwitching
-                          ? "text-stone-600 cursor-not-allowed bg-white/5"
-                          : "text-white bg-[#121212] border border-white/10 hover:border-[#ce893b] hover:text-[#ce893b] cursor-pointer"
+                        ? "text-stone-400 dark:text-stone-600 cursor-not-allowed bg-stone-100 dark:bg-white/5"
+                        : "text-stone-900 dark:text-white bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b] cursor-pointer"
                         }`}
                     >
                       Next <ChevronRight size={16} />
@@ -801,18 +877,22 @@ export default function ShopPageComponent() {
 
       {/* মোবাইল ফিল্টার মডাল */}
       {isFilterOpen && (
-        <div className="fixed inset-0 z-[110] lg:hidden">
+        <div data-no-loader className="fixed inset-0 z-[110] lg:hidden">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-stone-950/60 dark:bg-black/70 backdrop-blur-sm"
             onClick={() => setIsFilterOpen(false)}
           />
-          <div className="absolute right-0 top-0 h-full w-80 max-w-full bg-[#0a0a0a] border-l border-white/10 p-6 overflow-y-auto">
+          <div className="absolute right-0 top-0 h-full w-80 max-w-full bg-white dark:bg-[#0a0a0a] border-l border-stone-200 dark:border-white/10 p-6 overflow-y-auto shadow-2xl">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-white font-black text-lg">Filters</h2>
+              <h2 className="text-stone-900 dark:text-white font-black text-lg">
+                Filters
+              </h2>
               <button
                 type="button"
+                data-no-loader
                 onClick={() => setIsFilterOpen(false)}
-                className="text-stone-400 hover:text-white cursor-pointer"
+                aria-label="Close filters"
+                className="text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white cursor-pointer"
               >
                 <X size={24} />
               </button>
@@ -821,15 +901,16 @@ export default function ShopPageComponent() {
               categories={categories}
               brands={brands}
               selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
+              setSelectedCategory={handleCategoryChange}
               selectedBrand={selectedBrand}
-              setSelectedBrand={setSelectedBrand}
+              setSelectedBrand={handleBrandChange}
               priceRange={priceRange}
-              setPriceRange={setPriceRange}
+              setPriceRange={handlePriceRangeChange}
               clearFilters={clearFilters}
             />
             <button
               type="button"
+              data-no-loader
               onClick={() => setIsFilterOpen(false)}
               className="w-full mt-8 bg-[#ce893b] text-black font-bold py-3 rounded-xl cursor-pointer"
             >

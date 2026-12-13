@@ -4,13 +4,14 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { Plus, Star, ArrowRight, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ApiVariant {
   id?: number;
@@ -182,35 +183,37 @@ export default function FeaturedMenu() {
     });
   }, [rawProducts]);
 
-  useGSAP(
-    () => {
-      if (!isLoaded || featuredItems.length === 0) return;
+  useEffect(() => {
+    if (!isLoaded || !sectionRef.current) return;
 
+    const ctx = gsap.context(() => {
       gsap.from(".menu-header", {
-        y: 30,
+        y: 18,
         opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-        },
+        duration: 0.55,
+        ease: "power2.out",
+        clearProps: "all",
       });
 
       gsap.from(".menu-card", {
-        y: 50,
+        y: 20,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".menu-grid",
-          start: "top 85%",
-        },
+        duration: 0.5,
+        stagger: 0.06,
+        ease: "power2.out",
+        clearProps: "all",
       });
-    },
-    { scope: sectionRef, dependencies: [isLoaded, featuredItems.length] }
-  );
+    }, sectionRef);
+
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      window.clearTimeout(timer);
+      ctx.revert();
+    };
+  }, [isLoaded, featuredItems.length]);
 
   const isInWishlist = (id: number) =>
     wishlistItems.some((item) => item.id === id);
@@ -218,18 +221,20 @@ export default function FeaturedMenu() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#0a0a0a] py-24 px-4 md:px-8 overflow-hidden"
+      className="relative bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-900 dark:text-white py-24 px-4 md:px-8 overflow-x-clip transition-colors duration-300"
     >
       <div className="relative max-w-[1400px] mx-auto z-10">
         <div className="menu-header flex flex-col items-center text-center mb-16">
-          <p className="text-[#ce893b] text-sm font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#b87328] dark:text-[#ce893b] text-sm font-bold tracking-[0.2em] uppercase mb-3">
             Handpicked For You
           </p>
-          <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-black text-stone-900 dark:text-white tracking-tight">
             Featured{" "}
-            <span className="text-[#ce893b] italic font-serif">Menu</span>
+            <span className="text-[#b87328] dark:text-[#ce893b] italic font-serif">
+              Menu
+            </span>
           </h2>
-          <p className="mt-4 text-stone-400 max-w-2xl text-sm md:text-base font-light">
+          <p className="mt-4 text-stone-600 dark:text-stone-400 max-w-2xl text-sm md:text-base font-light">
             Discover our most loved coffee blends and freshly baked pastries,
             crafted to perfection by our expert baristas.
           </p>
@@ -240,12 +245,12 @@ export default function FeaturedMenu() {
             {[...Array(4)].map((_, idx) => (
               <div
                 key={idx}
-                className="h-[380px] bg-[#121212] border border-white/10 rounded-2xl animate-pulse"
+                className="h-[380px] bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl animate-pulse"
               />
             ))}
           </div>
         ) : featuredItems.length === 0 ? (
-          <div className="text-center py-12 text-stone-400">
+          <div className="text-center py-12 text-stone-600 dark:text-stone-400">
             No featured items available right now.
           </div>
         ) : (
@@ -254,9 +259,9 @@ export default function FeaturedMenu() {
               <Link
                 href={`/product/${item.slug || item.id}`}
                 key={item.id}
-                className="menu-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col cursor-pointer"
+                className="menu-card group relative bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/60 shadow-sm hover:shadow-lg dark:shadow-none transition-all duration-500 flex flex-col cursor-pointer"
               >
-                <div className="relative h-60 overflow-hidden">
+                <div className="relative h-60 overflow-hidden bg-stone-200 dark:bg-stone-900">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -267,7 +272,7 @@ export default function FeaturedMenu() {
                     {item.tag}
                   </div>
 
-                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
+                  <div className="absolute top-4 right-4 bg-black/75 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
                     <Star
                       size={12}
                       className="text-[#ce893b] fill-[#ce893b]"
@@ -278,6 +283,7 @@ export default function FeaturedMenu() {
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-20">
                     <button
                       type="button"
+                      data-no-loader
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -308,6 +314,7 @@ export default function FeaturedMenu() {
 
                     <button
                       type="button"
+                      data-no-loader
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -331,20 +338,21 @@ export default function FeaturedMenu() {
                 </div>
 
                 <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
+                  <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-2 group-hover:text-[#b87328] dark:group-hover:text-[#ce893b] transition-colors">
                     {item.name}
                   </h3>
-                  <p className="text-sm text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
+                  <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
                     {item.description}
                   </p>
 
-                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-                    <span className="text-2xl font-black text-white">
+                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-stone-200 dark:border-white/10">
+                    <span className="text-2xl font-black text-stone-900 dark:text-white">
                       {item.price}
                     </span>
 
                     <button
                       type="button"
+                      data-no-loader
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -356,7 +364,7 @@ export default function FeaturedMenu() {
                         });
                         openCart();
                       }}
-                      className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
+                      className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#b87328] dark:text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
                     >
                       <span className="absolute inset-0 bg-[#ce893b] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out" />
                       <span className="relative z-10 flex items-center gap-1.5">
@@ -373,7 +381,7 @@ export default function FeaturedMenu() {
         <div className="mt-16 text-center">
           <Link
             href="/menu"
-            className="group inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white text-sm font-bold uppercase tracking-widest hover:border-[#ce893b] hover:text-[#ce893b] transition-all duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-4 border border-stone-300 dark:border-white/20 text-stone-900 dark:text-white text-sm font-bold uppercase tracking-widest hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b] transition-all duration-300"
           >
             Explore Full Menu
             <ArrowRight

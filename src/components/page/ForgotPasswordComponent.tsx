@@ -22,8 +22,8 @@ export default function ForgotPasswordComponent() {
   return (
     <div className="w-full">
       {/* ফিরে যাওয়ার বাটন */}
-      <Link 
-        href="/login" 
+      <Link
+        href="/login"
         className="inline-flex items-center gap-2 text-stone-400 hover:text-[#ce893b] transition-colors text-sm font-medium mb-8"
       >
         <ArrowLeft size={16} /> Back to Login
@@ -76,8 +76,8 @@ export default function ForgotPasswordComponent() {
           </p>
           <p className="text-xs text-stone-500 mb-6">
             Didn&apos;t receive the email? Check your spam folder or{" "}
-            <button 
-              onClick={() => setIsSent(false)} 
+            <button
+              onClick={() => setIsSent(false)}
               className="text-[#ce893b] hover:underline font-medium"
             >
               try another email address

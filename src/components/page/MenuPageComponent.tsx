@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 import {
     Star,
     Plus,
@@ -18,6 +20,8 @@ import { useWishlistStore } from "@/store/useWishlistStore";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
 
 gsap.registerPlugin(useGSAP);
+
+const ITEMS_PER_PAGE = 8;
 
 interface ApiVariant {
     id?: number;
@@ -111,6 +115,7 @@ export default function MenuPageComponent() {
     const [categories, setCategories] = useState<ApiCategory[]>([]);
     const [activeCategory, setActiveCategory] = useState<string>("all");
     const [searchQuery, setSearchQuery] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -118,8 +123,10 @@ export default function MenuPageComponent() {
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
     const tabSliderRef = useRef<HTMLDivElement>(null);
+    const menuSectionRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
 
+    const lenis = useLenis();
     const { addToCart, openCart } = useCartStore();
     const { addToWishlist, removeFromWishlist, wishlistItems } =
         useWishlistStore();
@@ -264,6 +271,11 @@ export default function MenuPageComponent() {
         });
     };
 
+    // ক্যাটাগরি বা সার্চ পরিবর্তন হলে পেজ ১-এ রিসেট
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [activeCategory, searchQuery]);
+
     // ফিল্টারিং লজিক
     const filteredItems = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
@@ -286,27 +298,64 @@ export default function MenuPageComponent() {
         });
     }, [menuItems, categoryTabs, activeCategory, searchQuery]);
 
-    // GSAP অ্যানিমেশন: ফিল্টার বা সার্চ পরিবর্তন হলে আইটেমগুলো আনিমেট হবে
+    const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+    const safePage = Math.min(currentPage, totalPages);
+
+    const paginatedItems = useMemo(() => {
+        const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+        return filteredItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    }, [filteredItems, safePage]);
+
+    const goToPage = (page: number) => {
+        const clamped = Math.max(1, Math.min(page, totalPages));
+        setCurrentPage(clamped);
+
+        requestAnimationFrame(() => {
+            const targetEl = menuSectionRef.current;
+            if (!targetEl) {
+                if (lenis) {
+                    lenis.scrollTo(0, { immediate: true });
+                } else {
+                    window.scrollTo({ top: 0, behavior: "auto" });
+                }
+                return;
+            }
+
+            const offsetTop =
+                targetEl.getBoundingClientRect().top + window.scrollY - 100;
+
+            if (lenis) {
+                lenis.scrollTo(Math.max(0, offsetTop), { immediate: true });
+            } else {
+                window.scrollTo({
+                    top: Math.max(0, offsetTop),
+                    behavior: "auto",
+                });
+            }
+        });
+    };
+
+    // GSAP অ্যানিমেশন: ফিল্টার, সার্চ বা পেজ পরিবর্তন হলে আইটেমগুলো অ্যানিমেট হবে
     useGSAP(
         () => {
-            if (filteredItems.length === 0) return;
+            if (paginatedItems.length === 0) return;
 
             gsap.fromTo(
                 ".menu-item",
-                { y: 20, opacity: 0, scale: 0.95 },
+                { y: 20, opacity: 0, scale: 0.96 },
                 {
                     y: 0,
                     opacity: 1,
                     scale: 1,
-                    duration: 0.5,
-                    stagger: 0.05,
+                    duration: 0.45,
+                    stagger: 0.04,
                     ease: "power3.out",
                     clearProps: "all",
                 }
             );
         },
         {
-            dependencies: [activeCategory, searchQuery, filteredItems.length],
+            dependencies: [activeCategory, searchQuery, safePage, paginatedItems.length],
             scope: gridRef,
         }
     );
@@ -314,8 +363,12 @@ export default function MenuPageComponent() {
     const isInWishlist = (id: number) =>
         wishlistItems.some((item) => item.id === id);
 
+    const startItemNum =
+        filteredItems.length === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
+    const endItemNum = Math.min(safePage * ITEMS_PER_PAGE, filteredItems.length);
+
     return (
-        <div className="min-h-screen bg-[#0a0a0a] pb-24">
+        <div className="min-h-screen bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-900 dark:text-stone-100 pb-24 transition-colors duration-300">
             <PageHeader
                 title="Our Menu"
                 subtitle="Explore our wide range of premium coffees, freshly baked pastries, and refreshing drinks."
@@ -323,9 +376,12 @@ export default function MenuPageComponent() {
                 bgImage="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1920&auto=format&fit=crop"
             />
 
-            <div className="max-w-[1400px] mx-auto px-4 md:px-8 mt-12">
+            <div
+                ref={menuSectionRef}
+                className="max-w-[1400px] mx-auto px-4 md:px-8 mt-12"
+            >
                 {/* ফিল্টার এবং সার্চ বার */}
-                <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12 bg-[#121212] p-4 rounded-2xl border border-white/5">
+                <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12 bg-white dark:bg-[#121212] p-4 rounded-2xl border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none transition-colors duration-300">
                     {/* স্লাইডার ক্যাটাগরি ট্যাব + লেফট/রাইট অ্যারো */}
                     <div className="relative flex items-center gap-2 w-full lg:flex-1 min-w-0">
                         <button
@@ -334,8 +390,8 @@ export default function MenuPageComponent() {
                             disabled={!canScrollLeft}
                             aria-label="Scroll categories left"
                             className={`shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer ${canScrollLeft
-                                    ? "bg-white/5 border-white/15 text-white hover:border-[#ce893b] hover:text-[#ce893b]"
-                                    : "bg-white/[0.02] border-white/5 text-stone-600 opacity-50 cursor-not-allowed"
+                                ? "bg-stone-100 dark:bg-white/5 border-stone-300 dark:border-white/15 text-stone-800 dark:text-white hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b]"
+                                : "bg-stone-50 dark:bg-white/[0.02] border-stone-200 dark:border-white/5 text-stone-400 dark:text-stone-600 opacity-50 cursor-not-allowed"
                                 }`}
                         >
                             <ChevronLeft size={18} />
@@ -359,8 +415,8 @@ export default function MenuPageComponent() {
                                         });
                                     }}
                                     className={`shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeCategory === tab.key
-                                            ? "bg-[#ce893b] text-black shadow-lg"
-                                            : "text-stone-400 hover:text-white hover:bg-white/5"
+                                        ? "bg-[#ce893b] text-black shadow-md"
+                                        : "text-stone-700 hover:text-black hover:bg-stone-100 dark:text-stone-400 dark:hover:text-white dark:hover:bg-white/5"
                                         }`}
                                 >
                                     {tab.label}
@@ -374,8 +430,8 @@ export default function MenuPageComponent() {
                             disabled={!canScrollRight}
                             aria-label="Scroll categories right"
                             className={`shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer ${canScrollRight
-                                    ? "bg-white/5 border-white/15 text-white hover:border-[#ce893b] hover:text-[#ce893b]"
-                                    : "bg-white/[0.02] border-white/5 text-stone-600 opacity-50 cursor-not-allowed"
+                                ? "bg-stone-100 dark:bg-white/5 border-stone-300 dark:border-white/15 text-stone-800 dark:text-white hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b]"
+                                : "bg-stone-50 dark:bg-white/[0.02] border-stone-200 dark:border-white/5 text-stone-400 dark:text-stone-600 opacity-50 cursor-not-allowed"
                                 }`}
                         >
                             <ChevronRight size={18} />
@@ -386,14 +442,14 @@ export default function MenuPageComponent() {
                     <div className="relative w-full lg:w-72 shrink-0">
                         <Search
                             size={18}
-                            className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
                         />
                         <input
                             type="text"
                             placeholder="Search menu..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                            className="w-full bg-stone-100 dark:bg-white/5 border border-stone-200 dark:border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-stone-900 dark:text-white placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                         />
                     </div>
                 </div>
@@ -405,17 +461,17 @@ export default function MenuPageComponent() {
                     </div>
                 ) : error ? (
                     <div className="text-center py-24">
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-2">
                             Unable to load menu
                         </h3>
-                        <p className="text-stone-400">{error}</p>
+                        <p className="text-stone-600 dark:text-stone-400">{error}</p>
                     </div>
                 ) : filteredItems.length === 0 ? (
                     <div className="text-center py-24">
-                        <h3 className="text-2xl font-bold text-white mb-2">
+                        <h3 className="text-2xl font-bold text-stone-900 dark:text-white mb-2">
                             No items found
                         </h3>
-                        <p className="text-stone-400 mb-6">
+                        <p className="text-stone-600 dark:text-stone-400 mb-6">
                             Try searching with a different keyword or category.
                         </p>
                         <button
@@ -430,111 +486,188 @@ export default function MenuPageComponent() {
                         </button>
                     </div>
                 ) : (
-                    <div
-                        ref={gridRef}
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                    >
-                        {filteredItems.map((item) => (
-                            <div
-                                key={item.id}
-                                className="menu-item group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col"
-                            >
-                                {/* ইমেজ */}
-                                <div className="relative h-60 overflow-hidden">
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                                    />
-
-                                    {/* ট্যাগ */}
-                                    <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
-                                        {item.tag}
-                                    </div>
-
-                                    {/* রেটিং */}
-                                    <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
-                                        <Star
-                                            size={12}
-                                            className="text-[#ce893b] fill-[#ce893b]"
+                    <>
+                        <div
+                            ref={gridRef}
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                        >
+                            {paginatedItems.map((item) => (
+                                <Link
+                                    key={item.id}
+                                    href={`/product/${item.slug || item.id}`}
+                                    className="menu-item group relative bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/60 shadow-sm hover:shadow-lg dark:shadow-none transition-all duration-500 flex flex-col"
+                                >
+                                    {/* ইমেজ */}
+                                    <div className="relative h-60 overflow-hidden bg-stone-200 dark:bg-stone-900">
+                                        <img
+                                            src={item.image}
+                                            alt={item.name}
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                         />
-                                        {item.rating}
-                                    </div>
 
-                                    {/* হোভার অ্যাকশন (Heart & Quick View) */}
-                                    <div className="absolute top-14 right-4 flex flex-col gap-2 z-20">
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                if (isInWishlist(item.id)) {
-                                                    removeFromWishlist(item.id);
-                                                } else {
-                                                    addToWishlist({
-                                                        id: item.id,
-                                                        name: item.name,
-                                                        category: item.category,
-                                                        price: item.price,
-                                                        image: item.image,
-                                                        inStock: item.inStock,
-                                                    });
-                                                }
-                                            }}
-                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer ${isInWishlist(item.id)
+                                        {/* ট্যাগ */}
+                                        <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
+                                            {item.tag}
+                                        </div>
+
+                                        {/* রেটিং */}
+                                        <div className="absolute top-4 right-4 bg-black/75 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
+                                            <Star
+                                                size={12}
+                                                className="text-[#ce893b] fill-[#ce893b]"
+                                            />
+                                            {item.rating}
+                                        </div>
+
+                                        {/* হোভার অ্যাকশন (Heart & Quick View) */}
+                                        <div className="absolute top-14 right-4 flex flex-col gap-2 z-20">
+                                            <button
+                                                type="button"
+                                                data-no-loader
+                                                aria-label="Toggle wishlist"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    if (isInWishlist(item.id)) {
+                                                        removeFromWishlist(item.id);
+                                                    } else {
+                                                        addToWishlist({
+                                                            id: item.id,
+                                                            name: item.name,
+                                                            category: item.category,
+                                                            price: item.price,
+                                                            image: item.image,
+                                                            inStock: item.inStock,
+                                                        });
+                                                    }
+                                                }}
+                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer shadow-md ${isInWishlist(item.id)
                                                     ? "bg-[#ce893b] text-black"
                                                     : "bg-white text-black hover:bg-[#ce893b]"
-                                                }`}
-                                        >
-                                            <Heart
-                                                size={16}
-                                                fill={isInWishlist(item.id) ? "currentColor" : "none"}
-                                            />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => openQuickView(item)}
-                                            className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer"
-                                        >
-                                            <Eye size={16} />
-                                        </button>
+                                                    }`}
+                                            >
+                                                <Heart
+                                                    size={16}
+                                                    fill={isInWishlist(item.id) ? "currentColor" : "none"}
+                                                />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                data-no-loader
+                                                aria-label="Quick view"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    openQuickView(item);
+                                                }}
+                                                className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer shadow-md"
+                                            >
+                                                <Eye size={16} />
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
 
-                                {/* কন্টেন্ট */}
-                                <div className="p-6 flex flex-col flex-grow">
-                                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
-                                        {item.name}
-                                    </h3>
-                                    <p className="text-sm text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
-                                        {item.description}
-                                    </p>
+                                    {/* কন্টেন্ট */}
+                                    <div className="p-6 flex flex-col flex-grow">
+                                        <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-2 group-hover:text-[#b87328] dark:group-hover:text-[#ce893b] transition-colors">
+                                            {item.name}
+                                        </h3>
+                                        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
+                                            {item.description}
+                                        </p>
 
-                                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-                                        <span className="text-2xl font-black text-white">
-                                            {item.price}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                addToCart({
-                                                    id: item.id,
-                                                    name: item.name,
-                                                    price: item.priceNum,
-                                                    image: item.image,
-                                                });
-                                                openCart();
-                                            }}
-                                            className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
-                                        >
-                                            <span className="absolute inset-0 bg-[#ce893b] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out" />
-                                            <span className="relative z-10 flex items-center gap-1.5">
-                                                Add <Plus size={14} />
+                                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-stone-200 dark:border-white/10">
+                                            <span className="text-2xl font-black text-stone-900 dark:text-white">
+                                                {item.price}
                                             </span>
-                                        </button>
+                                            <button
+                                                type="button"
+                                                data-no-loader
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    addToCart({
+                                                        id: item.id,
+                                                        name: item.name,
+                                                        price: item.priceNum,
+                                                        image: item.image,
+                                                    });
+                                                    openCart();
+                                                }}
+                                                className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#b87328] dark:text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
+                                            >
+                                                <span className="absolute inset-0 bg-[#ce893b] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out" />
+                                                <span className="relative z-10 flex items-center gap-1.5">
+                                                    Add <Plus size={14} />
+                                                </span>
+                                            </button>
+                                        </div>
                                     </div>
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* প্যাজিনেশন কন্ট্রোলস */}
+                        {totalPages > 1 && (
+                            <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-[#121212] px-6 py-4 rounded-2xl border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none transition-colors duration-300">
+                                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+                                    Showing{" "}
+                                    <span className="font-bold text-stone-900 dark:text-white">
+                                        {startItemNum}–{endItemNum}
+                                    </span>{" "}
+                                    of{" "}
+                                    <span className="font-bold text-stone-900 dark:text-white">
+                                        {filteredItems.length}
+                                    </span>{" "}
+                                    items
+                                </p>
+
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => goToPage(safePage - 1)}
+                                        disabled={safePage === 1}
+                                        aria-label="Previous page"
+                                        className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${safePage === 1
+                                            ? "border-stone-200 dark:border-white/5 text-stone-400 dark:text-stone-600 opacity-50 cursor-not-allowed"
+                                            : "border-stone-300 dark:border-white/15 text-stone-800 dark:text-white hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b]"
+                                            }`}
+                                    >
+                                        <ChevronLeft size={18} />
+                                    </button>
+
+                                    {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
+                                        (pageNum) => (
+                                            <button
+                                                type="button"
+                                                key={pageNum}
+                                                onClick={() => goToPage(pageNum)}
+                                                className={`min-w-[40px] h-10 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${safePage === pageNum
+                                                    ? "bg-[#ce893b] text-black shadow-md"
+                                                    : "bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-white/10"
+                                                    }`}
+                                            >
+                                                {pageNum}
+                                            </button>
+                                        )
+                                    )}
+
+                                    <button
+                                        type="button"
+                                        onClick={() => goToPage(safePage + 1)}
+                                        disabled={safePage === totalPages}
+                                        aria-label="Next page"
+                                        className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${safePage === totalPages
+                                            ? "border-stone-200 dark:border-white/5 text-stone-400 dark:text-stone-600 opacity-50 cursor-not-allowed"
+                                            : "border-stone-300 dark:border-white/15 text-stone-800 dark:text-white hover:border-[#ce893b] hover:text-[#b87328] dark:hover:text-[#ce893b]"
+                                            }`}
+                                    >
+                                        <ChevronRight size={18} />
+                                    </button>
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                        )}
+                    </>
                 )}
             </div>
         </div>

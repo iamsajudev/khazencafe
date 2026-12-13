@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ReactLenis } from "lenis/react";
+import ScrollToTop from "@/components/ui/ScrollToTop";
+import RouteLoader from "@/components/ui/RouteLoader";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,9 +20,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body
+        className={`${inter.className} bg-white text-stone-900 dark:bg-[#0a0a0a] dark:text-stone-100 antialiased transition-colors duration-300`}
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ReactLenis root>
+            <RouteLoader />
+            <ScrollToTop />
             {children}
           </ReactLenis>
         </ThemeProvider>

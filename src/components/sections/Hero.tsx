@@ -88,7 +88,7 @@ export default function Hero() {
     if (!containerRef.current) return;
     const { clientX, clientY } = e;
     const { innerWidth, innerHeight } = window;
-    const xPos = (clientX / innerWidth - 0.5) * 20; // -10 to 10
+    const xPos = (clientX / innerWidth - 0.5) * 20;
     const yPos = (clientY / innerHeight - 0.5) * 20;
 
     gsap.to(imageContainerRef.current, {
@@ -107,32 +107,31 @@ export default function Hero() {
       // 1. Image Clip-Path Reveal & Zoom Out
       tl.fromTo(
         ".hero-photo",
-        { 
-          scale: 1.3, 
-          clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" // বাম দিক থেকে শুরু
+        {
+          scale: 1.3,
+          clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)",
         },
-        { 
-          scale: 1, 
-          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)", // পুরো স্ক্রিন জুড়ে
+        {
+          scale: 1,
+          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
           duration: 1.5,
-          ease: "power3.inOut"
+          ease: "power3.inOut",
         }
       )
-      // 2. Text Masking Reveal (হেডিং)
-      .fromTo(
-        ".hero-heading-line",
-        { y: "100%", opacity: 0 },
-        { y: "0%", opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out" },
-        "-=1.2"
-      )
-      // 3. Eyebrow & Description Fade Up
-      .fromTo(
-        ".hero-fade-up",
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out" },
-        "-=0.8"
-      );
-
+        // 2. Text Masking Reveal (হেডিং)
+        .fromTo(
+          ".hero-heading-line",
+          { y: "100%", opacity: 0 },
+          { y: "0%", opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out" },
+          "-=1.2"
+        )
+        // 3. Eyebrow & Description Fade Up
+        .fromTo(
+          ".hero-fade-up",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out" },
+          "-=0.8"
+        );
     },
     { scope: containerRef, dependencies: [currentSlide] }
   );
@@ -145,55 +144,55 @@ export default function Hero() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-screen bg-[#0a0a0a] text-white overflow-hidden flex items-center"
+      className="relative w-full min-h-screen bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-900 dark:text-white overflow-hidden flex items-center transition-colors duration-300"
     >
       {/* ফুল স্ক্রিন ইমেজ কন্টেইনার (প্যারালাক্সের জন্য) */}
-      <div ref={imageContainerRef} className="absolute inset-0 w-full h-full scale-110">
+      <div
+        ref={imageContainerRef}
+        className="absolute inset-0 w-full h-full scale-110"
+      >
         <img
-          key={currentSlide} // কী পরিবর্তন করলে React ছবি রি-রেন্ডার করবে
+          key={currentSlide}
           src={active.image}
           alt={`${active.eyebrow} ${active.headingLine1} ${active.headingLine2}`}
-          className="hero-photo w-full h-full object-cover origin-center"
+          className="hero-photo w-full h-full object-cover origin-center opacity-45 dark:opacity-100 transition-opacity duration-300"
         />
-        
-        {/* ডার্ক ওভারলে (টেক্সট পড়ার জন্য) */}
+
+        {/* লাইট ও ডার্ক ওভারলে (টেক্সট পড়ার জন্য) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30"
+          className="absolute inset-0 bg-gradient-to-r from-[#faf8f5]/95 via-[#faf8f5]/75 to-[#faf8f5]/25 dark:from-black/90 dark:via-black/60 dark:to-black/30 transition-colors duration-300"
         />
       </div>
 
-      {/* সূক্ষ্ম সাদা ফ্রেম */}
+      {/* সূক্ষ্ম ফ্রেম */}
       <div
         aria-hidden="true"
-        className="hidden sm:block pointer-events-none absolute inset-6 border border-white/10 z-10"
+        className="hidden sm:block pointer-events-none absolute inset-6 border border-stone-900/10 dark:border-white/10 z-10"
       />
 
       {/* মূল কন্টেন্ট কন্টেইনার */}
       <div className="relative z-20 w-full max-w-[1400px] mx-auto px-8 sm:px-14 lg:px-20 xl:px-24 h-full flex flex-col justify-center pointer-events-none">
-        
-        {/* পয়েন্টার-ইভেন্ট নান করা হয়েছে যাতে মাউস ইভেন্ট কাজ করে */}
         <div className="max-w-2xl mt-20 pointer-events-auto">
-          
           {/* Eyebrow */}
-          <p className="hero-fade-up text-2xl sm:text-3xl font-medium text-[#ce893b] mb-4 tracking-wide font-serif italic">
+          <p className="hero-fade-up text-2xl sm:text-3xl font-medium text-[#b87328] dark:text-[#ce893b] mb-4 tracking-wide font-serif italic">
             {active.eyebrow}
           </p>
 
           {/* মূল হেডিং (Masking Effect) */}
           <div className="overflow-hidden">
-            <h1 className="hero-heading-line font-sans text-7xl sm:text-8xl xl:text-[7rem] font-black tracking-tighter leading-[0.85] text-white uppercase">
+            <h1 className="hero-heading-line font-sans text-7xl sm:text-8xl xl:text-[7rem] font-black tracking-tighter leading-[0.85] text-stone-900 dark:text-white uppercase">
               {active.headingLine1}
             </h1>
           </div>
           <div className="overflow-hidden">
-            <h1 className="hero-heading-line font-sans text-7xl sm:text-8xl xl:text-[7rem] font-black tracking-tighter leading-[0.85] text-white uppercase">
+            <h1 className="hero-heading-line font-sans text-7xl sm:text-8xl xl:text-[7rem] font-black tracking-tighter leading-[0.85] text-stone-900 dark:text-white uppercase">
               {active.headingLine2}
             </h1>
           </div>
 
           {/* বর্ণনা */}
-          <p className="hero-fade-up mt-8 text-base sm:text-lg text-stone-300 leading-relaxed max-w-lg font-light tracking-wide">
+          <p className="hero-fade-up mt-8 text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed max-w-lg font-normal dark:font-light tracking-wide">
             {active.description}
           </p>
 
@@ -201,11 +200,11 @@ export default function Hero() {
           <div className="hero-fade-up mt-12">
             <Link
               href={active.ctaHref}
-              className="group relative inline-flex items-center justify-center gap-4 min-w-[220px] px-8 py-5 bg-transparent border border-white/30 text-white text-sm font-bold tracking-[0.2em] uppercase overflow-hidden transition-colors duration-500 hover:text-black"
+              className="group relative inline-flex items-center justify-center gap-4 min-w-[220px] px-8 py-5 bg-transparent border border-stone-900/30 dark:border-white/30 text-stone-900 dark:text-white text-sm font-bold tracking-[0.2em] uppercase overflow-hidden transition-colors duration-500 hover:text-white dark:hover:text-black"
             >
               {/* হোভার করার সময় ভেতরে কালার ফিল হবে */}
-              <span className="absolute inset-0 w-full h-full bg-white origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out z-0"></span>
-              
+              <span className="absolute inset-0 w-full h-full bg-stone-900 dark:bg-white origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out z-0" />
+
               <span className="relative z-10">{active.ctaText}</span>
               <ArrowRight
                 size={18}
@@ -225,12 +224,12 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={name}
-            className="text-white/60 hover:text-white transition-colors duration-300"
+            className="text-stone-600 hover:text-stone-950 dark:text-white/60 dark:hover:text-white transition-colors duration-300"
           >
             <Icon size={20} strokeWidth={1.5} />
           </a>
         ))}
-        <div className="w-[1px] h-16 bg-white/20 mt-2"></div>
+        <div className="w-[1px] h-16 bg-stone-900/20 dark:bg-white/20 mt-2" />
       </div>
 
       {/* ডান দিকের ভার্টিক্যাল ট্যাগ */}
@@ -238,7 +237,7 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden md:flex items-center justify-center absolute right-8 top-1/2 -translate-y-1/2 z-20"
       >
-        <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] font-semibold tracking-[0.4em] uppercase text-white/40 select-none">
+        <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] font-semibold tracking-[0.4em] uppercase text-stone-700/60 dark:text-white/40 select-none">
           {active.tag}
         </span>
       </div>
@@ -258,12 +257,18 @@ export default function Hero() {
               aria-label={`Go to slide ${index + 1}`}
               className="group flex items-center gap-3 cursor-pointer"
             >
-              <span className={`h-[2px] transition-all duration-500 ${
-                isActive ? "w-8 bg-[#ce893b]" : "w-4 bg-white/20 group-hover:bg-white/50"
-              }`}></span>
-              <span className={`text-sm font-bold tabular-nums transition-colors duration-300 ${
-                isActive ? "text-white" : "text-white/40 group-hover:text-white/70"
-              }`}>
+              <span
+                className={`h-[2px] transition-all duration-500 ${isActive
+                    ? "w-8 bg-[#b87328] dark:bg-[#ce893b]"
+                    : "w-4 bg-stone-900/20 group-hover:bg-stone-900/50 dark:bg-white/20 dark:group-hover:bg-white/50"
+                  }`}
+              />
+              <span
+                className={`text-sm font-bold tabular-nums transition-colors duration-300 ${isActive
+                    ? "text-stone-950 dark:text-white"
+                    : "text-stone-600 group-hover:text-stone-900 dark:text-white/40 dark:group-hover:text-white/70"
+                  }`}
+              >
                 0{index + 1}
               </span>
             </button>

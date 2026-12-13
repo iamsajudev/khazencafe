@@ -87,6 +87,48 @@ const FALLBACK_PRODUCT_IMAGE =
 const FALLBACK_HEADER_IMAGE =
     "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1920&auto=format&fit=crop";
 
+const inFlightRequests = new Map<string, Promise<any>>();
+const responseCache = new Map<string, { data: any; expiresAt: number }>();
+
+async function fetchJsonDeduped(url: string, ttlMs = 30000): Promise<any> {
+    const now = Date.now();
+    const cached = responseCache.get(url);
+    if (cached && cached.expiresAt > now) {
+        return cached.data;
+    }
+
+    const existing = inFlightRequests.get(url);
+    if (existing) {
+        return existing;
+    }
+
+    const promise = (async () => {
+        try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) return null;
+            const json = await res.json();
+            if (json !== null && json !== undefined) {
+                responseCache.set(url, { data: json, expiresAt: Date.now() + ttlMs });
+            }
+            return json;
+        } catch {
+            return null;
+        } finally {
+            inFlightRequests.delete(url);
+        }
+    })();
+
+    inFlightRequests.set(url, promise);
+    return promise;
+}
+
+function extractList<T>(payload: any): T[] {
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload?.data)) return payload.data;
+    if (Array.isArray(payload?.products)) return payload.products;
+    return [];
+}
+
 function normalizeSlug(val: string): string {
     return decodeURIComponent(val || "")
         .trim()
@@ -145,7 +187,6 @@ export default function CategoryProductsComponent({
     const [brands, setBrands] = useState<ApiBrand[]>([]);
     const [allProducts, setAllProducts] = useState<ApiProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedBrand, setSelectedBrand] = useState<number | null>(null);
@@ -166,49 +207,18 @@ export default function CategoryProductsComponent({
         const loadCategoryPageData = async () => {
             try {
                 setIsLoading(true);
-                setError("");
 
-                const [catRes, brandRes, prodRes] = await Promise.all([
-                    fetch("/api/storefront/categories", { cache: "no-store" }),
-                    fetch("/api/storefront/brands", { cache: "no-store" }),
-                    fetch("/api/products?all=true", { cache: "no-store" }),
+                const [catJson, brandJson, prodJson] = await Promise.all([
+                    fetchJsonDeduped("/api/storefront/categories"),
+                    fetchJsonDeduped("/api/storefront/brands"),
+                    fetchJsonDeduped("/api/products?all=true"),
                 ]);
-
-                if (!prodRes.ok) {
-                    throw new Error(`Failed to load products (${prodRes.status})`);
-                }
-
-                const catJson = catRes.ok ? await catRes.json() : [];
-                const brandJson = brandRes.ok ? await brandRes.json() : [];
-                const prodJson = await prodRes.json();
 
                 if (!active) return;
 
-                const catList: ApiCategory[] = Array.isArray(catJson)
-                    ? catJson
-                    : Array.isArray(catJson?.data)
-                        ? catJson.data
-                        : [];
-
-                const brandList: ApiBrand[] = Array.isArray(brandJson)
-                    ? brandJson
-                    : Array.isArray(brandJson?.data)
-                        ? brandJson.data
-                        : [];
-
-                const prodList: ApiProduct[] = Array.isArray(prodJson)
-                    ? prodJson
-                    : Array.isArray(prodJson?.data)
-                        ? prodJson.data
-                        : [];
-
-                setCategories(catList);
-                setBrands(brandList);
-                setAllProducts(prodList);
-            } catch (err: any) {
-                if (active) {
-                    setError(err?.message || "Failed to load category products.");
-                }
+                setCategories(extractList<ApiCategory>(catJson));
+                setBrands(extractList<ApiBrand>(brandJson));
+                setAllProducts(extractList<ApiProduct>(prodJson));
             } finally {
                 if (active) {
                     setIsLoading(false);
@@ -248,27 +258,44 @@ export default function CategoryProductsComponent({
     const categoryProducts: DisplayProduct[] = useMemo(() => {
         const catId = currentCategory ? Number(currentCategory.id) : null;
         const catSlug = normalizeSlug(currentCategory?.slug || targetSlug);
+        const catNameSlug = normalizeSlug(currentCategory?.name || "");
 
         return allProducts
-            .filter((item) => {
-                const itemCatId =
-                    item.primary_category_id ?? item.category_id ?? item.category?.id;
-                const itemCatSlug = normalizeSlug(
-                    item.category_slug || item.category?.slug || ""
-                );
-                const itemCatNameSlug = normalizeSlug(
-                    item.category_name || item.category?.name || ""
-                );
+            .filter((item: any) => {
+                const candidateIds: number[] = [];
+                for (const rawId of [
+                    item.primary_category_id,
+                    item.category_id,
+                    item.category?.id,
+                    ...(Array.isArray(item.category_ids) ? item.category_ids : []),
+                    ...(Array.isArray(item.categories) ? item.categories.map((c: any) => c?.id) : []),
+                ]) {
+                    if (rawId !== null && rawId !== undefined && rawId !== "") {
+                        const num = Number(rawId);
+                        if (!Number.isNaN(num)) candidateIds.push(num);
+                    }
+                }
 
-                const matchesById =
-                    catId !== null &&
-                    itemCatId !== null &&
-                    itemCatId !== undefined &&
-                    Number(itemCatId) === catId;
+                const candidateSlugs: string[] = [];
+                for (const rawSlugVal of [
+                    item.category_slug,
+                    item.primary_category_slug,
+                    item.category?.slug,
+                    item.category_name,
+                    item.category?.name,
+                    ...(Array.isArray(item.categories)
+                        ? item.categories.flatMap((c: any) => [c?.slug, c?.name])
+                        : []),
+                ]) {
+                    const norm = normalizeSlug(String(rawSlugVal || ""));
+                    if (norm) candidateSlugs.push(norm);
+                }
 
+                const matchesById = catId !== null && candidateIds.includes(catId);
                 const matchesBySlug =
                     Boolean(catSlug) &&
-                    (itemCatSlug === catSlug || itemCatNameSlug === catSlug);
+                    (candidateSlugs.includes(catSlug) ||
+                        (Boolean(catNameSlug) && candidateSlugs.includes(catNameSlug)));
 
                 return matchesById || matchesBySlug;
             })
@@ -360,7 +387,13 @@ export default function CategoryProductsComponent({
             );
         },
         {
-            dependencies: [targetSlug, selectedBrand, searchQuery, sortBy, filteredProducts.length],
+            dependencies: [
+                targetSlug,
+                selectedBrand,
+                searchQuery,
+                sortBy,
+                filteredProducts.length,
+            ],
             scope: gridRef,
         }
     );
@@ -420,7 +453,10 @@ export default function CategoryProductsComponent({
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                         {availableBrands.length > 1 && (
                             <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-                                <SlidersHorizontal size={15} className="text-[#ce893b] shrink-0" />
+                                <SlidersHorizontal
+                                    size={15}
+                                    className="text-[#ce893b] shrink-0"
+                                />
                                 <select
                                     value={selectedBrand ?? ""}
                                     onChange={(e) =>
@@ -486,7 +522,8 @@ export default function CategoryProductsComponent({
                         {categories.map((cat) => {
                             const catSlug = normalizeSlug(cat.slug || cat.name);
                             const isCurrent =
-                                (currentCategory && Number(currentCategory.id) === Number(cat.id)) ||
+                                (currentCategory &&
+                                    Number(currentCategory.id) === Number(cat.id)) ||
                                 catSlug === targetSlug;
 
                             return (
@@ -494,8 +531,8 @@ export default function CategoryProductsComponent({
                                     key={cat.id}
                                     href={`/category/${cat.slug || catSlug}`}
                                     className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${isCurrent
-                                            ? "bg-[#ce893b] text-black"
-                                            : "bg-[#121212] text-stone-400 border border-white/10 hover:text-white hover:border-[#ce893b]/50"
+                                        ? "bg-[#ce893b] text-black"
+                                        : "bg-[#121212] text-stone-400 border border-white/10 hover:text-white hover:border-[#ce893b]/50"
                                         }`}
                                 >
                                     {cat.name}
@@ -510,20 +547,14 @@ export default function CategoryProductsComponent({
                     <div className="text-center py-24">
                         <div className="w-10 h-10 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto" />
                     </div>
-                ) : error ? (
-                    <div className="text-center py-24 bg-[#121212] rounded-2xl border border-white/5">
-                        <h3 className="text-xl font-bold text-white mb-2">
-                            Unable to load products
-                        </h3>
-                        <p className="text-stone-400">{error}</p>
-                    </div>
                 ) : filteredProducts.length === 0 ? (
                     <div className="text-center py-24 bg-[#121212] rounded-2xl border border-white/5 px-4">
                         <h3 className="text-2xl font-bold text-white mb-2">
                             No products found in {categoryTitle}
                         </h3>
                         <p className="text-stone-400 mb-6">
-                            Try clearing your search or brand filter, or explore other categories.
+                            Try clearing your search or brand filter, or explore other
+                            categories.
                         </p>
                         <div className="flex flex-wrap justify-center gap-3">
                             {(searchQuery || selectedBrand !== null) && (
@@ -598,8 +629,8 @@ export default function CategoryProductsComponent({
                                                 }
                                             }}
                                             className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer ${isInWishlist(item.id)
-                                                    ? "bg-[#ce893b] text-black"
-                                                    : "bg-white text-black hover:bg-[#ce893b]"
+                                                ? "bg-[#ce893b] text-black"
+                                                : "bg-white text-black hover:bg-[#ce893b]"
                                                 }`}
                                         >
                                             <Heart

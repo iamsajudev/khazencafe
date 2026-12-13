@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ===== Print Styles ===== */
 @media print {
@@ -55,4 +56,24 @@
     tr {
         page-break-inside: avoid;
     }
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+.skiptranslate:has(> iframe.goog-te-banner-frame),
+iframe.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+}
+
+body {
+    top: 0 !important;
+    position: static !important;
+}
+
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none !important;
 }

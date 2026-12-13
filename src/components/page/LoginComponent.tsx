@@ -49,7 +49,7 @@ export default function LoginComponent() {
             // স্টোরে শুধু ইউজারের ডাটা সেভ করুন (টোকেন সেভ করবেন না)
             login(data.user);
 
-            router.push('/');
+            router.push('/dashboard');
             router.refresh();
 
         } catch (err) {

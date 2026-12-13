@@ -2,8 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { User, Mail, Phone, MapPin, Save, AlertCircle, CheckCircle2, ShieldCheck } from "lucide-react";
-import PageHeader from "@/components/ui/PageHeader";
+import {
+    User,
+    Mail,
+    Phone,
+    MapPin,
+    Save,
+    AlertCircle,
+    CheckCircle2,
+    ShieldCheck,
+} from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { apiFetch } from "@/lib/api";
 
@@ -15,7 +23,6 @@ export default function ProfilePageComponent() {
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState("");
 
-    // ফর্ম স্টেট
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -23,7 +30,6 @@ export default function ProfilePageComponent() {
         address: "",
     });
 
-    // ইউজার লগইন না থাকলে লগইন পেজে পাঠান
     useEffect(() => {
         if (!isAuthenticated) {
             router.push("/login");
@@ -32,7 +38,7 @@ export default function ProfilePageComponent() {
                 name: user.name || "",
                 email: user.email || "",
                 phone: user.phone || "",
-                address: "", // আপনার API-তে ঠিকানা থাকলে সেটি এখানে বসান
+                address: (user as { address?: string }).address || "",
             });
         }
     }, [isAuthenticated, user, router]);
@@ -49,48 +55,53 @@ export default function ProfilePageComponent() {
         setIsSuccess(false);
 
         try {
-            // আপনার API ডকুমেন্ট অনুযায়ী প্রোফাইল আপডেট এন্ডপয়েন্ট
-            const response = await apiFetch('/auth/me', {
-                method: 'PUT',
+            const response = await apiFetch("/auth/me", {
+                method: "PUT",
                 body: JSON.stringify(formData),
             });
 
-            // স্টোর আপডেট করুন (রেসপন্স অনুযায়ী ডাটা নিন)
-            const updatedUser = response.data || response;
+            const updatedUser = response?.data || response;
             updateUser(updatedUser);
 
             setIsSuccess(true);
             setTimeout(() => setIsSuccess(false), 3000);
-
         } catch (err: any) {
-            setError(err.message || "Failed to update profile.");
+            setError(err?.message || "Failed to update profile.");
         } finally {
             setIsLoading(false);
         }
     };
 
-    if (!isAuthenticated) return null; // রিডাইরেক্ট হওয়ার আগ পর্যন্ত কিছু দেখাবে না
+    if (!isAuthenticated) return null;
+
+    const initial = user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] pb-24">
-
-            <div className="max-w-[1000px] mx-auto px-4 md:px-8 ">
+        <div className="bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-900 dark:text-white transition-colors duration-300">
+            <div className="max-w-[1000px] mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
                     {/* বাম দিক: ইউজার ইনফো কার্ড */}
                     <div className="lg:col-span-1">
-                        <div className="bg-[#121212] border border-white/5 rounded-3xl p-8 text-center sticky top-28">
-                            <div className="w-24 h-24 rounded-full bg-[#ce893b]/20 border-2 border-[#ce893b]/30 flex items-center justify-center mx-auto mb-6">
-                                <span className="text-4xl font-black text-[#ce893b]">
-                                    {user?.name?.charAt(0).toUpperCase()}
+                        <div className="bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 rounded-3xl p-8 text-center sticky top-28 shadow-xs dark:shadow-none transition-colors duration-300">
+                            <div className="w-24 h-24 rounded-full bg-[#ce893b]/15 dark:bg-[#ce893b]/20 border-2 border-[#ce893b]/40 flex items-center justify-center mx-auto mb-6">
+                                <span className="text-4xl font-black text-[#b87328] dark:text-[#ce893b]">
+                                    {initial}
                                 </span>
                             </div>
-                            <h2 className="text-xl font-bold text-white mb-1">{user?.name}</h2>
-                            <p className="text-stone-500 text-sm mb-6">{user?.email}</p>
+                            <h2 className="text-xl font-bold text-stone-900 dark:text-white mb-1">
+                                {user?.name || "Member"}
+                            </h2>
+                            <p className="text-stone-500 dark:text-stone-400 text-sm mb-6 break-all">
+                                {user?.email}
+                            </p>
 
-                            <div className="border-t border-white/10 pt-6">
-                                <div className="flex items-center gap-3 text-sm text-stone-400 justify-center">
-                                    <ShieldCheck size={16} className="text-[#ce893b]" /> Verified Account
+                            <div className="border-t border-stone-200 dark:border-white/10 pt-6">
+                                <div className="flex items-center gap-2.5 text-sm text-stone-600 dark:text-stone-400 justify-center">
+                                    <ShieldCheck
+                                        size={16}
+                                        className="text-[#b87328] dark:text-[#ce893b] shrink-0"
+                                    />
+                                    <span>Verified Account</span>
                                 </div>
                             </div>
                         </div>
@@ -98,22 +109,32 @@ export default function ProfilePageComponent() {
 
                     {/* ডান দিক: এডিট ফর্ম */}
                     <div className="lg:col-span-2">
-                        <div className="bg-[#121212] border border-white/5 rounded-3xl p-6 md:p-8">
-                            <h3 className="text-xl font-bold text-white mb-6">Edit Information</h3>
+                        <div className="bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 rounded-3xl p-6 md:p-8 shadow-xs dark:shadow-none transition-colors duration-300">
+                            <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-6">
+                                Edit Information
+                            </h3>
 
-                            {/* এরর মেসেজ */}
                             {error && (
                                 <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3">
-                                    <AlertCircle size={18} className="text-red-400 shrink-0 mt-0.5" />
-                                    <p className="text-sm text-red-400">{error}</p>
+                                    <AlertCircle
+                                        size={18}
+                                        className="text-red-600 dark:text-red-400 shrink-0 mt-0.5"
+                                    />
+                                    <p className="text-sm text-red-600 dark:text-red-400">
+                                        {error}
+                                    </p>
                                 </div>
                             )}
 
-                            {/* সাকসেস মেসেজ */}
                             {isSuccess && (
                                 <div className="mb-6 p-4 bg-green-500/10 border border-green-500/20 rounded-xl flex items-start gap-3">
-                                    <CheckCircle2 size={18} className="text-green-400 shrink-0 mt-0.5" />
-                                    <p className="text-sm text-green-400">Profile updated successfully!</p>
+                                    <CheckCircle2
+                                        size={18}
+                                        className="text-green-700 dark:text-green-400 shrink-0 mt-0.5"
+                                    />
+                                    <p className="text-sm text-green-700 dark:text-green-400">
+                                        Profile updated successfully!
+                                    </p>
                                 </div>
                             )}
 
@@ -121,75 +142,98 @@ export default function ProfilePageComponent() {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* নাম */}
                                     <div>
-                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Full Name</label>
+                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">
+                                            Full Name
+                                        </label>
                                         <div className="relative">
-                                            <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+                                            <User
+                                                size={18}
+                                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
+                                            />
                                             <input
                                                 type="text"
                                                 name="name"
                                                 value={formData.name}
                                                 onChange={handleInputChange}
                                                 required
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                                                className="w-full bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-xl py-3 pl-12 pr-4 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
 
-                                    {/* ইমেইল (সাধারণত এডিট করা যায় না) */}
+                                    {/* ইমেইল */}
                                     <div>
-                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Email Address</label>
+                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">
+                                            Email Address
+                                        </label>
                                         <div className="relative">
-                                            <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+                                            <Mail
+                                                size={18}
+                                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-600"
+                                            />
                                             <input
                                                 type="email"
                                                 name="email"
                                                 value={formData.email}
                                                 onChange={handleInputChange}
                                                 disabled
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-stone-500 text-sm cursor-not-allowed"
+                                                className="w-full bg-stone-100 dark:bg-white/[0.03] border border-stone-200 dark:border-white/10 rounded-xl py-3 pl-12 pr-4 text-stone-500 text-sm cursor-not-allowed"
                                             />
                                         </div>
-                                        <p className="text-xs text-stone-600 mt-1">Email cannot be changed.</p>
+                                        <p className="text-xs text-stone-500 dark:text-stone-600 mt-1">
+                                            Email cannot be changed.
+                                        </p>
                                     </div>
 
                                     {/* ফোন */}
                                     <div>
-                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Phone Number</label>
+                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">
+                                            Phone Number
+                                        </label>
                                         <div className="relative">
-                                            <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+                                            <Phone
+                                                size={18}
+                                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
+                                            />
                                             <input
                                                 type="tel"
                                                 name="phone"
                                                 value={formData.phone}
                                                 onChange={handleInputChange}
                                                 placeholder="+1 (555) 000-0000"
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                                                className="w-full bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-xl py-3 pl-12 pr-4 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
 
                                     {/* ঠিকানা */}
                                     <div>
-                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Address</label>
+                                        <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">
+                                            Address
+                                        </label>
                                         <div className="relative">
-                                            <MapPin size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+                                            <MapPin
+                                                size={18}
+                                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
+                                            />
                                             <input
                                                 type="text"
                                                 name="address"
                                                 value={formData.address}
                                                 onChange={handleInputChange}
                                                 placeholder="123 Coffee Street, NY"
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                                                className="w-full bg-[#faf8f5] dark:bg-white/5 border border-stone-300 dark:border-white/10 rounded-xl py-3 pl-12 pr-4 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="pt-6 border-t border-white/10">
+                                <div className="pt-6 border-t border-stone-200 dark:border-white/10">
                                     <button
                                         type="submit"
+                                        data-no-loader
                                         disabled={isLoading}
-                                        className="w-full md:w-auto flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                                        className="w-full md:w-auto flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-stone-900 hover:text-white dark:hover:bg-white dark:hover:text-black text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                                     >
                                         {isLoading ? (
                                             "Saving..."
