@@ -1,7 +1,11 @@
 import ProductDetailsComponent from "@/components/page/ProductDetailsComponent";
 
 
-export default function ProductDetailsPage({ params }: { params: { id: string } }) {
-    // বাস্তব অ্যাপে এখানে params.id দিয়ে API থেকে ডাটা ফেচ করবেন
-    return <ProductDetailsComponent />;
+export default async function ProductDetailsPage({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}) {
+    const { slug } = await params;
+    return <ProductDetailsComponent slug={slug} />;
 }
