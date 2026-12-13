@@ -41,7 +41,7 @@ const CONTACT_INFO = [
 ];
 
 export default function ContactPageComponent() {
-    const containerRef = useRef<HTMLElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
 
     useGSAP(

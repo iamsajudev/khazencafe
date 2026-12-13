@@ -36,7 +36,7 @@ const VALUES = [
 ];
 
 export default function AboutPageComponent() {
-    const containerRef = useRef<HTMLElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
 
     useGSAP(
         () => {

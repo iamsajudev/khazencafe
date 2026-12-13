@@ -1,3 +1,4 @@
+// src/store/useCartStore.ts
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -17,13 +18,14 @@ interface CartStore {
     addToCart: (item: Omit<CartItem, 'quantity'>) => void;
     removeFromCart: (id: number) => void;
     updateQuantity: (id: number, quantity: number) => void;
+    clearCart: () => void; // 👈 নতুন লাইন যোগ করুন
 }
 
 export const useCartStore = create<CartStore>()(
     persist(
         (set) => ({
             isCartOpen: false,
-            cartItems: [], // শুরুতে খালি
+            cartItems: [],
 
             openCart: () => set({ isCartOpen: true }),
             closeCart: () => set({ isCartOpen: false }),
@@ -49,10 +51,12 @@ export const useCartStore = create<CartStore>()(
                     item.id === id ? { ...item, quantity: Math.max(1, quantity) } : item
                 )
             })),
+
+            // 👇 নতুন ফাংশন
+            clearCart: () => set({ cartItems: [] }),
         }),
         {
-            name: 'khazen-cart-storage', // LocalStorage-এ যে নামে সেভ হবে
-            // isCartOpen স্টেটটি সেভ হবে না, যাতে রিলোড দিলে কার্ট ড্রয়ার নিজে থেকে খুলে না যায়
+            name: 'khazen-cart-storage',
             partialize: (state) => ({ cartItems: state.cartItems }),
         }
     )
