@@ -73,15 +73,8 @@ function syncTranslateCookie(lang: LangCode) {
         document.cookie = v;
     }
 
-    if (lang === "en") {
-        const resetVariants = getCookieVariants("googtrans", "/en/en");
-        for (const v of resetVariants) {
-            document.cookie = v;
-        }
-        return;
-    }
-
-    const activeVariants = getCookieVariants("googtrans", `/en/${lang}`);
+    const cookieValue = lang === "en" ? "/en/en" : `/en/${lang}`;
+    const activeVariants = getCookieVariants("googtrans", cookieValue);
     for (const v of activeVariants) {
         document.cookie = v;
     }
@@ -101,16 +94,13 @@ function applyTranslateCombo(lang: LangCode): boolean {
     const selectEl = document.querySelector<HTMLSelectElement>("select.goog-te-combo");
     if (!selectEl) return false;
 
-    const candidateValues =
-        lang === "en" ? ["en", ""] : [lang];
-
+    const candidateValues = lang === "en" ? ["en", ""] : [lang];
     for (const val of candidateValues) {
         const matchedOption = Array.from(selectEl.options).find(
             (opt) => opt.value === val
         );
         if (matchedOption) {
             selectEl.value = matchedOption.value;
-            selectEl.dispatchEvent(new Event("input", { bubbles: true }));
             selectEl.dispatchEvent(new Event("change", { bubbles: true }));
             return true;
         }
@@ -220,6 +210,7 @@ export default function TopBarControls() {
 
         if (retryTimerRef.current) {
             window.clearInterval(retryTimerRef.current);
+            retryTimerRef.current = null;
         }
 
         setIsSwitching(true);
@@ -287,7 +278,7 @@ export default function TopBarControls() {
                     </button>
 
                     {openMenu === "lang" && (
-                        <div className="absolute right-0 mt-2 w-44 max-h-64 overflow-y-auto bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-xl shadow-xl py-1.5 z-50">
+                        <div className="absolute right-0 mt-2 w-48 overflow-y-auto bg-white dark:bg-[#141414] border border-stone-200 dark:border-white/15 rounded-xl shadow-2xl py-1.5 z-[999]">
                             {LANGUAGES.map((item) => {
                                 const active = item.code === lang;
                                 return (
@@ -299,11 +290,11 @@ export default function TopBarControls() {
                                         className={`w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                                             active
                                                 ? "bg-[#ce893b]/15 text-[#b87328] dark:text-[#ce893b] font-bold"
-                                                : "text-stone-700 dark:text-stone-300 hover:bg-[#faf8f5] dark:hover:bg-white/5"
+                                                : "text-stone-800 dark:text-stone-200 hover:bg-[#faf8f5] dark:hover:bg-white/10"
                                         }`}
                                     >
-                                        <span className="flex items-center gap-2 truncate">
-                                            <span className="font-bold uppercase text-[10px] px-1.5 py-0.5 rounded bg-stone-100 dark:bg-white/10">
+                                        <span className="flex items-center gap-2.5 truncate">
+                                            <span className="font-bold uppercase text-[10px] w-7 text-center py-0.5 rounded bg-stone-100 dark:bg-white/10 text-stone-700 dark:text-stone-200 shrink-0">
                                                 {item.label}
                                             </span>
                                             <span className="truncate">{item.name}</span>
@@ -337,7 +328,7 @@ export default function TopBarControls() {
                     </button>
 
                     {openMenu === "currency" && (
-                        <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-xl shadow-xl py-1.5 z-50">
+                        <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-[#141414] border border-stone-200 dark:border-white/15 rounded-xl shadow-2xl py-1.5 z-[999]">
                             {CURRENCIES.map((item) => {
                                 const active = item.code === currency;
                                 return (
@@ -352,7 +343,7 @@ export default function TopBarControls() {
                                         className={`w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                                             active
                                                 ? "bg-[#ce893b]/15 text-[#b87328] dark:text-[#ce893b] font-bold"
-                                                : "text-stone-700 dark:text-stone-300 hover:bg-[#faf8f5] dark:hover:bg-white/5"
+                                                : "text-stone-800 dark:text-stone-200 hover:bg-[#faf8f5] dark:hover:bg-white/10"
                                         }`}
                                     >
                                         <span className="flex items-center gap-1.5">

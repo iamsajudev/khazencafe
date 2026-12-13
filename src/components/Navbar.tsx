@@ -81,12 +81,12 @@ export default function Navbar() {
     <header className="fixed -top-0.5 left-0 w-full z-50 transition-all duration-300">
       {/* টপ বার */}
       <div
-        className={`relative border-b text-[12px] transition-all duration-300 ${isScrolled
+        className={`relative z-40 border-b text-[12px] transition-all duration-300 ${isScrolled
           ? "h-0 opacity-0 py-0 border-transparent overflow-hidden pointer-events-none"
           : "h-[36px] opacity-100 overflow-visible"
           } bg-gradient-to-r from-[#faf8f5] via-[#f5efe6] to-[#faf8f5] text-stone-700 border-stone-200/90 dark:from-[#0a0a0a] dark:via-[#0a0a0a] dark:to-[#0a0a0a] dark:text-gray-300 dark:border-white/10`}
       >
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-full flex justify-between items-center relative z-10">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-full flex justify-between items-center relative z-40">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors cursor-pointer">
               <Phone size={13} /> (208) 555-0112
@@ -108,7 +108,7 @@ export default function Navbar() {
 
       {/* মেইন নেভবার */}
       <div
-        className={`relative w-full overflow-x-clip transition-all duration-300 ${isScrolled
+        className={`relative z-20 w-full overflow-x-clip transition-all duration-300 ${isScrolled
           ? "bg-gradient-to-b from-[#faf8f5]/95 via-[#f7f2ea]/95 to-[#f2eadf]/95 dark:from-black/45 dark:via-black/40 dark:to-black/35 backdrop-blur-md shadow-md"
           : "bg-gradient-to-b from-[#faf8f5]/90 via-[#f6f0e6]/80 to-transparent dark:from-transparent dark:via-transparent dark:to-transparent backdrop-blur-[2px] dark:backdrop-blur-none py-0"
           }`}
@@ -120,7 +120,7 @@ export default function Navbar() {
         />
 
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex justify-between items-center relative z-10">
-          <Link href="/" className="flex items-center z-50 relative group">
+          <Link href="/" className="flex items-center z-20 relative group">
             <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[100px] flex justify-start items-center transition-transform duration-300 group-hover:scale-105">
               <Image
                 src="/KhazenCaffeLogo.png"
@@ -150,7 +150,7 @@ export default function Navbar() {
           </nav>
 
           {/* ডান দিকের আইকন এবং বাটন */}
-          <div className="flex items-center gap-1 sm:gap-3 z-50 text-stone-900 dark:text-white">
+          <div className="flex items-center gap-1 sm:gap-3 z-20 text-stone-900 dark:text-white">
             <ThemeToggle />
 
             <button
