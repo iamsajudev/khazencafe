@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://admin.khazencafe.com/api/v1";
+
 export async function POST(req: Request) {
     try {
         const body = await req.json();
 
-        // ব্যাকএন্ড API-তে রিকোয়েস্ট পাঠান
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+        // ব্যাকএন্ড API-তে রিকোয়েস্ট পাঠান
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -16,25 +18,44 @@ export async function POST(req: Request) {
 
         const data = await response.json();
 
+        // যদি ব্যাকএন্ড এরর দেয়
         if (!response.ok) {
-            return NextResponse.json({ message: data.message || 'Login failed' }, { status: response.status });
+            return NextResponse.json(
+                { message: data.message || 'Login failed' },
+                { status: response.status }
+            );
+        }
+
+        // 🔥 টোকেন এবং ইউজার ডাটা সঠিকভাবে বের করুন
+        const token = data.token || data.access_token;
+        const user = data.data || data.user;
+
+        if (!token || !user) {
+            return NextResponse.json(
+                { message: "Invalid response from backend. Missing token or user data." },
+                { status: 500 }
+            );
         }
 
         // সফল হলে HttpOnly কুকি সেট করুন
-        const res = NextResponse.json({ user: data.data }, { status: 200 });
+        const res = NextResponse.json({ user }, { status: 200 });
 
         res.cookies.set({
             name: 'auth_token',
-            value: data.token,
-            httpOnly: true, // জাভাস্ক্রিপ্ট দিয়ে কুকি অ্যাক্সেস করা যাবে না (সিকিউর)
-            secure: process.env.NODE_ENV === 'production', // প্রোডাকশনে HTTPS-এ কাজ করবে
+            value: token,
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
             path: '/',
-            maxAge: 60 * 60 * 24 * 7, // ৭ দিন পর এক্সপায়ার হবে
+            maxAge: 60 * 60 * 24 * 7, // ৭ দিন
         });
 
         return res;
-    } catch (error) {
-        return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
+    } catch (error: any) {
+        console.error("Login API Error:", error.message);
+        return NextResponse.json(
+            { message: error.message || 'Internal Server Error' },
+            { status: 500 }
+        );
     }
 }
