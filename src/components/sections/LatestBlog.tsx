@@ -90,16 +90,16 @@ export default function LatestBlog() {
                 {/* সেকশন হেডার */}
                 <div className="blog-header flex flex-col md:flex-row justify-between items-end mb-14 gap-6">
                     <div>
-                        <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+                        <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                             From The Journal
                         </p>
                         <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-                            Latest <span className="text-[#c8a951] italic font-serif">Stories</span>
+                            Latest <span className="text-[#ce893b] italic font-serif">Stories</span>
                         </h2>
                     </div>
                     <Link
                         href="/blog"
-                        className="group flex items-center gap-2 text-white hover:text-[#c8a951] transition-colors pb-1 border-b border-transparent hover:border-[#c8a951]"
+                        className="group flex items-center gap-2 text-white hover:text-[#ce893b] transition-colors pb-1 border-b border-transparent hover:border-[#ce893b]"
                     >
                         <span className="text-sm font-bold uppercase tracking-widest">View All Articles</span>
                         <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -112,7 +112,7 @@ export default function LatestBlog() {
                         <Link
                             href={`/blog/${blog.id}`}
                             key={blog.id}
-                            className="blog-card group flex flex-col bg-[#121212] border border-white/5 rounded-2xl overflow-hidden hover:border-[#c8a951]/40 transition-all duration-500"
+                            className="blog-card group flex flex-col bg-[#121212] border border-white/5 rounded-2xl overflow-hidden hover:border-[#ce893b]/40 transition-all duration-500"
                         >
                             {/* ইমেজ সেকশন */}
                             <div className="relative h-60 overflow-hidden">
@@ -123,7 +123,7 @@ export default function LatestBlog() {
                                 />
 
                                 {/* ক্যাটাগরি ট্যাগ */}
-                                <div className="absolute top-4 left-4 bg-[#c8a951] text-black text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10">
+                                <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10">
                                     {blog.category}
                                 </div>
 
@@ -135,11 +135,11 @@ export default function LatestBlog() {
                             <div className="p-6 flex flex-col flex-grow">
                                 {/* মেটা ডেটা */}
                                 <div className="flex items-center gap-4 text-xs text-stone-400 mb-3">
-                                    <span className="flex items-center gap-1.5"><Calendar size={13} className="text-[#c8a951]" /> {blog.date}</span>
-                                    <span className="flex items-center gap-1.5"><Clock size={13} className="text-[#c8a951]" /> {blog.readTime}</span>
+                                    <span className="flex items-center gap-1.5"><Calendar size={13} className="text-[#ce893b]" /> {blog.date}</span>
+                                    <span className="flex items-center gap-1.5"><Clock size={13} className="text-[#ce893b]" /> {blog.readTime}</span>
                                 </div>
 
-                                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#c8a951] transition-colors leading-snug">
+                                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#ce893b] transition-colors leading-snug">
                                     {blog.title}
                                 </h3>
 
@@ -149,10 +149,10 @@ export default function LatestBlog() {
 
                                 {/* Read More বাটন */}
                                 <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
-                                    <span className="text-sm font-bold text-white group-hover:text-[#c8a951] transition-colors">
+                                    <span className="text-sm font-bold text-white group-hover:text-[#ce893b] transition-colors">
                                         Read Article
                                     </span>
-                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-[#c8a951] group-hover:text-black transition-all duration-300">
+                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-[#ce893b] group-hover:text-black transition-all duration-300">
                                         <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                                     </div>
                                 </div>

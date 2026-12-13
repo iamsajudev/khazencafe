@@ -55,7 +55,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
                                                 key={link.href}
                                                 href={link.href}
                                                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${isActive
-                                                    ? "bg-[#c8a951] text-black"
+                                                    ? "bg-[#ce893b] text-black"
                                                     : "text-stone-400 hover:text-white hover:bg-white/5"
                                                     }`}
                                             >

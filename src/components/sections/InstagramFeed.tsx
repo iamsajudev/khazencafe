@@ -42,7 +42,7 @@ export default function InstagramFeed() {
   return (
     <section ref={sectionRef} className="bg-[#0a0a0a] py-16 border-t border-white/5 overflow-hidden">
       <div className="text-center mb-10 px-4">
-        <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-2">
+        <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-2">
           @khazencafe
         </p>
         <h2 className="text-3xl md:text-4xl font-black text-white">Follow Our Journey</h2>
@@ -75,7 +75,7 @@ export default function InstagramFeed() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <Instagram size={32} className="text-[#c8a951]" />
+                <Instagram size={32} className="text-[#ce893b]" />
               </div>
             </a>
           ))}
@@ -95,7 +95,7 @@ export default function InstagramFeed() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
               />
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <Instagram size={32} className="text-[#c8a951]" />
+                <Instagram size={32} className="text-[#ce893b]" />
               </div>
             </a>
           ))}

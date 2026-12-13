@@ -23,7 +23,7 @@ export default function WishlistPage() {
             <div className="max-w-[1200px] mx-auto px-4 md:px-8 mt-12">
                 <div className="flex items-center justify-between mb-8">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                        Saved Items <span className="text-[#c8a951]">({wishlistItems.length})</span>
+                        Saved Items <span className="text-[#ce893b]">({wishlistItems.length})</span>
                     </h2>
                 </div>
 
@@ -38,7 +38,7 @@ export default function WishlistPage() {
                         </p>
                         <Link
                             href="/menu"
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#c8a951] text-black font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-white transition-colors"
+                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#ce893b] text-black font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-white transition-colors"
                         >
                             Explore Menu
                         </Link>
@@ -48,7 +48,7 @@ export default function WishlistPage() {
                         {wishlistItems.map((item) => (
                             <div
                                 key={item.id}
-                                className="group bg-[#121212] border border-white/5 rounded-2xl overflow-hidden hover:border-[#c8a951]/40 transition-colors duration-300"
+                                className="group bg-[#121212] border border-white/5 rounded-2xl overflow-hidden hover:border-[#ce893b]/40 transition-colors duration-300"
                             >
                                 <div className="relative h-64 overflow-hidden">
                                     <img
@@ -66,7 +66,7 @@ export default function WishlistPage() {
                                 </div>
 
                                 <div className="p-6">
-                                    <p className="text-[#c8a951] text-xs font-bold tracking-widest uppercase mb-2">
+                                    <p className="text-[#ce893b] text-xs font-bold tracking-widest uppercase mb-2">
                                         {item.category}
                                     </p>
                                     <h3 className="text-xl font-bold text-white mb-4">{item.name}</h3>
@@ -76,7 +76,7 @@ export default function WishlistPage() {
                                         <button
                                             disabled={!item.inStock}
                                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold uppercase tracking-wider transition-all ${item.inStock
-                                                ? "bg-[#c8a951] text-black hover:bg-white"
+                                                ? "bg-[#ce893b] text-black hover:bg-white"
                                                 : "bg-white/5 text-stone-500 cursor-not-allowed"
                                                 }`}
                                         >

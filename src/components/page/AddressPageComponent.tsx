@@ -130,7 +130,7 @@ export default function AddressPageComponent() {
                 </div>
                 <button
                     onClick={() => { setIsFormOpen(true); setEditingAddress(null); setFormData({ name: "", phone: "", address_line_1: "", city: "", state: "", postal_code: "", country_code: "BD" }); }}
-                    className="flex items-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors"
+                    className="flex items-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors"
                 >
                     <Plus size={16} /> Add New
                 </button>
@@ -147,23 +147,23 @@ export default function AddressPageComponent() {
             {/* অ্যাড্রেস লিস্ট */}
             {isLoading ? (
                 <div className="text-center py-12">
-                    <div className="w-10 h-10 border-4 border-[#c8a951] border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    <div className="w-10 h-10 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto"></div>
                 </div>
             ) : addresses.length === 0 ? (
                 <div className="text-center py-16 bg-[#0a0a0a] border border-white/5 rounded-2xl">
                     <MapPin size={48} className="text-stone-600 mx-auto mb-4" />
                     <h3 className="text-lg font-bold text-white mb-2">No addresses found</h3>
                     <p className="text-stone-400 text-sm mb-6">You haven't added any shipping addresses yet.</p>
-                    <button onClick={() => setIsFormOpen(true)} className="text-[#c8a951] hover:underline text-sm font-bold">
+                    <button onClick={() => setIsFormOpen(true)} className="text-[#ce893b] hover:underline text-sm font-bold">
                         + Add your first address
                     </button>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {addresses.map((address) => (
-                        <div key={address.id} className="relative bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 group hover:border-[#c8a951]/50 transition-colors">
+                        <div key={address.id} className="relative bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 group hover:border-[#ce893b]/50 transition-colors">
                             {address.is_default && (
-                                <span className="absolute top-4 right-4 text-[10px] font-bold text-[#c8a951] bg-[#c8a951]/10 px-2 py-1 rounded-full flex items-center gap-1">
+                                <span className="absolute top-4 right-4 text-[10px] font-bold text-[#ce893b] bg-[#ce893b]/10 px-2 py-1 rounded-full flex items-center gap-1">
                                     <CheckCircle2 size={10} /> Default
                                 </span>
                             )}
@@ -174,7 +174,7 @@ export default function AddressPageComponent() {
                                 {address.city}, {address.state} - {address.postal_code}
                             </p>
                             <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
-                                <button onClick={() => handleEdit(address)} className="flex items-center gap-1.5 text-xs font-bold text-stone-400 hover:text-[#c8a951] transition-colors">
+                                <button onClick={() => handleEdit(address)} className="flex items-center gap-1.5 text-xs font-bold text-stone-400 hover:text-[#ce893b] transition-colors">
                                     <Edit size={14} /> Edit
                                 </button>
                                 <button onClick={() => handleDelete(address.id)} className="flex items-center gap-1.5 text-xs font-bold text-stone-400 hover:text-red-400 transition-colors">
@@ -200,32 +200,32 @@ export default function AddressPageComponent() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Full Name</label>
-                                    <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                    <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                                 </div>
                                 <div>
                                     <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Phone</label>
-                                    <input type="text" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                    <input type="text" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                                 </div>
                             </div>
                             <div>
                                 <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Address Line 1</label>
-                                <input type="text" required value={formData.address_line_1} onChange={(e) => setFormData({ ...formData, address_line_1: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                <input type="text" required value={formData.address_line_1} onChange={(e) => setFormData({ ...formData, address_line_1: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                             </div>
                             <div className="grid grid-cols-3 gap-4">
                                 <div>
                                     <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">City</label>
-                                    <input type="text" required value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                    <input type="text" required value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                                 </div>
                                 <div>
                                     <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">State</label>
-                                    <input type="text" required value={formData.state} onChange={(e) => setFormData({ ...formData, state: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                    <input type="text" required value={formData.state} onChange={(e) => setFormData({ ...formData, state: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                                 </div>
                                 <div>
                                     <label className="text-xs text-stone-500 uppercase tracking-wider mb-2 block">Postal Code</label>
-                                    <input type="text" required value={formData.postal_code} onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951]" />
+                                    <input type="text" required value={formData.postal_code} onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b]" />
                                 </div>
                             </div>
-                            <button type="submit" className="w-full bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-3.5 rounded-xl transition-colors mt-2">
+                            <button type="submit" className="w-full bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-3.5 rounded-xl transition-colors mt-2">
                                 {editingAddress ? "Update Address" : "Save Address"}
                             </button>
                         </form>

@@ -32,7 +32,7 @@ export default function UserDashboardComponent() {
             {/* হেডার */}
             <div className="mb-8">
                 <h1 className="text-3xl font-black text-white mb-2">
-                    Welcome back, <span className="text-[#c8a951]">{user?.name.split(' ')[0]}</span>!
+                    Welcome back, <span className="text-[#ce893b]">{user?.name.split(' ')[0]}</span>!
                 </h1>
                 <p className="text-stone-400 text-sm">Here is a quick overview of your account activity.</p>
             </div>
@@ -40,7 +40,7 @@ export default function UserDashboardComponent() {
             {/* স্ট্যাটস কার্ড */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
-                    <div className="w-10 h-10 rounded-full bg-[#c8a951]/10 flex items-center justify-center text-[#c8a951] mb-4">
+                    <div className="w-10 h-10 rounded-full bg-[#ce893b]/10 flex items-center justify-center text-[#ce893b] mb-4">
                         <Package size={20} />
                     </div>
                     <p className="text-stone-500 text-xs uppercase tracking-wider mb-1">Total Orders</p>
@@ -48,7 +48,7 @@ export default function UserDashboardComponent() {
                 </div>
 
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
-                    <div className="w-10 h-10 rounded-full bg-[#c8a951]/10 flex items-center justify-center text-[#c8a951] mb-4">
+                    <div className="w-10 h-10 rounded-full bg-[#ce893b]/10 flex items-center justify-center text-[#ce893b] mb-4">
                         <ShoppingBag size={20} />
                     </div>
                     <p className="text-stone-500 text-xs uppercase tracking-wider mb-1">Total Spent</p>
@@ -56,7 +56,7 @@ export default function UserDashboardComponent() {
                 </div>
 
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
-                    <div className="w-10 h-10 rounded-full bg-[#c8a951]/10 flex items-center justify-center text-[#c8a951] mb-4">
+                    <div className="w-10 h-10 rounded-full bg-[#ce893b]/10 flex items-center justify-center text-[#ce893b] mb-4">
                         <Heart size={20} />
                     </div>
                     <p className="text-stone-500 text-xs uppercase tracking-wider mb-1">Wishlist Items</p>
@@ -68,7 +68,7 @@ export default function UserDashboardComponent() {
             <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-lg font-bold text-white">Recent Orders</h2>
-                    <Link href="/orders" className="text-xs text-[#c8a951] hover:underline flex items-center gap-1">
+                    <Link href="/orders" className="text-xs text-[#ce893b] hover:underline flex items-center gap-1">
                         View All <ArrowRight size={14} />
                     </Link>
                 </div>
@@ -76,14 +76,14 @@ export default function UserDashboardComponent() {
                 {recentOrders.length === 0 ? (
                     <div className="text-center py-8">
                         <p className="text-stone-500 mb-4">You haven&apos;t placed any orders yet.</p>
-                        <Link href="/shop" className="inline-flex items-center gap-2 bg-[#c8a951] text-black font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg hover:bg-white transition-colors">
+                        <Link href="/shop" className="inline-flex items-center gap-2 bg-[#ce893b] text-black font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg hover:bg-white transition-colors">
                             Start Shopping
                         </Link>
                     </div>
                 ) : (
                     <div className="space-y-4">
                         {recentOrders.map((order) => (
-                            <div key={order.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-white/5 rounded-xl hover:border-[#c8a951]/30 transition-colors">
+                            <div key={order.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-white/5 rounded-xl hover:border-[#ce893b]/30 transition-colors">
                                 <div>
                                     <p className="text-white font-bold text-sm">{order.id}</p>
                                     <p className="text-stone-500 text-xs mt-1 flex items-center gap-1">

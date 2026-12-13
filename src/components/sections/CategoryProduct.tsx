@@ -70,16 +70,16 @@ export default function CategoryProduct() {
         {/* হেডার */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div>
-            <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Curated Selection
             </p>
             <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-              Shop By <span className="text-[#c8a951] italic font-serif">Category</span>
+              Shop By <span className="text-[#ce893b] italic font-serif">Category</span>
             </h2>
           </div>
           <Link 
             href="/shop" 
-            className="group flex items-center gap-2 text-white hover:text-[#c8a951] transition-colors pb-1 border-b border-transparent hover:border-[#c8a951]"
+            className="group flex items-center gap-2 text-white hover:text-[#ce893b] transition-colors pb-1 border-b border-transparent hover:border-[#ce893b]"
           >
             <span className="text-sm font-bold uppercase tracking-widest">View All Products</span>
             <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -105,12 +105,12 @@ export default function CategoryProduct() {
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500" />
               
               {/* গোল্ডেন হোভার বর্ডার */}
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#c8a951]/50 transition-colors duration-500 rounded-2xl z-20" />
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ce893b]/50 transition-colors duration-500 rounded-2xl z-20" />
 
               {/* টেক্সট কন্টেন্ট */}
               <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end z-10">
                 <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <p className="text-[#c8a951] text-xs font-bold tracking-widest uppercase mb-1">
+                  <p className="text-[#ce893b] text-xs font-bold tracking-widest uppercase mb-1">
                     {cat.items}
                   </p>
                   <h3 className="text-2xl md:text-3xl font-black text-white">

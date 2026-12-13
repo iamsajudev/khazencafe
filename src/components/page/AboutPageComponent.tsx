@@ -107,12 +107,12 @@ export default function AboutPageComponent() {
                 <div className="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     {/* টেক্সট */}
                     <div className="space-y-6">
-                        <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase">
+                        <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase">
                             Since 2015
                         </p>
                         <h2 className="text-4xl md:text-5xl font-black text-white leading-[1.1]">
                             Crafting the perfect cup, <br />
-                            <span className="text-[#c8a951] italic font-serif">one bean at a time.</span>
+                            <span className="text-[#ce893b] italic font-serif">one bean at a time.</span>
                         </h2>
                         <p className="text-stone-400 text-sm md:text-base leading-relaxed">
                             What started as a small passion project in a tiny garage has now grown into one of the most beloved coffee destinations in the city. At Khazen Cafe, we believe that a great cup of coffee has the power to bring people together, spark creativity, and make everyday moments feel special.
@@ -122,7 +122,7 @@ export default function AboutPageComponent() {
                         </p>
                         <Link
                             href="/menu"
-                            className="inline-flex items-center gap-2 bg-[#c8a951] hover:bg-white text-black px-8 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300"
+                            className="inline-flex items-center gap-2 bg-[#ce893b] hover:bg-white text-black px-8 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300"
                         >
                             Explore Our Menu <ArrowRight size={18} />
                         </Link>
@@ -145,7 +145,7 @@ export default function AboutPageComponent() {
                 <div className="stats-grid max-w-[1300px] mx-auto px-4 md:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
                     {STATS.map((stat, idx) => (
                         <div key={idx} className="stat-item flex flex-col items-center text-center group">
-                            <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-[#c8a951] mb-4 group-hover:bg-[#c8a951] group-hover:text-black transition-all duration-300">
+                            <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-[#ce893b] mb-4 group-hover:bg-[#ce893b] group-hover:text-black transition-all duration-300">
                                 <stat.icon size={24} />
                             </div>
                             <h3 className="text-3xl md:text-4xl font-black text-white mb-1">{stat.value}</h3>
@@ -160,7 +160,7 @@ export default function AboutPageComponent() {
                 <div className="max-w-[1300px] mx-auto">
                     <div className="text-center mb-20">
                         <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                            Our Core <span className="text-[#c8a951] italic font-serif">Values</span>
+                            Our Core <span className="text-[#ce893b] italic font-serif">Values</span>
                         </h2>
                         <p className="text-stone-400 max-w-2xl mx-auto">
                             The principles that guide us from the moment we source our beans to the moment we hand you your cup.
@@ -188,7 +188,7 @@ export default function AboutPageComponent() {
 
                                     {/* টেক্সট */}
                                     <div className="value-text w-full lg:w-1/2 space-y-6">
-                                        <div className="w-12 h-12 rounded-full bg-[#c8a951]/10 flex items-center justify-center text-[#c8a951] font-black text-xl">
+                                        <div className="w-12 h-12 rounded-full bg-[#ce893b]/10 flex items-center justify-center text-[#ce893b] font-black text-xl">
                                             0{idx + 1}
                                         </div>
                                         <h3 className="text-3xl md:text-4xl font-bold text-white">{value.title}</h3>

@@ -77,7 +77,7 @@ export default function CategorySection() {
       {/* ব্যাকগ্রাউন্ডে হালকা গোল্ডেন গ্লো */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] bg-[#c8a951]/5 rounded-full blur-[120px]"
+        className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] bg-[#ce893b]/5 rounded-full blur-[120px]"
       />
 
       <div className="relative max-w-[1400px] mx-auto z-10">
@@ -85,16 +85,16 @@ export default function CategorySection() {
         {/* সেকশন হেডার */}
         <div className="category-header flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-xl">
-            <p className="text-[#c8a951] text-sm font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#ce893b] text-sm font-bold tracking-[0.2em] uppercase mb-3">
               Explore Our Menu
             </p>
             <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-              Browse by <span className="text-[#c8a951] italic font-serif">Category</span>
+              Browse by <span className="text-[#ce893b] italic font-serif">Category</span>
             </h2>
           </div>
           <Link
             href="/menu"
-            className="group flex items-center gap-2 text-white hover:text-[#c8a951] transition-colors pb-1 border-b border-transparent hover:border-[#c8a951]"
+            className="group flex items-center gap-2 text-white hover:text-[#ce893b] transition-colors pb-1 border-b border-transparent hover:border-[#ce893b]"
           >
             <span className="text-sm font-bold uppercase tracking-widest">View Full Menu</span>
             <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -122,7 +122,7 @@ export default function CategorySection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-500 group-hover:opacity-80" />
 
               {/* গোল্ডেন বর্ডার (হোভার করলে ভেতরে আসবে) */}
-              <div className="absolute inset-4 border border-white/20 group-hover:border-[#c8a951]/60 transition-colors duration-500 z-10" />
+              <div className="absolute inset-4 border border-white/20 group-hover:border-[#ce893b]/60 transition-colors duration-500 z-10" />
 
               {/* টেক্সট কন্টেন্ট */}
               <div className="absolute bottom-0 left-0 w-full p-8 flex justify-between items-end z-20">
@@ -130,7 +130,7 @@ export default function CategorySection() {
                   <h3 className="text-2xl font-bold text-white mb-1 group-hover:-translate-y-1 transition-transform duration-300">
                     {category.title}
                   </h3>
-                  <p className="text-sm text-[#c8a951] font-medium opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <p className="text-sm text-[#ce893b] font-medium opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                     {category.items}
                   </p>
                 </div>

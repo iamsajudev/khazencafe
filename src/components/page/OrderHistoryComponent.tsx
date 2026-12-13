@@ -41,7 +41,7 @@ export default function OrderHistoryComponent() {
                 </p>
                 <Link
                     href="/shop"
-                    className="inline-flex items-center gap-2 bg-[#c8a951] text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl hover:bg-white transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#ce893b] text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl hover:bg-white transition-colors"
                 >
                     <ShoppingBag size={18} /> Start Shopping
                 </Link>
@@ -88,7 +88,7 @@ export default function OrderHistoryComponent() {
                                         <p className="text-white font-bold text-sm">{item.name}</p>
                                         <p className="text-stone-500 text-xs">Qty: {item.quantity}</p>
                                     </div>
-                                    <p className="text-[#c8a951] font-bold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
+                                    <p className="text-[#ce893b] font-bold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
                                 </div>
                             ))}
                         </div>
@@ -96,17 +96,17 @@ export default function OrderHistoryComponent() {
                         {/* অর্ডার ফুটার */}
                         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
                             <div className="flex items-center gap-2 text-sm">
-                                <Truck size={16} className="text-[#c8a951]" />
+                                <Truck size={16} className="text-[#ce893b]" />
                                 <span className="text-stone-400">Delivering to: <span className="text-white">{order.shippingAddress.city}</span></span>
                             </div>
                             <div className="flex items-center gap-6">
                                 <div className="text-right">
                                     <p className="text-xs text-stone-500 uppercase tracking-wider">Total</p>
-                                    <p className="text-xl font-black text-[#c8a951]">${order.total.toFixed(2)}</p>
+                                    <p className="text-xl font-black text-[#ce893b]">${order.total.toFixed(2)}</p>
                                 </div>
                                 <button
                                     onClick={() => setSelectedOrder(order)}
-                                    className="flex items-center gap-2 text-sm text-white hover:text-[#c8a951] transition-colors font-bold uppercase tracking-wider"
+                                    className="flex items-center gap-2 text-sm text-white hover:text-[#ce893b] transition-colors font-bold uppercase tracking-wider"
                                 >
                                     <Eye size={16} /> Details
                                 </button>
@@ -133,7 +133,7 @@ export default function OrderHistoryComponent() {
                         <div className="p-6 md:p-8">
                             {/* মডাল হেডার */}
                             <div className="mb-6 pr-12">
-                                <span className="text-xs font-bold uppercase tracking-widest text-[#c8a951]">Order Details</span>
+                                <span className="text-xs font-bold uppercase tracking-widest text-[#ce893b]">Order Details</span>
                                 <h2 className="text-2xl font-black text-white mt-1">{selectedOrder.id}</h2>
                                 <p className="text-stone-400 text-sm mt-1">Placed on {selectedOrder.date}</p>
                             </div>
@@ -141,7 +141,7 @@ export default function OrderHistoryComponent() {
                             {/* স্ট্যাটাস */}
                             <div className="mb-8 p-4 rounded-xl bg-white/5 border border-white/10 flex justify-between items-center">
                                 <div className="flex items-center gap-3">
-                                    <Package className="text-[#c8a951]" size={20} />
+                                    <Package className="text-[#ce893b]" size={20} />
                                     <div>
                                         <p className="text-xs text-stone-500 uppercase tracking-wider">Status</p>
                                         <p className="text-white font-bold text-sm">{selectedOrder.status}</p>
@@ -166,7 +166,7 @@ export default function OrderHistoryComponent() {
                                                 <p className="text-white font-bold text-sm">{item.name}</p>
                                                 <p className="text-stone-500 text-xs">Qty: {item.quantity}</p>
                                             </div>
-                                            <p className="text-[#c8a951] font-bold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
+                                            <p className="text-[#ce893b] font-bold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -176,7 +176,7 @@ export default function OrderHistoryComponent() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-white/10">
                                 <div>
                                     <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                                        <MapPin size={14} className="text-[#c8a951]" /> Shipping Address
+                                        <MapPin size={14} className="text-[#ce893b]" /> Shipping Address
                                     </h3>
                                     <p className="text-stone-300 text-sm">{selectedOrder.shippingAddress.name}</p>
                                     <p className="text-stone-500 text-sm mt-1">{selectedOrder.shippingAddress.address}</p>
@@ -185,7 +185,7 @@ export default function OrderHistoryComponent() {
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                                        <CreditCard size={14} className="text-[#c8a951]" /> Payment Summary
+                                        <CreditCard size={14} className="text-[#ce893b]" /> Payment Summary
                                     </h3>
                                     <div className="flex justify-between text-sm mb-1">
                                         <span className="text-stone-500">Subtotal</span>
@@ -197,7 +197,7 @@ export default function OrderHistoryComponent() {
                                     </div>
                                     <div className="flex justify-between text-sm mt-3 pt-3 border-t border-white/10">
                                         <span className="text-white font-bold">Total</span>
-                                        <span className="text-[#c8a951] font-black text-lg">${selectedOrder.total.toFixed(2)}</span>
+                                        <span className="text-[#ce893b] font-black text-lg">${selectedOrder.total.toFixed(2)}</span>
                                     </div>
                                 </div>
                             </div>

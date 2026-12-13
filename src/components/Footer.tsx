@@ -104,7 +104,7 @@ export default function Footer() {
       {/* গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
       <div
         aria-hidden="true"
-        className="footer-glow pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full bg-[#c8a951]/10 blur-[100px]"
+        className="footer-glow pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full bg-[#ce893b]/10 blur-[100px]"
       />
 
       <div className="relative max-w-[1400px] mx-auto px-6 md:px-8 pt-20 pb-10">
@@ -135,9 +135,9 @@ export default function Footer() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-3 text-stone-300 hover:text-[#c8a951] transition-colors"
+                className="group flex items-center gap-3 text-stone-300 hover:text-[#ce893b] transition-colors"
               >
-                <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#c8a951] group-hover:bg-[#c8a951] group-hover:text-black group-hover:border-[#c8a951] transition-all duration-300">
+                <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#ce893b] group-hover:bg-[#ce893b] group-hover:text-black group-hover:border-[#ce893b] transition-all duration-300">
                   <Icon size={16} />
                 </span>
                 <span className="tracking-wide text-sm">{text}</span>
@@ -159,14 +159,14 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#c8a951] transition-colors"
+                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#ce893b] transition-colors"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-300">
                       {link.label}
                     </span>
                     <ArrowUpRight
                       size={14}
-                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#c8a951] transition-all duration-300"
+                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#ce893b] transition-all duration-300"
                     />
                   </Link>
                 </li>
@@ -184,14 +184,14 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#c8a951] transition-colors"
+                    className="group inline-flex items-center gap-2 text-stone-400 hover:text-[#ce893b] transition-colors"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-300">
                       {link.label}
                     </span>
                     <ArrowUpRight
                       size={14}
-                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#c8a951] transition-all duration-300"
+                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#ce893b] transition-all duration-300"
                     />
                   </Link>
                 </li>
@@ -209,7 +209,7 @@ export default function Footer() {
             </p>
 
             <form onSubmit={handleSubscribe} noValidate className="space-y-3">
-              <div className="flex items-center p-1.5 rounded-none bg-white/5 border border-white/10 focus-within:border-[#c8a951] transition-colors duration-300">
+              <div className="flex items-center p-1.5 rounded-none bg-white/5 border border-white/10 focus-within:border-[#ce893b] transition-colors duration-300">
                 <input
                   type="email"
                   value={email}
@@ -224,7 +224,7 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c8a951] hover:bg-white text-black text-sm font-bold uppercase tracking-wider shrink-0 transition-all duration-300 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ce893b] hover:bg-white text-black text-sm font-bold uppercase tracking-wider shrink-0 transition-all duration-300 cursor-pointer"
                 >
                   <span>Subscribe</span>
                   <Send size={14} />
@@ -233,7 +233,7 @@ export default function Footer() {
 
               {error && <p className="text-xs text-rose-400 pl-1 text-left">{error}</p>}
               {subscribed && (
-                <p className="inline-flex items-center gap-1.5 text-xs text-[#c8a951] pl-1 font-medium">
+                <p className="inline-flex items-center gap-1.5 text-xs text-[#ce893b] pl-1 font-medium">
                   <CheckCircle2 size={14} />
                   <span>Welcome to the Khazen Cafe circle!</span>
                 </p>
@@ -249,7 +249,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-stone-300 hover:-translate-y-1 active:scale-95 hover:bg-[#c8a951] hover:border-[#c8a951] hover:text-black transition-all duration-300"
+                  className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-stone-300 hover:-translate-y-1 active:scale-95 hover:bg-[#ce893b] hover:border-[#ce893b] hover:text-black transition-all duration-300"
                 >
                   <Icon size={18} />
                 </a>
@@ -262,7 +262,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 tracking-wide">
           <p>&copy; {new Date().getFullYear()} Khazen Cafe. All rights reserved.</p>
           <p className="text-stone-500">
-            Crafted with <span className="text-[#c8a951]">♥</span> for coffee lovers
+            Crafted with <span className="text-[#ce893b]">♥</span> for coffee lovers
           </p>
         </div>
       </div>

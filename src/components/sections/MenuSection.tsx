@@ -133,11 +133,11 @@ export default function MenuSection() {
 
                 {/* সেকশন হেডার */}
                 <div className="menu-header flex flex-col items-center text-center mb-12">
-                    <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+                    <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                         Taste The Difference
                     </p>
                     <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight mb-8">
-                        Our <span className="text-[#c8a951] italic font-serif">Menu</span>
+                        Our <span className="text-[#ce893b] italic font-serif">Menu</span>
                     </h2>
 
                     {/* ট্যাব বাটন */}
@@ -147,7 +147,7 @@ export default function MenuSection() {
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
                                 className={`px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 ${activeTab === tab
-                                        ? "bg-[#c8a951] text-black shadow-lg"
+                                        ? "bg-[#ce893b] text-black shadow-lg"
                                         : "text-stone-400 hover:text-white hover:bg-white/5"
                                     }`}
                             >
@@ -162,10 +162,10 @@ export default function MenuSection() {
                     {activeItems.map((item) => (
                         <div
                             key={item.id}
-                            className="menu-item group flex items-start gap-4 p-4 rounded-2xl bg-[#121212] border border-white/5 hover:border-[#c8a951]/40 transition-all duration-300 hover:shadow-[0_10px_40px_rgba(200,169,81,0.1)]"
+                            className="menu-item group flex items-start gap-4 p-4 rounded-2xl bg-[#121212] border border-white/5 hover:border-[#ce893b]/40 transition-all duration-300 hover:shadow-[0_10px_40px_rgba(200,169,81,0.1)]"
                         >
                             {/* ছোট গোলাকার ইমেজ */}
-                            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-2 border-white/10 group-hover:border-[#c8a951] transition-colors duration-300">
+                            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-2 border-white/10 group-hover:border-[#ce893b] transition-colors duration-300">
                                 <img
                                     src={item.image}
                                     alt={item.name}
@@ -176,16 +176,16 @@ export default function MenuSection() {
                             {/* কন্টেন্ট */}
                             <div className="flex-grow pt-1">
                                 <div className="flex justify-between items-start mb-1">
-                                    <h3 className="text-lg font-bold text-white group-hover:text-[#c8a951] transition-colors">
+                                    <h3 className="text-lg font-bold text-white group-hover:text-[#ce893b] transition-colors">
                                         {item.name}
                                     </h3>
-                                    <span className="text-lg font-black text-[#c8a951]">{item.price}</span>
+                                    <span className="text-lg font-black text-[#ce893b]">{item.price}</span>
                                 </div>
                                 <p className="text-xs text-stone-400 leading-relaxed mb-2 line-clamp-2">
                                     {item.description}
                                 </p>
                                 <div className="flex items-center gap-1">
-                                    <Star size={12} className="text-[#c8a951] fill-[#c8a951]" />
+                                    <Star size={12} className="text-[#ce893b] fill-[#ce893b]" />
                                     <span className="text-xs text-stone-500 font-medium">{item.rating}</span>
                                 </div>
                             </div>

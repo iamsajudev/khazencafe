@@ -59,28 +59,28 @@ export default function Navbar() {
         }`}>
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-full flex justify-between items-center text-gray-300">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 hover:text-[#c8a951] transition-colors cursor-pointer">
+            <span className="flex items-center gap-1.5 hover:text-[#ce893b] transition-colors cursor-pointer">
               <Phone size={13} /> (208) 555-0112
             </span>
-            <span className="hidden sm:flex items-center gap-1.5 hover:text-[#c8a951] transition-colors cursor-pointer">
+            <span className="hidden sm:flex items-center gap-1.5 hover:text-[#ce893b] transition-colors cursor-pointer">
               <Mail size={13} /> hello@khazencafe.com
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-1.5 font-medium text-gray-300">
             Free delivery & 40% Discount for next 3 orders! Place your 1st order in.
-            <ArrowUpRight size={13} className="text-[#c8a951]" />
+            <ArrowUpRight size={13} className="text-[#ce893b]" />
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden lg:flex items-center gap-1.5 hover:text-[#c8a951] transition-colors cursor-pointer">
+            <span className="hidden lg:flex items-center gap-1.5 hover:text-[#ce893b] transition-colors cursor-pointer">
               <Truck size={13} /> Tracking Orders
             </span>
             <div className="flex items-center gap-3 border-l border-white/20 pl-4">
-              <span className="flex items-center gap-1 cursor-pointer hover:text-[#c8a951] transition-colors">
+              <span className="flex items-center gap-1 cursor-pointer hover:text-[#ce893b] transition-colors">
                 🇬🇧 EN <ChevronDown size={12} />
               </span>
-              <span className="flex items-center gap-1 cursor-pointer hover:text-[#c8a951] transition-colors">
+              <span className="flex items-center gap-1 cursor-pointer hover:text-[#ce893b] transition-colors">
                 USD <ChevronDown size={12} />
               </span>
             </div>
@@ -107,12 +107,12 @@ export default function Navbar() {
 
           {/* ডেস্কটপ মেনু */}
           <nav className="hidden lg:flex items-center gap-9 text-[14px] font-medium tracking-wide text-gray-300">
-            <Link href="/" className="hover:text-[#c8a951] transition-colors flex items-center gap-1 group">Home</Link>
-            <Link href="/menu" className="hover:text-[#c8a951] transition-colors">Menu</Link>
-            <Link href="/about" className="hover:text-[#c8a951] transition-colors">About</Link>
-            <Link href="/shop" className="hover:text-[#c8a951] transition-colors flex items-center gap-1 group">Shop</Link>
-            <Link href="/blog" className="hover:text-[#c8a951] transition-colors">Blog</Link>
-            <Link href="/contact" className="hover:text-[#c8a951] transition-colors">Contact</Link>
+            <Link href="/" className="hover:text-[#ce893b] transition-colors flex items-center gap-1 group">Home</Link>
+            <Link href="/menu" className="hover:text-[#ce893b] transition-colors">Menu</Link>
+            <Link href="/about" className="hover:text-[#ce893b] transition-colors">About</Link>
+            <Link href="/shop" className="hover:text-[#ce893b] transition-colors flex items-center gap-1 group">Shop</Link>
+            <Link href="/blog" className="hover:text-[#ce893b] transition-colors">Blog</Link>
+            <Link href="/contact" className="hover:text-[#ce893b] transition-colors">Contact</Link>
           </nav>
 
           {/* ডান দিকের আইকন এবং বাটন */}
@@ -126,7 +126,7 @@ export default function Navbar() {
             <Link href="/wishlist" className="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors relative text-white hidden sm:flex">
               <Heart size={19} strokeWidth={1.5} />
               {isMounted && totalWishlistItems > 0 && (
-                <span className="absolute top-1.5 right-1.5 bg-[#c8a951] text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute top-1.5 right-1.5 bg-[#ce893b] text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {totalWishlistItems}
                 </span>
               )}
@@ -138,7 +138,7 @@ export default function Navbar() {
             >
               <ShoppingBag size={19} strokeWidth={1.5} />
               {isMounted && totalCartItems > 0 && (
-                <span className="absolute top-1.5 right-1.5 bg-[#c8a951] text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute top-1.5 right-1.5 bg-[#ce893b] text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {totalCartItems}
                 </span>
               )}
@@ -150,7 +150,7 @@ export default function Navbar() {
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
                 className={`flex items-center justify-center transition-colors relative ${isAuthenticated
                   ? "px-4 py-2 rounded-full gap-2 bg-white/5 hover:bg-white/10 text-white"
-                  : "w-10 h-10 rounded-full " + (isUserDropdownOpen ? "bg-[#c8a951] text-black" : "text-white hover:bg-white/10")
+                  : "w-10 h-10 rounded-full " + (isUserDropdownOpen ? "bg-[#ce893b] text-black" : "text-white hover:bg-white/10")
                   }`}
               >
                 <User size={19} strokeWidth={1.5} />
@@ -175,16 +175,16 @@ export default function Navbar() {
                     </div>
                     <div className="p-2">
                       <Link href="/dashboard" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/5 transition-colors">
-                        <LayoutDashboard size={16} className="text-[#c8a951]" /> Dashboard
+                        <LayoutDashboard size={16} className="text-[#ce893b]" /> Dashboard
                       </Link>
                       <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/5 transition-colors">
-                        <UserCircle size={16} className="text-[#c8a951]" /> My Profile
+                        <UserCircle size={16} className="text-[#ce893b]" /> My Profile
                       </Link>
                       <Link href="/orders" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/5 transition-colors">
-                        <Package size={16} className="text-[#c8a951]" /> My Orders
+                        <Package size={16} className="text-[#ce893b]" /> My Orders
                       </Link>
                       <Link href="/settings" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/5 transition-colors">
-                        <Settings size={16} className="text-[#c8a951]" /> Settings
+                        <Settings size={16} className="text-[#ce893b]" /> Settings
                       </Link>
                     </div>
                     <div className="p-2 border-t border-white/10">
@@ -204,14 +204,14 @@ export default function Navbar() {
                     <Link
                       href="/login"
                       onClick={() => setIsUserDropdownOpen(false)}
-                      className="w-full flex items-center justify-center gap-2 bg-[#c8a951] text-black font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg hover:bg-white transition-colors mb-2"
+                      className="w-full flex items-center justify-center gap-2 bg-[#ce893b] text-black font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg hover:bg-white transition-colors mb-2"
                     >
                       <LogIn size={16} /> Login
                     </Link>
                     <Link
                       href="/register"
                       onClick={() => setIsUserDropdownOpen(false)}
-                      className="w-full flex items-center justify-center gap-2 border border-white/20 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg hover:border-[#c8a951] hover:text-[#c8a951] transition-colors"
+                      className="w-full flex items-center justify-center gap-2 border border-white/20 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg hover:border-[#ce893b] hover:text-[#ce893b] transition-colors"
                     >
                       Register
                     </Link>
@@ -222,7 +222,7 @@ export default function Navbar() {
 
             {/* ডেস্কটপ রেজিস্টার বাটন (শুধু লগইন না থাকলে দেখাবে) */}
             {!isAuthenticated && (
-              <Link href="/register" className="hidden md:flex items-center gap-2 bg-[#c8a951] hover:bg-white text-black px-6 py-2.5 text-[13px] font-bold uppercase tracking-wider transition-all duration-300 ml-2">
+              <Link href="/register" className="hidden md:flex items-center gap-2 bg-[#ce893b] hover:bg-white text-black px-6 py-2.5 text-[13px] font-bold uppercase tracking-wider transition-all duration-300 ml-2">
                 Register <ArrowUpRight size={16} />
               </Link>
             )}
@@ -242,28 +242,28 @@ export default function Navbar() {
       <div className={`lg:hidden bg-[#0a0a0a] border-b border-white/10 transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? "max-h-[600px] py-6 opacity-100" : "max-h-0 py-0 opacity-0"
         }`}>
         <nav className="flex flex-col items-center gap-6 text-lg font-medium text-gray-300">
-          <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Home</Link>
-          <Link href="/menu" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Menu</Link>
-          <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">About</Link>
-          <Link href="/shop" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Shop</Link>
-          <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Blog</Link>
-          <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Contact</Link>
+          <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Home</Link>
+          <Link href="/menu" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Menu</Link>
+          <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">About</Link>
+          <Link href="/shop" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Shop</Link>
+          <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Blog</Link>
+          <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Contact</Link>
 
-          <Link href="/wishlist" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951] flex items-center gap-2">
-            Wishlist {isMounted && totalWishlistItems > 0 && <span className="bg-[#c8a951] text-black text-xs font-bold px-2 py-0.5 rounded-full">{totalWishlistItems}</span>}
+          <Link href="/wishlist" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b] flex items-center gap-2">
+            Wishlist {isMounted && totalWishlistItems > 0 && <span className="bg-[#ce893b] text-black text-xs font-bold px-2 py-0.5 rounded-full">{totalWishlistItems}</span>}
           </Link>
 
           {/* মোবাইলে ইউজার লিংক */}
           {isAuthenticated ? (
             <>
-              <Link href="/profile" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951]">Profile ({user?.name.split(' ')[0]})</Link>
+              <Link href="/profile" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b]">Profile ({user?.name.split(' ')[0]})</Link>
               <button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }} className="text-red-400 font-bold">Logout</button>
             </>
           ) : (
-            <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#c8a951] font-bold text-[#c8a951]">Login</Link>
+            <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#ce893b] font-bold text-[#ce893b]">Login</Link>
           )}
 
-          <Link href="/register" className="mt-4 px-8 py-3 bg-[#c8a951] text-black font-bold uppercase text-sm w-3/4 text-center" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link href="/register" className="mt-4 px-8 py-3 bg-[#ce893b] text-black font-bold uppercase text-sm w-3/4 text-center" onClick={() => setIsMobileMenuOpen(false)}>
             Register
           </Link>
         </nav>

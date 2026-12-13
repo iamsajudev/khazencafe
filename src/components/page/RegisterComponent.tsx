@@ -74,7 +74,7 @@ export default function RegisterComponent() {
         </div>
         <h2 className="text-3xl font-black text-white mb-3">Account Created!</h2>
         <p className="text-stone-400 mb-8">Your account has been created successfully. Redirecting to login...</p>
-        <div className="w-8 h-8 border-4 border-[#c8a951] border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <div className="w-8 h-8 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto"></div>
       </div>
     );
   }
@@ -141,7 +141,7 @@ export default function RegisterComponent() {
             value={formData.name}
             onChange={handleInputChange}
             placeholder="Full Name"
-            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
           />
         </div>
 
@@ -154,7 +154,7 @@ export default function RegisterComponent() {
             value={formData.email}
             onChange={handleInputChange}
             placeholder="Email Address"
-            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
           />
         </div>
 
@@ -167,7 +167,7 @@ export default function RegisterComponent() {
             value={formData.password}
             onChange={handleInputChange}
             placeholder="Password"
-            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
           />
           <button
             type="button"
@@ -187,7 +187,7 @@ export default function RegisterComponent() {
             value={formData.password_confirmation}
             onChange={handleInputChange}
             placeholder="Confirm Password"
-            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
           />
         </div>
 
@@ -197,7 +197,7 @@ export default function RegisterComponent() {
             submitIntent.current = e.nativeEvent.isTrusted;
           }}
           disabled={isLoading}
-          className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? "Creating Account..." : "Create Account"}
           {!isLoading && <ArrowRight size={18} />}
@@ -206,7 +206,7 @@ export default function RegisterComponent() {
 
       <p className="text-center text-sm text-stone-400 mt-8">
         Already have an account?{" "}
-        <Link href="/login" className="text-[#c8a951] font-bold hover:underline">
+        <Link href="/login" className="text-[#ce893b] font-bold hover:underline">
           Sign In
         </Link>
       </p>

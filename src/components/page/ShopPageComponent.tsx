@@ -73,7 +73,7 @@ export default function ShopPageComponent() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-6 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all duration-300 ${
                   activeCategory === cat
-                    ? "bg-[#c8a951] text-black shadow-lg"
+                    ? "bg-[#ce893b] text-black shadow-lg"
                     : "text-stone-400 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -89,7 +89,7 @@ export default function ShopPageComponent() {
               placeholder="Search products..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
             />
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function ShopPageComponent() {
           {filteredProducts.map((item) => (
             <div
               key={item.id}
-              className="shop-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#c8a951]/50 transition-colors duration-500 flex flex-col"
+              className="shop-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col"
             >
               <div className="relative h-64 overflow-hidden">
                 <Link href={`/product/${item.id}`} className="block w-full h-full">
@@ -110,12 +110,12 @@ export default function ShopPageComponent() {
                   />
                 </Link>
                 
-                <div className="absolute top-4 left-4 bg-[#c8a951] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
+                <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
                   {item.tag}
                 </div>
 
                 <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
-                  <Star size={12} className="text-[#c8a951] fill-[#c8a951]" />
+                  <Star size={12} className="text-[#ce893b] fill-[#ce893b]" />
                   {item.rating}
                 </div>
 
@@ -126,14 +126,14 @@ export default function ShopPageComponent() {
                       else addToWishlist({ ...item, inStock: true });
                     }}
                     className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 ${
-                      isInWishlist(item.id) ? "bg-[#c8a951] text-black" : "bg-white text-black hover:bg-[#c8a951]"
+                      isInWishlist(item.id) ? "bg-[#ce893b] text-black" : "bg-white text-black hover:bg-[#ce893b]"
                     }`}
                   >
                     <Heart size={16} fill={isInWishlist(item.id) ? "currentColor" : "none"} />
                   </button>
                   <button
                     onClick={() => openQuickView(item)}
-                    className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#c8a951] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                    className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                   >
                     <Eye size={16} />
                   </button>
@@ -141,7 +141,7 @@ export default function ShopPageComponent() {
               </div>
 
               <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#c8a951] transition-colors">
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
                   <Link href={`/product/${item.id}`}>{item.name}</Link>
                 </h3>
                 <p className="text-sm text-stone-400 leading-relaxed mb-4 flex-grow line-clamp-2">
@@ -155,7 +155,7 @@ export default function ShopPageComponent() {
                       addToCart({ id: item.id, name: item.name, price: item.priceNum, image: item.image });
                       openCart();
                     }}
-                    className="w-10 h-10 rounded-lg bg-[#c8a951]/10 text-[#c8a951] hover:bg-[#c8a951] hover:text-black flex items-center justify-center transition-all duration-300"
+                    className="w-10 h-10 rounded-lg bg-[#ce893b]/10 text-[#ce893b] hover:bg-[#ce893b] hover:text-black flex items-center justify-center transition-all duration-300"
                   >
                     <Plus size={18} />
                   </button>

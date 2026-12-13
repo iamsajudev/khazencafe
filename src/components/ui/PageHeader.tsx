@@ -34,7 +34,7 @@ export default function PageHeader({
             </div>
 
             {/* গোল্ডেন গ্লো */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#c8a951]/10 blur-[100px] rounded-full pointer-events-none z-0" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#ce893b]/10 blur-[100px] rounded-full pointer-events-none z-0" />
 
             <div className="relative max-w-[1300px] mx-auto z-10 py-20">
                 {/* ব্রেডক্রাম্ব */}
@@ -43,11 +43,11 @@ export default function PageHeader({
                         <div key={index} className="flex items-center gap-2">
                             {index > 0 && <ChevronRight size={14} className="text-stone-600" />}
                             {crumb.href ? (
-                                <Link href={crumb.href} className="hover:text-[#c8a951] transition-colors">
+                                <Link href={crumb.href} className="hover:text-[#ce893b] transition-colors">
                                     {crumb.label}
                                 </Link>
                             ) : (
-                                <span className="text-[#c8a951]">{crumb.label}</span>
+                                <span className="text-[#ce893b]">{crumb.label}</span>
                             )}
                         </div>
                     ))}

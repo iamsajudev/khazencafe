@@ -74,10 +74,10 @@ export default function Reservation() {
                     {/* বাম দিক: টেক্সট */}
                     <div className="lg:w-[40%] p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
                         {/* কার্ডের ভেতরে গোল্ডেন গ্লো */}
-                        <div className="absolute top-0 left-0 w-48 h-48 bg-[#c8a951]/20 blur-[60px] rounded-full -translate-x-1/2 -translate-y-1/2" />
+                        <div className="absolute top-0 left-0 w-48 h-48 bg-[#ce893b]/20 blur-[60px] rounded-full -translate-x-1/2 -translate-y-1/2" />
 
                         <div className="relative z-10 py-15">
-                            <p className="text-[#c8a951] text-[11px] font-bold tracking-[0.25em] uppercase mb-4">
+                            <p className="text-[#ce893b] text-[11px] font-bold tracking-[0.25em] uppercase mb-4">
                                 Exclusive Dining
                             </p>
                             <h2 className="text-3xl md:text-4xl font-black text-white leading-[1.15] mb-6">
@@ -90,7 +90,7 @@ export default function Reservation() {
                             {/* অতিরিক্ত তথ্য */}
                             <div className="space-y-4 border-t border-white/10 pt-6">
                                 <div className="flex items-center gap-3 text-stone-300">
-                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#c8a951]">
+                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#ce893b]">
                                         <Clock size={14} />
                                     </div>
                                     <div>
@@ -99,7 +99,7 @@ export default function Reservation() {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3 text-stone-300">
-                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#c8a951]">
+                                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#ce893b]">
                                         <Phone size={14} />
                                     </div>
                                     <div>
@@ -123,10 +123,10 @@ export default function Reservation() {
                                         type="text"
                                         required
                                         placeholder="Full Name"
-                                        className="w-full bg-transparent border-b border-white/20 py-3 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors peer placeholder-transparent"
+                                        className="w-full bg-transparent border-b border-white/20 py-3 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors peer placeholder-transparent"
                                         id="name"
                                     />
-                                    <label htmlFor="name" className="absolute left-0 top-3 text-stone-500 text-sm transition-all peer-focus:-top-3 peer-focus:text-xs peer-focus:text-[#c8a951] peer-valid:-top-3 peer-valid:text-xs peer-valid:text-[#c8a951]">
+                                    <label htmlFor="name" className="absolute left-0 top-3 text-stone-500 text-sm transition-all peer-focus:-top-3 peer-focus:text-xs peer-focus:text-[#ce893b] peer-valid:-top-3 peer-valid:text-xs peer-valid:text-[#ce893b]">
                                         Full Name
                                     </label>
                                 </div>
@@ -137,10 +137,10 @@ export default function Reservation() {
                                         type="tel"
                                         required
                                         placeholder="Phone Number"
-                                        className="w-full bg-transparent border-b border-white/20 py-3 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors peer placeholder-transparent"
+                                        className="w-full bg-transparent border-b border-white/20 py-3 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors peer placeholder-transparent"
                                         id="phone"
                                     />
-                                    <label htmlFor="phone" className="absolute left-0 top-3 text-stone-500 text-sm transition-all peer-focus:-top-3 peer-focus:text-xs peer-focus:text-[#c8a951] peer-valid:-top-3 peer-valid:text-xs peer-valid:text-[#c8a951]">
+                                    <label htmlFor="phone" className="absolute left-0 top-3 text-stone-500 text-sm transition-all peer-focus:-top-3 peer-focus:text-xs peer-focus:text-[#ce893b] peer-valid:-top-3 peer-valid:text-xs peer-valid:text-[#ce893b]">
                                         Phone Number
                                     </label>
                                 </div>
@@ -150,7 +150,7 @@ export default function Reservation() {
                                 {/* ডেট */}
                                 <div className="relative group">
                                     <label className="text-[11px] text-stone-500 uppercase tracking-wider mb-2 block">Select Date</label>
-                                    <div className="flex items-center border-b border-white/20 focus-within:border-[#c8a951] transition-colors pb-2">
+                                    <div className="flex items-center border-b border-white/20 focus-within:border-[#ce893b] transition-colors pb-2">
                                         <Calendar size={16} className="text-stone-500 mr-3" />
                                         <input
                                             type="date"
@@ -163,7 +163,7 @@ export default function Reservation() {
                                 {/* টাইম */}
                                 <div className="relative group">
                                     <label className="text-[11px] text-stone-500 uppercase tracking-wider mb-2 block">Select Time</label>
-                                    <div className="flex items-center border-b border-white/20 focus-within:border-[#c8a951] transition-colors pb-2">
+                                    <div className="flex items-center border-b border-white/20 focus-within:border-[#ce893b] transition-colors pb-2">
                                         <Clock size={16} className="text-stone-500 mr-3" />
                                         <input
                                             type="time"
@@ -177,7 +177,7 @@ export default function Reservation() {
                             {/* গেস্ট সংখ্যা */}
                             <div className="relative">
                                 <label className="text-[11px] text-stone-500 uppercase tracking-wider mb-2 block">Number of Guests</label>
-                                <div className="flex items-center border-b border-white/20 focus-within:border-[#c8a951] transition-colors pb-2">
+                                <div className="flex items-center border-b border-white/20 focus-within:border-[#ce893b] transition-colors pb-2">
                                     <Users size={16} className="text-stone-500 mr-3" />
                                     <select
                                         required
@@ -199,7 +199,7 @@ export default function Reservation() {
                             <div className="pt-4">
                                 <button
                                     type="submit"
-                                    className="group relative w-full bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden"
+                                    className="group relative w-full bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden"
                                 >
                                     {isSubmitted ? (
                                         <span className="flex items-center gap-2">

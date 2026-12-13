@@ -24,7 +24,7 @@ export default function ForgotPasswordComponent() {
       {/* ফিরে যাওয়ার বাটন */}
       <Link 
         href="/login" 
-        className="inline-flex items-center gap-2 text-stone-400 hover:text-[#c8a951] transition-colors text-sm font-medium mb-8"
+        className="inline-flex items-center gap-2 text-stone-400 hover:text-[#ce893b] transition-colors text-sm font-medium mb-8"
       >
         <ArrowLeft size={16} /> Back to Login
       </Link>
@@ -49,14 +49,14 @@ export default function ForgotPasswordComponent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address"
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 disabled:opacity-70"
+              className="w-full flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 disabled:opacity-70"
             >
               {isLoading ? "Sending Link..." : "Send Reset Link"}
               {!isLoading && <ArrowRight size={18} />}
@@ -66,8 +66,8 @@ export default function ForgotPasswordComponent() {
       ) : (
         /* সফলভাবে ইমেইল পাঠানোর পরের স্টেট */
         <div className="text-center lg:text-left bg-[#121212] border border-white/10 rounded-2xl p-8">
-          <div className="w-16 h-16 rounded-full bg-[#c8a951]/10 flex items-center justify-center mx-auto lg:mx-0 mb-6">
-            <CheckCircle2 size={32} className="text-[#c8a951]" />
+          <div className="w-16 h-16 rounded-full bg-[#ce893b]/10 flex items-center justify-center mx-auto lg:mx-0 mb-6">
+            <CheckCircle2 size={32} className="text-[#ce893b]" />
           </div>
           <h2 className="text-2xl font-bold text-white mb-3">Check your email</h2>
           <p className="text-stone-400 text-sm leading-relaxed mb-6">
@@ -78,7 +78,7 @@ export default function ForgotPasswordComponent() {
             Didn&apos;t receive the email? Check your spam folder or{" "}
             <button 
               onClick={() => setIsSent(false)} 
-              className="text-[#c8a951] hover:underline font-medium"
+              className="text-[#ce893b] hover:underline font-medium"
             >
               try another email address
             </button>.

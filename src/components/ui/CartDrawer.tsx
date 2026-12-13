@@ -41,13 +41,13 @@ export default function CartDrawer() {
         <div className="flex items-center justify-between p-6 border-b border-white/10">
           <h2 className="text-xl font-black text-white flex items-center gap-2">
             Your Cart
-            <span className="text-[#c8a951] text-sm bg-[#c8a951]/10 px-2 py-0.5 rounded-full">
+            <span className="text-[#ce893b] text-sm bg-[#ce893b]/10 px-2 py-0.5 rounded-full">
               {cartItems.length}
             </span>
           </h2>
           <button
             onClick={closeCart}
-            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone-400 hover:bg-[#c8a951] hover:text-black transition-colors"
+            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-stone-400 hover:bg-[#ce893b] hover:text-black transition-colors"
           >
             <X size={20} />
           </button>
@@ -64,7 +64,7 @@ export default function CartDrawer() {
               <p className="text-stone-400 text-sm mb-6">Add some delicious items to get started.</p>
               <button
                 onClick={closeCart}
-                className="px-6 py-3 bg-[#c8a951] text-black text-sm font-bold uppercase tracking-wider rounded-lg hover:bg-white transition-colors"
+                className="px-6 py-3 bg-[#ce893b] text-black text-sm font-bold uppercase tracking-wider rounded-lg hover:bg-white transition-colors"
               >
                 Continue Shopping
               </button>
@@ -87,7 +87,7 @@ export default function CartDrawer() {
                       <Trash2 size={16} />
                     </button>
                   </div>
-                  <p className="text-[#c8a951] font-bold text-sm mb-3">${item.price.toFixed(2)}</p>
+                  <p className="text-[#ce893b] font-bold text-sm mb-3">${item.price.toFixed(2)}</p>
                   
                   <div className="flex items-center justify-between mt-auto">
                     <div className="flex items-center gap-3 bg-white/5 rounded-lg px-2 py-1 border border-white/10">
@@ -122,7 +122,7 @@ export default function CartDrawer() {
             <p className="text-xs text-stone-500 mb-6 text-center">Shipping & taxes calculated at checkout.</p>
             <Link
               href="/checkout"
-              className="w-full flex items-center justify-center py-4 bg-[#c8a951] text-black font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-white transition-colors"
+              className="w-full flex items-center justify-center py-4 bg-[#ce893b] text-black font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-white transition-colors"
               onClick={closeCart}
             >
               Proceed to Checkout

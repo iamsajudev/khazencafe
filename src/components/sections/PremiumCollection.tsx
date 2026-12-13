@@ -102,20 +102,20 @@ export default function PremiumCollection() {
         {/* হেডার */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div>
-            <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Curated For You
             </p>
             <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-              Premium <span className="text-[#c8a951] italic font-serif">Collection</span>
+              Premium <span className="text-[#ce893b] italic font-serif">Collection</span>
             </h2>
           </div>
           
           {/* স্লাইডার নেভিগেশন বাটন */}
           <div className="flex items-center gap-3">
-            <button className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-[#c8a951] hover:text-black hover:border-[#c8a951] transition-all">
+            <button className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-[#ce893b] hover:text-black hover:border-[#ce893b] transition-all">
               <ArrowRight size={20} className="rotate-180" />
             </button>
-            <button className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-[#c8a951] hover:text-black hover:border-[#c8a951] transition-all">
+            <button className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-[#ce893b] hover:text-black hover:border-[#ce893b] transition-all">
               <ArrowRight size={20} />
             </button>
           </div>
@@ -162,8 +162,8 @@ export default function PremiumCollection() {
                   }}
                   className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 ${
                     isInWishlist(item.id)
-                      ? "bg-[#c8a951] text-black"
-                      : "bg-white text-black hover:bg-[#c8a951]"
+                      ? "bg-[#ce893b] text-black"
+                      : "bg-white text-black hover:bg-[#ce893b]"
                   }`}
                   title="Add to Wishlist"
                 >
@@ -172,7 +172,7 @@ export default function PremiumCollection() {
                 
                 <button
                   onClick={() => openQuickView(getQuickViewData(item))}
-                  className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#c8a951] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                  className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                   title="Quick View"
                 >
                   <Eye size={16} />
@@ -182,10 +182,10 @@ export default function PremiumCollection() {
               {/* টেক্সট কন্টেন্ট */}
               <div className="relative z-10 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-2xl font-bold text-white group-hover:text-[#c8a951] transition-colors">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-[#ce893b] transition-colors">
                     {item.title}
                   </h3>
-                  <span className="text-lg font-black text-[#c8a951]">{item.price}</span>
+                  <span className="text-lg font-black text-[#ce893b]">{item.price}</span>
                 </div>
                 
                 <p className="text-sm text-stone-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 mb-4 line-clamp-2">
@@ -203,14 +203,14 @@ export default function PremiumCollection() {
                       });
                       openCart();
                     }}
-                    className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-widest hover:text-[#c8a951] transition-colors cursor-pointer"
+                    className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-widest hover:text-[#ce893b] transition-colors cursor-pointer"
                   >
                     Add to Cart <Plus size={16} />
                   </button>
                   
                   <Link 
                     href={`/shop/${item.id}`}
-                    className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-[#c8a951] group-hover:text-black transition-colors"
+                    className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-[#ce893b] group-hover:text-black transition-colors"
                   >
                     <ArrowUpRight size={16} />
                   </Link>

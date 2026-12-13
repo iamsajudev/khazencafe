@@ -44,7 +44,7 @@ export default function AuthLayout({
             {/* ডান দিক: ফর্ম কন্টেন্ট */}
             <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative">
                 {/* মোবাইলের জন্য গোল্ডেন গ্লো */}
-                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#c8a951]/10 blur-[100px] rounded-full pointer-events-none" />
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#ce893b]/10 blur-[100px] rounded-full pointer-events-none" />
 
                 <div className="w-full max-w-md relative z-10">
                     {children}

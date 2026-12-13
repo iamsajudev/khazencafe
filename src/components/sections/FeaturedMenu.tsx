@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { Plus, Star, ArrowRight, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
-import { useQuickViewStore } from "@/store/useQuickViewStore"; // নতুন ইমপোর্ট
+import { useQuickViewStore } from "@/store/useQuickViewStore";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -58,10 +58,9 @@ const MENU_ITEMS = [
 export default function FeaturedMenu() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // স্টোর থেকে ফাংশন নিন
   const { addToCart, openCart } = useCartStore();
   const { addToWishlist, removeFromWishlist, wishlistItems } = useWishlistStore();
-  const { openQuickView } = useQuickViewStore(); // Quick View স্টোর
+  const { openQuickView } = useQuickViewStore();
 
   useGSAP(
     () => {
@@ -99,28 +98,25 @@ export default function FeaturedMenu() {
       className="relative bg-[#0a0a0a] py-24 px-4 md:px-8 overflow-hidden"
     >
       <div className="relative max-w-[1400px] mx-auto z-10">
-
-        {/* সেকশন হেডার */}
         <div className="menu-header flex flex-col items-center text-center mb-16">
-          <p className="text-[#c8a951] text-sm font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#ce893b] text-sm font-bold tracking-[0.2em] uppercase mb-3">
             Handpicked For You
           </p>
           <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-            Featured <span className="text-[#c8a951] italic font-serif">Menu</span>
+            Featured <span className="text-[#ce893b] italic font-serif">Menu</span>
           </h2>
           <p className="mt-4 text-stone-400 max-w-2xl text-sm md:text-base font-light">
             Discover our most loved coffee blends and freshly baked pastries, crafted to perfection by our expert baristas.
           </p>
         </div>
 
-        {/* মেনু গ্রিড */}
         <div className="menu-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {MENU_ITEMS.map((item) => (
-            <div
+            <Link
+              href={`/product/${item.id}`}
               key={item.id}
-              className="menu-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#c8a951]/50 transition-colors duration-500 flex flex-col"
+              className="menu-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col cursor-pointer"
             >
-              {/* ইমেজ সেকশন */}
               <div className="relative h-60 overflow-hidden">
                 <img
                   src={item.image}
@@ -128,21 +124,21 @@ export default function FeaturedMenu() {
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
 
-                {/* ট্যাগ */}
-                <div className="absolute top-4 left-4 bg-[#c8a951] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
+                <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
                   {item.tag}
                 </div>
 
-                {/* রেটিং */}
                 <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
-                  <Star size={12} className="text-[#c8a951] fill-[#c8a951]" />
+                  <Star size={12} className="text-[#ce893b] fill-[#ce893b]" />
                   {item.rating}
                 </div>
 
-                {/* হোভার করলে দৃশ্যমান হবে: Wishlist এবং Quick View */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 z-20">
+                  {/* Wishlist বাটন: preventDefault() যাতে লিংক কাজ না করে */}
                   <button
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
                       if (isInWishlist(item.id)) {
                         removeFromWishlist(item.id);
                       } else {
@@ -157,18 +153,22 @@ export default function FeaturedMenu() {
                       }
                     }}
                     className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isInWishlist(item.id)
-                        ? "bg-[#c8a951] text-black"
-                        : "bg-white text-black hover:bg-[#c8a951]"
+                        ? "bg-[#ce893b] text-black"
+                        : "bg-white text-black hover:bg-[#ce893b]"
                       }`}
                     title="Add to Wishlist"
                   >
                     <Heart size={18} fill={isInWishlist(item.id) ? "currentColor" : "none"} />
                   </button>
 
-                  {/* Quick View বাটন (Link এর পরিবর্তে button) */}
+                  {/* Quick View বাটন: preventDefault() যাতে লিংক কাজ না করে */}
                   <button
-                    onClick={() => openQuickView(item)}
-                    className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#c8a951] flex items-center justify-center transition-colors"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      openQuickView(item);
+                    }}
+                    className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-colors"
                     title="Quick View"
                   >
                     <Eye size={18} />
@@ -176,23 +176,24 @@ export default function FeaturedMenu() {
                 </div>
               </div>
 
-              {/* কন্টেন্ট সেকশন */}
               <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#c8a951] transition-colors">
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
                   {item.name}
                 </h3>
                 <p className="text-sm text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
                   {item.description}
                 </p>
 
-                {/* প্রাইস এবং অ্যাড বাটন */}
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
                   <span className="text-2xl font-black text-white">
                     {item.price}
                   </span>
 
+                  {/* Add to Cart বাটন: preventDefault() যাতে লিংক কাজ না করে */}
                   <button
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
                       addToCart({
                         id: item.id,
                         name: item.name,
@@ -201,24 +202,23 @@ export default function FeaturedMenu() {
                       });
                       openCart();
                     }}
-                    className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#c8a951] text-[#c8a951] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
+                    className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
                   >
-                    <span className="absolute inset-0 bg-[#c8a951] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out"></span>
+                    <span className="absolute inset-0 bg-[#ce893b] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out"></span>
                     <span className="relative z-10 flex items-center gap-1.5">
                       Add <Plus size={14} />
                     </span>
                   </button>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
-        {/* নিচের ভিউ অল বাটন */}
         <div className="mt-16 text-center">
           <Link
             href="/menu"
-            className="group inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white text-sm font-bold uppercase tracking-widest hover:border-[#c8a951] hover:text-[#c8a951] transition-all duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white text-sm font-bold uppercase tracking-widest hover:border-[#ce893b] hover:text-[#ce893b] transition-all duration-300"
           >
             Explore Full Menu
             <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" />

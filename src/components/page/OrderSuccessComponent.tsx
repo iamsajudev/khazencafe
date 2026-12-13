@@ -44,8 +44,8 @@ export default function OrderSuccessComponent() {
 
                 {/* সাকসেস হেডার */}
                 <div className="text-center mb-12">
-                    <div className="success-icon w-24 h-24 rounded-full bg-[#c8a951]/10 border-4 border-[#c8a951]/20 flex items-center justify-center mx-auto mb-6">
-                        <CheckCircle2 size={48} className="text-[#c8a951]" />
+                    <div className="success-icon w-24 h-24 rounded-full bg-[#ce893b]/10 border-4 border-[#ce893b]/20 flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle2 size={48} className="text-[#ce893b]" />
                     </div>
                     <h1 className="success-text text-4xl md:text-5xl font-black text-white mb-4">
                         Thank You For Your Order!
@@ -66,7 +66,7 @@ export default function OrderSuccessComponent() {
                             </div>
                             <div className="text-right sm:text-right w-full sm:w-auto">
                                 <p className="text-xs text-stone-500 uppercase tracking-wider mb-1">Order Date</p>
-                                <p className="text-sm font-bold text-[#c8a951]">{latestOrder.date}</p>
+                                <p className="text-sm font-bold text-[#ce893b]">{latestOrder.date}</p>
                             </div>
                         </div>
 
@@ -75,7 +75,7 @@ export default function OrderSuccessComponent() {
                             {/* আইটেম লিস্ট */}
                             <div>
                                 <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-                                    <ShoppingBag size={16} className="text-[#c8a951]" /> Items Ordered
+                                    <ShoppingBag size={16} className="text-[#ce893b]" /> Items Ordered
                                 </h3>
                                 <div className="space-y-3">
                                     {latestOrder.items.map((item) => (
@@ -85,7 +85,7 @@ export default function OrderSuccessComponent() {
                                                 <p className="text-white font-bold text-sm">{item.name}</p>
                                                 <p className="text-stone-500 text-xs">Qty: {item.quantity}</p>
                                             </div>
-                                            <p className="text-[#c8a951] font-black">${(item.price * item.quantity).toFixed(2)}</p>
+                                            <p className="text-[#ce893b] font-black">${(item.price * item.quantity).toFixed(2)}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -95,7 +95,7 @@ export default function OrderSuccessComponent() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-white/10">
                                 <div>
                                     <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                                        <MapPin size={16} className="text-[#c8a951]" /> Shipping To
+                                        <MapPin size={16} className="text-[#ce893b]" /> Shipping To
                                     </h3>
                                     <p className="text-stone-400 text-sm">{latestOrder.shippingAddress.name}</p>
                                     <p className="text-stone-500 text-sm mt-1">{latestOrder.shippingAddress.address}</p>
@@ -103,7 +103,7 @@ export default function OrderSuccessComponent() {
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                                        <CreditCard size={16} className="text-[#c8a951]" /> Payment Summary
+                                        <CreditCard size={16} className="text-[#ce893b]" /> Payment Summary
                                     </h3>
                                     <div className="flex justify-between text-sm mb-1">
                                         <span className="text-stone-500">Total Amount</span>
@@ -111,7 +111,7 @@ export default function OrderSuccessComponent() {
                                     </div>
                                     <div className="flex justify-between text-sm">
                                         <span className="text-stone-500">Status</span>
-                                        <span className="text-[#c8a951] font-bold flex items-center gap-1">
+                                        <span className="text-[#ce893b] font-bold flex items-center gap-1">
                                             <Package size={14} /> {latestOrder.status}
                                         </span>
                                     </div>
@@ -131,7 +131,7 @@ export default function OrderSuccessComponent() {
                     </Link>
                     <Link
                         href="/shop"
-                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#c8a951] text-black font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-xl hover:bg-white transition-colors"
+                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#ce893b] text-black font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-xl hover:bg-white transition-colors"
                     >
                         Continue Shopping <ArrowRight size={18} />
                     </Link>

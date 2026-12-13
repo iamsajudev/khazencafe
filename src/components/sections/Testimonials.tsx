@@ -85,17 +85,17 @@ export default function Testimonials() {
       className="relative bg-[#0a0a0a] py-24 px-4 md:px-8 border-t border-white/5 overflow-hidden"
     >
       {/* ব্যাকগ্রাউন্ড গোল্ডেন গ্লো */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#c8a951]/5 rounded-full blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#ce893b]/5 rounded-full blur-[120px]" />
 
       <div className="max-w-[1000px] mx-auto z-10 relative">
         
         {/* সেকশন টাইটেল */}
         <div className="text-center mb-16">
-          <p className="text-[#c8a951] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#ce893b] text-xs font-bold tracking-[0.2em] uppercase mb-3">
             What Our Customers Say
           </p>
           <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-            Customer <span className="text-[#c8a951] italic font-serif">Stories</span>
+            Customer <span className="text-[#ce893b] italic font-serif">Stories</span>
           </h2>
         </div>
 
@@ -109,7 +109,7 @@ export default function Testimonials() {
             {/* ৫ তারকা রেটিং */}
             <div className="flex items-center gap-1 mb-6">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} className="fill-[#c8a951] text-[#c8a951]" />
+                <Star key={i} size={18} className="fill-[#ce893b] text-[#ce893b]" />
               ))}
             </div>
 
@@ -123,23 +123,23 @@ export default function Testimonials() {
               <img
                 src={TESTIMONIALS[activeIndex].image}
                 alt={TESTIMONIALS[activeIndex].name}
-                className="w-16 h-16 rounded-full object-cover border-2 border-[#c8a951]/30 mb-4"
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#ce893b]/30 mb-4"
               />
               <h4 className="text-white font-bold text-lg">{TESTIMONIALS[activeIndex].name}</h4>
-              <p className="text-[#c8a951] text-sm font-medium">{TESTIMONIALS[activeIndex].role}</p>
+              <p className="text-[#ce893b] text-sm font-medium">{TESTIMONIALS[activeIndex].role}</p>
             </div>
           </div>
 
           {/* নেভিগেশন বাটন (বাম ও ডান) */}
           <button
             onClick={prevSlide}
-            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#c8a951] hover:text-black hover:border-[#c8a951] transition-all z-20 cursor-pointer"
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#ce893b] hover:text-black hover:border-[#ce893b] transition-all z-20 cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#c8a951] hover:text-black hover:border-[#c8a951] transition-all z-20 cursor-pointer"
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#ce893b] hover:text-black hover:border-[#ce893b] transition-all z-20 cursor-pointer"
           >
             <ChevronRight size={20} />
           </button>
@@ -152,7 +152,7 @@ export default function Testimonials() {
               key={index}
               onClick={() => setActiveIndex(index)}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                activeIndex === index ? "w-8 bg-[#c8a951]" : "w-2 bg-white/20 hover:bg-white/40"
+                activeIndex === index ? "w-8 bg-[#ce893b]" : "w-2 bg-white/20 hover:bg-white/40"
               }`}
             />
           ))}

@@ -62,7 +62,7 @@ export default function ProductShowcase() {
             <Link
               href={item.link}
               key={item.id}
-              className="showcase-card group relative h-[450px] lg:h-[500px] rounded-3xl overflow-hidden flex flex-col justify-end p-8 md:p-10 border border-white/10 hover:border-[#c8a951]/50 transition-colors duration-500"
+              className="showcase-card group relative h-[450px] lg:h-[500px] rounded-3xl overflow-hidden flex flex-col justify-end p-8 md:p-10 border border-white/10 hover:border-[#ce893b]/50 transition-colors duration-500"
             >
               {/* ব্যাকগ্রাউন্ড ইমেজ (জুম ইফেক্টসহ) */}
               <div className="absolute inset-0 w-full h-full overflow-hidden bg-gray-900">
@@ -83,10 +83,10 @@ export default function ProductShowcase() {
               {/* টেক্সট কন্টেন্ট */}
               <div className="relative z-20 w-full flex items-end justify-between">
                 <div className="max-w-[80%]">
-                  <p className="text-[#c8a951] text-sm font-bold tracking-widest uppercase mb-2">
+                  <p className="text-[#ce893b] text-sm font-bold tracking-widest uppercase mb-2">
                     {item.subtitle}
                   </p>
-                  <h3 className="text-3xl md:text-4xl font-black text-white mb-3 group-hover:text-[#c8a951] transition-colors duration-300">
+                  <h3 className="text-3xl md:text-4xl font-black text-white mb-3 group-hover:text-[#ce893b] transition-colors duration-300">
                     {item.title}
                   </h3>
                   <p className="text-stone-300 text-sm md:text-base leading-relaxed opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
@@ -95,7 +95,7 @@ export default function ProductShowcase() {
                 </div>
 
                 {/* গোল্ডেন অ্যারো বাটন */}
-                <div className="w-14 h-14 rounded-full bg-[#c8a951] text-black flex items-center justify-center shrink-0 opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500">
+                <div className="w-14 h-14 rounded-full bg-[#ce893b] text-black flex items-center justify-center shrink-0 opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500">
                   <ArrowUpRight size={24} />
                 </div>
               </div>

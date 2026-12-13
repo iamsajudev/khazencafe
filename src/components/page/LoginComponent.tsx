@@ -125,7 +125,7 @@ export default function LoginComponent() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Email Address"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                     />
                 </div>
 
@@ -137,7 +137,7 @@ export default function LoginComponent() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Password"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                     />
                     <button
                         type="button"
@@ -150,7 +150,7 @@ export default function LoginComponent() {
 
                 {/* পাসওয়ার্ড ভুলে যাওয়া লিংক */}
                 <div className="flex justify-end">
-                    <Link href="/forgot-password" className="text-xs text-[#c8a951] hover:underline">
+                    <Link href="/forgot-password" className="text-xs text-[#ce893b] hover:underline">
                         Forgot Password?
                     </Link>
                 </div>
@@ -161,7 +161,7 @@ export default function LoginComponent() {
                         submitIntent.current = e.nativeEvent.isTrusted;
                     }}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300 mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                     {isLoading ? "Signing In..." : "Sign In"}
                     {!isLoading && <ArrowRight size={18} />}
@@ -171,7 +171,7 @@ export default function LoginComponent() {
             {/* ফুটার লিংক */}
             <p className="text-center text-sm text-stone-400 mt-8">
                 Don&apos;t have an account?{" "}
-                <Link href="/register" className="text-[#c8a951] font-bold hover:underline">
+                <Link href="/register" className="text-[#ce893b] font-bold hover:underline">
                     Create Account
                 </Link>
             </p>

@@ -176,7 +176,7 @@ export default function Hero() {
         <div className="max-w-2xl mt-20 pointer-events-auto">
           
           {/* Eyebrow */}
-          <p className="hero-fade-up text-2xl sm:text-3xl font-medium text-[#c8a951] mb-4 tracking-wide font-serif italic">
+          <p className="hero-fade-up text-2xl sm:text-3xl font-medium text-[#ce893b] mb-4 tracking-wide font-serif italic">
             {active.eyebrow}
           </p>
 
@@ -259,7 +259,7 @@ export default function Hero() {
               className="group flex items-center gap-3 cursor-pointer"
             >
               <span className={`h-[2px] transition-all duration-500 ${
-                isActive ? "w-8 bg-[#c8a951]" : "w-4 bg-white/20 group-hover:bg-white/50"
+                isActive ? "w-8 bg-[#ce893b]" : "w-4 bg-white/20 group-hover:bg-white/50"
               }`}></span>
               <span className={`text-sm font-bold tabular-nums transition-colors duration-300 ${
                 isActive ? "text-white" : "text-white/40 group-hover:text-white/70"

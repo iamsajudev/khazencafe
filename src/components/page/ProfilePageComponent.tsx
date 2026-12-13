@@ -80,8 +80,8 @@ export default function ProfilePageComponent() {
                     {/* বাম দিক: ইউজার ইনফো কার্ড */}
                     <div className="lg:col-span-1">
                         <div className="bg-[#121212] border border-white/5 rounded-3xl p-8 text-center sticky top-28">
-                            <div className="w-24 h-24 rounded-full bg-[#c8a951]/20 border-2 border-[#c8a951]/30 flex items-center justify-center mx-auto mb-6">
-                                <span className="text-4xl font-black text-[#c8a951]">
+                            <div className="w-24 h-24 rounded-full bg-[#ce893b]/20 border-2 border-[#ce893b]/30 flex items-center justify-center mx-auto mb-6">
+                                <span className="text-4xl font-black text-[#ce893b]">
                                     {user?.name?.charAt(0).toUpperCase()}
                                 </span>
                             </div>
@@ -90,7 +90,7 @@ export default function ProfilePageComponent() {
 
                             <div className="border-t border-white/10 pt-6">
                                 <div className="flex items-center gap-3 text-sm text-stone-400 justify-center">
-                                    <ShieldCheck size={16} className="text-[#c8a951]" /> Verified Account
+                                    <ShieldCheck size={16} className="text-[#ce893b]" /> Verified Account
                                 </div>
                             </div>
                         </div>
@@ -130,7 +130,7 @@ export default function ProfilePageComponent() {
                                                 value={formData.name}
                                                 onChange={handleInputChange}
                                                 required
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
@@ -163,7 +163,7 @@ export default function ProfilePageComponent() {
                                                 value={formData.phone}
                                                 onChange={handleInputChange}
                                                 placeholder="+1 (555) 000-0000"
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
@@ -179,7 +179,7 @@ export default function ProfilePageComponent() {
                                                 value={formData.address}
                                                 onChange={handleInputChange}
                                                 placeholder="123 Coffee Street, NY"
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                             />
                                         </div>
                                     </div>
@@ -189,7 +189,7 @@ export default function ProfilePageComponent() {
                                     <button
                                         type="submit"
                                         disabled={isLoading}
-                                        className="w-full md:w-auto flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                                        className="w-full md:w-auto flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm px-8 py-3.5 rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                                     >
                                         {isLoading ? (
                                             "Saving..."

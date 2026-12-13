@@ -107,9 +107,9 @@ export default function ContactPageComponent() {
                     {CONTACT_INFO.map((info, idx) => (
                         <div
                             key={idx}
-                            className="contact-info-card group bg-[#121212] border border-white/5 rounded-2xl p-6 hover:border-[#c8a951]/40 transition-colors duration-300"
+                            className="contact-info-card group bg-[#121212] border border-white/5 rounded-2xl p-6 hover:border-[#ce893b]/40 transition-colors duration-300"
                         >
-                            <div className="w-12 h-12 rounded-xl bg-[#c8a951]/10 flex items-center justify-center text-[#c8a951] mb-6 group-hover:bg-[#c8a951] group-hover:text-black transition-all duration-300">
+                            <div className="w-12 h-12 rounded-xl bg-[#ce893b]/10 flex items-center justify-center text-[#ce893b] mb-6 group-hover:bg-[#ce893b] group-hover:text-black transition-all duration-300">
                                 <info.icon size={22} />
                             </div>
                             <h3 className="text-white font-bold text-lg mb-2">{info.title}</h3>
@@ -118,7 +118,7 @@ export default function ContactPageComponent() {
                                 href={info.link}
                                 target={info.link.startsWith("http") ? "_blank" : undefined}
                                 rel={info.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                                className="text-[#c8a951] text-xs font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
+                                className="text-[#ce893b] text-xs font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1"
                             >
                                 {info.action} <span className="text-lg leading-none">→</span>
                             </a>
@@ -132,11 +132,11 @@ export default function ContactPageComponent() {
                     {/* বাম দিক: ফর্ম */}
                     <div className="contact-form-wrapper bg-[#121212] border border-white/5 rounded-3xl p-8 md:p-10 relative overflow-hidden">
                         {/* গোল্ডেন গ্লো */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#c8a951]/10 blur-[80px] rounded-full pointer-events-none" />
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#ce893b]/10 blur-[80px] rounded-full pointer-events-none" />
 
                         <div className="relative z-10">
                             <div className="flex items-center gap-3 mb-2">
-                                <MessageSquare className="text-[#c8a951]" size={24} />
+                                <MessageSquare className="text-[#ce893b]" size={24} />
                                 <h2 className="text-3xl font-black text-white">Send a Message</h2>
                             </div>
                             <p className="text-stone-400 text-sm mb-8">Fill out the form below and our team will get back to you within 24 hours.</p>
@@ -149,7 +149,7 @@ export default function ContactPageComponent() {
                                             type="text"
                                             required
                                             placeholder="John Doe"
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                         />
                                     </div>
                                     <div>
@@ -158,7 +158,7 @@ export default function ContactPageComponent() {
                                             type="email"
                                             required
                                             placeholder="john@example.com"
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                         />
                                     </div>
                                 </div>
@@ -169,7 +169,7 @@ export default function ContactPageComponent() {
                                         type="text"
                                         required
                                         placeholder="How can we help you?"
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                                     />
                                 </div>
 
@@ -179,13 +179,13 @@ export default function ContactPageComponent() {
                                         required
                                         rows={4}
                                         placeholder="Write your message here..."
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#c8a951] transition-colors resize-none"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors resize-none"
                                     ></textarea>
                                 </div>
 
                                 <button
                                     type="submit"
-                                    className="w-full flex items-center justify-center gap-2 bg-[#c8a951] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300"
+                                    className="w-full flex items-center justify-center gap-2 bg-[#ce893b] hover:bg-white text-black font-bold uppercase tracking-wider text-sm py-4 rounded-xl transition-all duration-300"
                                 >
                                     {isSubmitted ? (
                                         <>

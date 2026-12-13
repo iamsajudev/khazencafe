@@ -61,7 +61,7 @@ export default function QuickViewModal() {
                 {/* ক্লোজ বাটন */}
                 <button
                     onClick={closeQuickView}
-                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-[#c8a951] hover:text-black transition-colors z-30"
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-[#ce893b] hover:text-black transition-colors z-30"
                 >
                     <X size={20} />
                 </button>
@@ -74,7 +74,7 @@ export default function QuickViewModal() {
                             alt={activeProduct.name}
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute top-4 left-4 bg-[#c8a951] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                             {activeProduct.tag}
                         </div>
                     </div>
@@ -82,7 +82,7 @@ export default function QuickViewModal() {
                     {/* ডান দিক: কন্টেন্ট */}
                     <div className="p-6 md:p-10 flex flex-col">
                         <div className="flex items-center gap-1 mb-3">
-                            <Star size={16} className="text-[#c8a951] fill-[#c8a951]" />
+                            <Star size={16} className="text-[#ce893b] fill-[#ce893b]" />
                             <span className="text-white text-sm font-bold">{activeProduct.rating}</span>
                             <span className="text-stone-500 text-sm ml-1">(120+ reviews)</span>
                         </div>
@@ -90,7 +90,7 @@ export default function QuickViewModal() {
                         <h2 className="text-3xl font-black text-white mb-3">{activeProduct.name}</h2>
                         <p className="text-stone-400 text-sm leading-relaxed mb-6">{activeProduct.description}</p>
 
-                        <div className="text-3xl font-black text-[#c8a951] mb-8">
+                        <div className="text-3xl font-black text-[#ce893b] mb-8">
                             {activeProduct.price}
                         </div>
 
@@ -115,7 +115,7 @@ export default function QuickViewModal() {
 
                                 <button
                                     onClick={handleAddToCart}
-                                    className="flex-1 flex items-center justify-center gap-2 bg-[#c8a951] text-black font-bold uppercase tracking-wider text-sm py-3.5 rounded-xl hover:bg-white transition-colors"
+                                    className="flex-1 flex items-center justify-center gap-2 bg-[#ce893b] text-black font-bold uppercase tracking-wider text-sm py-3.5 rounded-xl hover:bg-white transition-colors"
                                 >
                                     <ShoppingBag size={18} /> Add to Cart
                                 </button>
@@ -138,8 +138,8 @@ export default function QuickViewModal() {
                                     }
                                 }}
                                 className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider border transition-colors ${isInWishlist
-                                        ? "border-[#c8a951] text-[#c8a951] bg-[#c8a951]/10"
-                                        : "border-white/20 text-white hover:border-[#c8a951] hover:text-[#c8a951]"
+                                        ? "border-[#ce893b] text-[#ce893b] bg-[#ce893b]/10"
+                                        : "border-white/20 text-white hover:border-[#ce893b] hover:text-[#ce893b]"
                                     }`}
                             >
                                 <Heart size={18} fill={isInWishlist ? "currentColor" : "none"} />
