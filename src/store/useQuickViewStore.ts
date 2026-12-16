@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 export interface QuickViewItem {
   id: number;
+  variantId?: number | string;
   name: string;
   description: string;
   price: string;

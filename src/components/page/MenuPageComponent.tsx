@@ -56,6 +56,7 @@ interface ApiCategory {
 
 interface MenuCardItem {
     id: number;
+    variantId?: number;
     name: string;
     slug: string;
     category: string;
@@ -211,6 +212,7 @@ export default function MenuPageComponent() {
 
             return {
                 id: item.id,
+                variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
                 name: item.name,
                 slug: item.slug,
                 category: categoryName,
@@ -533,6 +535,7 @@ export default function MenuPageComponent() {
                                                     } else {
                                                         addToWishlist({
                                                             id: item.id,
+                                                            variantId: item.variantId,
                                                             name: item.name,
                                                             category: item.category,
                                                             price: item.price,
@@ -588,6 +591,7 @@ export default function MenuPageComponent() {
                                                     e.stopPropagation();
                                                     addToCart({
                                                         id: item.id,
+                                                        variantId: item.variantId,
                                                         name: item.name,
                                                         price: item.priceNum,
                                                         image: item.image,

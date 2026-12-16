@@ -98,7 +98,8 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch("/api/logout", { method: "POST" });
     logout();
     setIsUserDropdownOpen(false);
   };

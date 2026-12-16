@@ -70,6 +70,7 @@ interface ApiBrand {
 
 interface DisplayProduct {
     id: number;
+    variantId?: number;
     name: string;
     slug: string;
     categoryName: string;
@@ -327,6 +328,7 @@ export default function CategoryProductsComponent({
 
                 return {
                     id: item.id,
+                    variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
                     name: item.name,
                     slug: item.slug,
                     categoryName: categoryTitle,
@@ -648,6 +650,7 @@ export default function CategoryProductsComponent({
                                                 } else {
                                                     addToWishlist({
                                                         id: item.id,
+                                                        variantId: item.variantId,
                                                         name: item.name,
                                                         category: item.categoryName,
                                                         price: item.price,
@@ -674,6 +677,7 @@ export default function CategoryProductsComponent({
                                             onClick={() =>
                                                 openQuickView({
                                                     id: item.id,
+                                                    variantId: item.variantId,
                                                     name: item.name,
                                                     description: item.description,
                                                     price: item.price,
@@ -709,6 +713,7 @@ export default function CategoryProductsComponent({
                                             onClick={() => {
                                                 addToCart({
                                                     id: item.id,
+                                                    variantId: item.variantId,
                                                     name: item.name,
                                                     price: item.priceNum,
                                                     image: item.image,

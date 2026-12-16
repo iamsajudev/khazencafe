@@ -134,6 +134,7 @@ export default function WishlistPage() {
                                                     if (!item.inStock) return;
                                                     addToCart({
                                                         id: item.id,
+                                                        variantId: item.variantId,
                                                         name: item.name,
                                                         price: numericPrice,
                                                         image: item.image,

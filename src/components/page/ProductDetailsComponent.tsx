@@ -59,6 +59,7 @@ interface FilterItem {
 
 interface NormalizedProduct {
     id: number;
+    variantId?: number;
     name: string;
     slug: string;
     category: string;
@@ -236,6 +237,7 @@ function normalizeProduct(
 
     return {
         id: raw.id,
+        variantId: raw.variants?.find((variant) => variant.in_stock !== false)?.id,
         name: raw.name,
         slug: resolvedSlug,
         category: categoryName,
@@ -437,6 +439,7 @@ export default function ProductDetailsComponent({
 
             return {
                 id: norm.id,
+                variantId: norm.variantId,
                 name: norm.name,
                 slug: norm.slug,
                 category: norm.category,
@@ -456,6 +459,7 @@ export default function ProductDetailsComponent({
         for (let i = 0; i < quantity; i++) {
             addToCart({
                 id: product.id,
+                variantId: product.variantId,
                 name: product.name,
                 price: product.priceNum,
                 image: product.images[0],
@@ -469,6 +473,7 @@ export default function ProductDetailsComponent({
         for (let i = 0; i < quantity; i++) {
             addToCart({
                 id: product.id,
+                variantId: product.variantId,
                 name: product.name,
                 price: product.priceNum,
                 image: product.images[0],
@@ -1034,6 +1039,7 @@ export default function ProductDetailsComponent({
                                                     onClick={() => {
                                                         addToCart({
                                                             id: rel.id,
+                                                            variantId: rel.variantId,
                                                             name: rel.name,
                                                             price: rel.priceNum,
                                                             image: rel.image,

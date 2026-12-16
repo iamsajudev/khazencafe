@@ -31,7 +31,8 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
     const router = useRouter();
     const { logout } = useAuthStore();
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+        await fetch("/api/logout", { method: "POST" });
         logout();
         router.push("/login");
     };

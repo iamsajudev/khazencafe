@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 
 export interface WishlistItem {
     id: number;
+    variantId?: number | string;
     name: string;
     slug?: string;
     category: string;

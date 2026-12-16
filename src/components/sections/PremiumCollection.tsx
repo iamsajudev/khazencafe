@@ -41,6 +41,7 @@ interface ApiProduct {
 
 interface PremiumCardItem {
   id: number;
+  variantId?: number | string;
   title: string;
   slug: string;
   desc: string;
@@ -135,6 +136,7 @@ export default function PremiumCollection() {
 
       return {
         id: item.id,
+        variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
         title: item.name,
         slug: item.slug || String(item.id),
         desc:
@@ -204,6 +206,7 @@ export default function PremiumCollection() {
 
   const getQuickViewData = (item: PremiumCardItem) => ({
     id: item.id,
+    variantId: item.variantId,
     name: item.title,
     description: item.desc,
     price: item.price,
@@ -301,6 +304,7 @@ export default function PremiumCollection() {
                       } else {
                         addToWishlist({
                           id: item.id,
+                          variantId: item.variantId,
                           name: item.title,
                           category: item.category,
                           price: item.price,
@@ -354,6 +358,7 @@ export default function PremiumCollection() {
                       onClick={() => {
                         addToCart({
                           id: item.id,
+                          variantId: item.variantId,
                           name: item.title,
                           price: item.priceNum,
                           image: item.image,

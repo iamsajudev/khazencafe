@@ -34,6 +34,7 @@ export default function QuickViewModal() {
         for (let i = 0; i < quantity; i++) {
             addToCart({
                 id: activeProduct.id,
+                variantId: activeProduct.variantId,
                 name: activeProduct.name,
                 price: activeProduct.priceNum,
                 image: activeProduct.image,
@@ -160,6 +161,7 @@ export default function QuickViewModal() {
                                     } else {
                                         addToWishlist({
                                             id: activeProduct.id,
+                                            variantId: activeProduct.variantId,
                                             name: activeProduct.name,
                                             category: activeProduct.tag,
                                             price: activeProduct.price,

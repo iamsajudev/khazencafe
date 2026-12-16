@@ -34,38 +34,11 @@ const EMPTY_FORM = {
     city: "",
     state: "",
     postal_code: "",
-    country_code: "IN",
+    country_code: "BD",
     is_default: true,
 };
 
-const ADDRESS_API_BASE = "https://admin.khazencafe.com/api/v1/account/addresses";
-
-function getAuthToken(authState: unknown): string | null {
-    const state = typeof authState === "object" && authState !== null
-        ? authState as Record<string, unknown>
-        : null;
-    const user = typeof state?.user === "object" && state.user !== null
-        ? state.user as Record<string, unknown>
-        : null;
-    const storeToken =
-        state?.token ||
-        state?.accessToken ||
-        user?.token ||
-        null;
-    if (storeToken && typeof storeToken === "string") {
-        return storeToken.replace(/^Bearer\s+/i, "").trim();
-    }
-
-    if (typeof window !== "undefined") {
-        for (const key of ["token", "auth_token", "access_token", "khazen_token"]) {
-            const val = window.localStorage.getItem(key);
-            if (val && val.trim()) {
-                return val.replace(/^Bearer\s+/i, "").trim();
-            }
-        }
-    }
-    return null;
-}
+const ADDRESS_API_BASE = "/api/addresses";
 
 function parseJsonSafely(text: string): unknown {
     const trimmed = text.trim();
@@ -124,8 +97,7 @@ function buildAddressPayload(formData: typeof EMPTY_FORM) {
 
 async function callAddressApi(
     pathSuffix: string,
-    options: RequestInit = {},
-    token?: string | null
+    options: RequestInit = {}
 ): Promise<unknown> {
     const url = `${ADDRESS_API_BASE}${pathSuffix}`;
     const headers: Record<string, string> = {
@@ -137,10 +109,6 @@ async function callAddressApi(
         headers["Content-Type"] = "application/json";
     }
 
-    if (token) {
-        headers.Authorization = `Bearer ${token}`;
-    }
-
     const res = await fetch(url, {
         ...options,
         headers,
@@ -148,6 +116,7 @@ async function callAddressApi(
     });
 
     const rawText = await res.text();
+    if (!rawText && res.ok) return null;
     const json = parseJsonSafely(rawText);
 
     if (!res.ok) {
@@ -207,8 +176,7 @@ function extractAddressList(json: unknown): Address[] {
 
 export default function AddressPageComponent() {
     const router = useRouter();
-    const authStore = useAuthStore();
-    const { isAuthenticated } = authStore;
+    const { isAuthenticated } = useAuthStore();
 
     const [addresses, setAddresses] = useState<Address[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -218,21 +186,19 @@ export default function AddressPageComponent() {
     const [editingAddress, setEditingAddress] = useState<Address | null>(null);
     const [formData, setFormData] = useState(EMPTY_FORM);
 
-    const token = getAuthToken(authStore);
-
     const fetchAddresses = useCallback(async () => {
         setIsLoading(true);
         setError("");
 
         try {
-            const json = await callAddressApi("", { method: "GET" }, token);
+            const json = await callAddressApi("", { method: "GET" });
             setAddresses(extractAddressList(json));
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : "Failed to load addresses.");
         } finally {
             setIsLoading(false);
         }
-    }, [token]);
+    }, []);
 
     useEffect(() => {
         if (!isAuthenticated) {
@@ -256,8 +222,7 @@ export default function AddressPageComponent() {
                     {
                         method: "PUT",
                         body: JSON.stringify(payload),
-                    },
-                    token
+                    }
                 );
             } else {
                 await callAddressApi(
@@ -265,8 +230,7 @@ export default function AddressPageComponent() {
                     {
                         method: "POST",
                         body: JSON.stringify(payload),
-                    },
-                    token
+                    }
                 );
             }
 
@@ -287,8 +251,7 @@ export default function AddressPageComponent() {
         try {
             await callAddressApi(
                 `/${encodeURIComponent(String(id))}`,
-                { method: "DELETE" },
-                token
+                { method: "DELETE" }
             );
             await fetchAddresses();
         } catch (err: unknown) {
@@ -307,7 +270,7 @@ export default function AddressPageComponent() {
             city: address.city || "",
             state: address.state || "",
             postal_code: address.postal_code || "",
-            country_code: address.country_code || "IN",
+            country_code: address.country_code || "BD",
             is_default: Boolean(address.is_default),
         });
         setIsFormOpen(true);

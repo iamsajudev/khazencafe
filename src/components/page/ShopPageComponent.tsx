@@ -745,6 +745,7 @@ export default function ShopPageComponent() {
                                 else
                                   addToWishlist({
                                     id: item.id,
+                                    variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
                                     name: item.name,
                                     category: "Shop",
                                     price: price,
@@ -771,6 +772,7 @@ export default function ShopPageComponent() {
                               onClick={() =>
                                 openQuickView({
                                   id: item.id,
+                                  variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
                                   name: item.name,
                                   description:
                                     item.short_description ||
@@ -811,6 +813,7 @@ export default function ShopPageComponent() {
                               onClick={() => {
                                 addToCart({
                                   id: item.id,
+                                  variantId: item.variants?.find((variant) => variant.in_stock !== false)?.id,
                                   name: item.name,
                                   price: priceNum,
                                   image: img,

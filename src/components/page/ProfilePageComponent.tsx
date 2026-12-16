@@ -13,7 +13,6 @@ import {
     ShieldCheck,
 } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
-import { apiFetch } from "@/lib/api";
 
 export default function ProfilePageComponent() {
     const router = useRouter();
@@ -23,25 +22,59 @@ export default function ProfilePageComponent() {
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState("");
 
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        phone: "",
+    const [formData, setFormData] = useState(() => ({
+        name: user?.name || "",
+        email: user?.email || "",
+        phone: user?.phone || "",
         address: "",
-    });
+    }));
 
     useEffect(() => {
         if (!isAuthenticated) {
             router.push("/login");
-        } else if (user) {
-            queueMicrotask(() => setFormData({
-                name: user.name || "",
-                email: user.email || "",
-                phone: user.phone || "",
-                address: (user as { address?: string }).address || "",
-            }));
+            return;
         }
-    }, [isAuthenticated, user, router]);
+
+        let isCurrent = true;
+        const loadProfile = async () => {
+            try {
+                const response = await fetch("/api/account/profile", {
+                    cache: "no-store",
+                });
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || "Failed to load profile.");
+                }
+
+                const profile = payload?.data || payload?.user || payload;
+                if (typeof profile !== "object" || profile === null || !isCurrent) return;
+
+                const cachedUser = useAuthStore.getState().user;
+                const nextUser = {
+                    id: Number(profile.id ?? cachedUser?.id ?? 0),
+                    name: String(profile.name ?? cachedUser?.name ?? ""),
+                    email: String(profile.email ?? cachedUser?.email ?? ""),
+                    phone: String(profile.phone ?? cachedUser?.phone ?? ""),
+                };
+                updateUser(nextUser);
+                setFormData({
+                    name: nextUser.name,
+                    email: nextUser.email,
+                    phone: nextUser.phone,
+                    address: String(profile.address ?? profile.address_line_1 ?? ""),
+                });
+            } catch (err: unknown) {
+                if (isCurrent) {
+                    setError(err instanceof Error ? err.message : "Failed to load profile.");
+                }
+            }
+        };
+
+        void loadProfile();
+        return () => {
+            isCurrent = false;
+        };
+    }, [isAuthenticated, router, updateUser]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -55,12 +88,17 @@ export default function ProfilePageComponent() {
         setIsSuccess(false);
 
         try {
-            const response = await apiFetch("/auth/me", {
+            const response = await fetch("/api/account/profile", {
                 method: "PUT",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData),
             });
 
-            const updatedUser = response?.data || response;
+            const payload = await response.json();
+            if (!response.ok) {
+                throw new Error(payload.message || "Failed to update profile.");
+            }
+            const updatedUser = payload?.data || payload?.user || payload;
             updateUser(updatedUser);
 
             setIsSuccess(true);
