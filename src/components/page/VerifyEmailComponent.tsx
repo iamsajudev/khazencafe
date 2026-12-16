@@ -13,7 +13,7 @@ import {
 
 const API_BASE = "https://admin.khazencafe.com/api/v1";
 
-function parseJsonSafely(text: string): any {
+function parseJsonSafely(text: string): unknown {
     const trimmed = text.trim();
     if (!trimmed || trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
         return null;
@@ -43,8 +43,10 @@ export default function VerifyEmailComponent({
 
     useEffect(() => {
         if (!id || !hash) {
-            setStatus("error");
-            setMessage("Invalid or incomplete email verification link.");
+            queueMicrotask(() => {
+                setStatus("error");
+                setMessage("Invalid or incomplete email verification link.");
+            });
             return;
         }
 
@@ -80,13 +82,17 @@ export default function VerifyEmailComponent({
                 if (res.ok) {
                     setStatus("success");
                     setMessage(
-                        json?.message ||
+                        typeof (json as Record<string, unknown>)?.message === "string"
+                            ? (json as Record<string, unknown>).message as string
+                            :
                             "Your email address has been verified successfully!"
                     );
                 } else {
                     setStatus("error");
                     setMessage(
-                        json?.message ||
+                        typeof (json as Record<string, unknown>)?.message === "string"
+                            ? (json as Record<string, unknown>).message as string
+                            :
                             "This verification link is invalid or has expired."
                     );
                 }

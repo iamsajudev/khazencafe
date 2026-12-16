@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
@@ -10,56 +10,80 @@ import {
   Facebook,
   Instagram,
   Twitter,
+  Youtube,
+  MessageCircle,
+  Globe,
   MapPin,
   Phone,
   Mail,
   ArrowUpRight,
   CheckCircle2,
   Send,
+  type LucideIcon,
 } from "lucide-react";
+import {
+  fetchSiteSettings,
+  type FooterSectionItem,
+  type SiteSettings,
+} from "@/lib/settings";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const QUICK_LINKS = [
-  { label: "About Us", href: "/about" },
-  { label: "Our Menu", href: "/menu" },
-  { label: "Latest Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
-];
+function resolveSocialIcon(iconClass: string): LucideIcon {
+  const normalized = iconClass.toLowerCase();
+  if (normalized.includes("facebook")) return Facebook;
+  if (normalized.includes("instagram")) return Instagram;
+  if (normalized.includes("twitter") || normalized.includes("x-twitter")) return Twitter;
+  if (normalized.includes("youtube")) return Youtube;
+  if (normalized.includes("whatsapp")) return MessageCircle;
+  return Globe;
+}
 
-const SUPPORT_LINKS = [
-  { label: "FAQ", href: "/faq" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Track Order", href: "/tracking" },
-];
-
-const CONTACT_ITEMS = [
-  { icon: MapPin, text: "123 Coffee Street, NY", href: "https://maps.google.com" },
-  { icon: Phone, text: "(208) 555-0112", href: "tel:+12085550112" },
-  { icon: Mail, text: "hello@khazencafe.com", href: "mailto:hello@khazencafe.com" },
-];
-
-const SOCIAL_LINKS = [
-  { name: "Facebook", icon: Facebook, href: "https://facebook.com" },
-  { name: "Instagram", icon: Instagram, href: "https://instagram.com" },
-  { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
-];
+function getActiveFooterSections(sections?: FooterSectionItem[]): FooterSectionItem[] {
+  if (!Array.isArray(sections)) return [];
+  return sections.filter(
+    (section) =>
+      Boolean(section?.title?.trim()) &&
+      Array.isArray(section.links) &&
+      section.links.length > 0
+  );
+}
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
+  const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadSettings() {
+      try {
+        const data = await fetchSiteSettings();
+        if (active && data) {
+          setSettings(data);
+        }
+      } catch (err) {
+        console.error("Failed to load footer settings:", err);
+      }
+    }
+
+    loadSettings();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useGSAP(
     () => {
       if (!footerRef.current) return;
 
-      // Staggered entrance for footer columns on scroll
       gsap.fromTo(
         ".footer-col",
-        { y: 24, opacity: 0 },
+        { y: 24, opacity: 1 },
         {
           y: 0,
           opacity: 1,
@@ -75,7 +99,6 @@ export default function Footer() {
         }
       );
 
-      // Subtle floating motion on ambient glow (গোল্ডেন গ্লো)
       gsap.to(".footer-glow", {
         scale: 1.15,
         opacity: 0.85,
@@ -102,115 +125,182 @@ export default function Footer() {
     setEmail("");
   };
 
+  const lightLogo = settings?.branding?.site_logo_black || "";
+  const darkLogo = settings?.branding?.site_logo_white || "";
+  const brandName = settings?.website_name || settings?.site_title || "";
+
+  const addresses = settings?.contact?.addresses ?? [];
+  const phones = settings?.contact?.phones ?? [];
+  const emails = settings?.contact?.emails ?? [];
+  const activeSections = getActiveFooterSections(settings?.footer_sections);
+  const socialLinks = settings?.social_links ?? [];
+
   return (
     <footer
       ref={footerRef}
       className="relative bg-[#faf8f5] dark:bg-[#0a0a0a] text-stone-700 dark:text-stone-300 border-t border-stone-200 dark:border-white/10 overflow-hidden font-sans transition-colors duration-300"
     >
-      {/* গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
       <div
         aria-hidden="true"
         className="footer-glow pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full bg-[#ce893b]/15 dark:bg-[#ce893b]/10 blur-[100px]"
       />
 
       <div className="relative max-w-[1400px] mx-auto px-6 md:px-8 pt-20 pb-10">
-        {/* --- লোগো এবং কন্টাক্ট (সেন্টার করা) --- */}
+        {/* --- Brand & Contact --- */}
         <div className="footer-col flex flex-col items-center justify-center text-center border-b border-stone-200 dark:border-white/10 pb-12 mb-12 space-y-6">
-          <Link href="/" className="flex items-center justify-center relative group">
-            <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[140px] flex justify-center items-center transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/KhazenCaffeLogo.png"
-                alt="Khazen Cafe Logo"
-                fill
-                priority
-                className="object-contain dark:hidden"
-              />
-              <Image
-                src="/logo-white.png"
-                alt="Khazen Cafe Logo"
-                fill
-                priority
-                className="object-contain hidden dark:block"
-              />
-            </div>
-          </Link>
-
-          <p className="text-[15px] text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl font-normal dark:font-light">
-            Experience the best coffee and pastries in town. Freshly brewed, baked
-            with love every single day. Crafted for those who appreciate the finer
-            things.
-          </p>
-
-          {/* কন্টাক্ট আইটেম রো (সেন্টার করা) */}
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 pt-4">
-            {CONTACT_ITEMS.map(({ icon: Icon, text, href }) => (
-              <a
-                key={text}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-3 text-stone-700 hover:text-[#b87328] dark:text-stone-300 dark:hover:text-[#ce893b] transition-colors"
-              >
-                <span className="w-10 h-10 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] group-hover:bg-[#ce893b] group-hover:text-black group-hover:border-[#ce893b] transition-all duration-300 shadow-xs dark:shadow-none">
-                  <Icon size={16} />
+          {(lightLogo || darkLogo || brandName) && (
+            <Link href="/" className="flex items-center justify-center relative group">
+              {lightLogo || darkLogo ? (
+                <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[140px] flex justify-center items-center transition-transform duration-300 group-hover:scale-105">
+                  {lightLogo && (
+                    <Image
+                      src={lightLogo}
+                      alt={brandName || "Logo"}
+                      fill
+                      priority
+                      className={
+                        darkLogo
+                          ? "object-contain dark:hidden"
+                          : "object-contain"
+                      }
+                    />
+                  )}
+                  {darkLogo && (
+                    <Image
+                      src={darkLogo}
+                      alt={brandName || "Logo"}
+                      fill
+                      priority
+                      className={
+                        lightLogo
+                          ? "object-contain hidden dark:block"
+                          : "object-contain"
+                      }
+                    />
+                  )}
+                </div>
+              ) : (
+                <span className="text-2xl font-bold tracking-wide text-stone-900 dark:text-white">
+                  {brandName}
                 </span>
-                <span className="tracking-wide text-sm">{text}</span>
-              </a>
-            ))}
-          </div>
+              )}
+            </Link>
+          )}
+
+          {settings?.footer_description && (
+            <p className="text-[15px] text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl font-normal dark:font-light">
+              {settings.footer_description}
+            </p>
+          )}
+
+          {(addresses.length > 0 || phones.length > 0 || emails.length > 0) && (
+            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 pt-4">
+              {addresses.map((item, idx) => {
+                const displayText = item.address
+                  ? `${item.address}${item.title ? `, ${item.title}` : ""}`
+                  : item.title;
+
+                return (
+                  <a
+                    key={`addr-${idx}-${displayText}`}
+                    href={`https://maps.google.com/?q=${encodeURIComponent(displayText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 text-stone-700 hover:text-[#b87328] dark:text-stone-300 dark:hover:text-[#ce893b] transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] group-hover:bg-[#ce893b] group-hover:text-black group-hover:border-[#ce893b] transition-all duration-300 shadow-xs dark:shadow-none">
+                      <MapPin size={16} />
+                    </span>
+                    <span className="tracking-wide text-sm">{displayText}</span>
+                  </a>
+                );
+              })}
+
+              {phones.map((item, idx) => {
+                const phoneNumber = item.phone || item.title;
+                const telHref = `tel:${phoneNumber.replace(/[^+\d]/g, "")}`;
+
+                return (
+                  <a
+                    key={`phone-${idx}-${phoneNumber}`}
+                    href={telHref}
+                    className="group flex items-center gap-3 text-stone-700 hover:text-[#b87328] dark:text-stone-300 dark:hover:text-[#ce893b] transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] group-hover:bg-[#ce893b] group-hover:text-black group-hover:border-[#ce893b] transition-all duration-300 shadow-xs dark:shadow-none">
+                      <Phone size={16} />
+                    </span>
+                    <span className="tracking-wide text-sm">{phoneNumber}</span>
+                  </a>
+                );
+              })}
+
+              {emails.map((item, idx) => (
+                <a
+                  key={`email-${idx}-${item.email}`}
+                  href={`mailto:${item.email}`}
+                  className="group flex items-center gap-3 text-stone-700 hover:text-[#b87328] dark:text-stone-300 dark:hover:text-[#ce893b] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] group-hover:bg-[#ce893b] group-hover:text-black group-hover:border-[#ce893b] transition-all duration-300 shadow-xs dark:shadow-none">
+                    <Mail size={16} />
+                  </span>
+                  <span className="tracking-wide text-sm">{item.email}</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* --- মূল ফুটার লিংকসমূহ --- */}
+        {/* --- Dynamic Footer Sections + Newsletter --- */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16">
-          {/* Quick Links */}
-          <div className="footer-col text-center md:text-left">
-            <h3 className="text-stone-900 dark:text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
-              Quick Links
-            </h3>
-            <ul className="space-y-3.5 text-[15px]">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center gap-2 text-stone-600 hover:text-[#b87328] dark:text-stone-400 dark:hover:text-[#ce893b] transition-colors"
-                  >
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">
-                      {link.label}
-                    </span>
-                    <ArrowUpRight
-                      size={14}
-                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#b87328] dark:text-[#ce893b] transition-all duration-300"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {activeSections.map((section, sectionIdx) => (
+            <div
+              key={`sec-${sectionIdx}-${section.title}`}
+              className="footer-col text-center md:text-left"
+            >
+              <h3 className="text-stone-900 dark:text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
+                {section.title}
+              </h3>
+              <ul className="space-y-3.5 text-[15px]">
+                {section.links.map((link, linkIdx) => {
+                  const isExternal = /^https?:\/\//i.test(link.url);
 
-          {/* Support */}
-          <div className="footer-col text-center md:text-left">
-            <h3 className="text-stone-900 dark:text-white font-bold text-sm tracking-[0.2em] uppercase mb-6">
-              Support
-            </h3>
-            <ul className="space-y-3.5 text-[15px]">
-              {SUPPORT_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center gap-2 text-stone-600 hover:text-[#b87328] dark:text-stone-400 dark:hover:text-[#ce893b] transition-colors"
-                  >
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">
-                      {link.label}
-                    </span>
-                    <ArrowUpRight
-                      size={14}
-                      className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#b87328] dark:text-[#ce893b] transition-all duration-300"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  return (
+                    <li key={`link-${sectionIdx}-${linkIdx}-${link.url}`}>
+                      {isExternal ? (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-2 text-stone-600 hover:text-[#b87328] dark:text-stone-400 dark:hover:text-[#ce893b] transition-colors"
+                        >
+                          <span className="group-hover:translate-x-1 transition-transform duration-300">
+                            {link.title}
+                          </span>
+                          <ArrowUpRight
+                            size={14}
+                            className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#b87328] dark:text-[#ce893b] transition-all duration-300"
+                          />
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.url}
+                          className="group inline-flex items-center gap-2 text-stone-600 hover:text-[#b87328] dark:text-stone-400 dark:hover:text-[#ce893b] transition-colors"
+                        >
+                          <span className="group-hover:translate-x-1 transition-transform duration-300">
+                            {link.title}
+                          </span>
+                          <ArrowUpRight
+                            size={14}
+                            className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-[#b87328] dark:text-[#ce893b] transition-all duration-300"
+                          />
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
 
           {/* Newsletter & Socials */}
           <div className="footer-col text-center md:text-left space-y-5">
@@ -254,38 +344,65 @@ export default function Footer() {
               {subscribed && (
                 <p className="inline-flex items-center gap-1.5 text-xs text-[#b87328] dark:text-[#ce893b] pl-1 font-medium">
                   <CheckCircle2 size={14} />
-                  <span>Welcome to the Khazen Cafe circle!</span>
+                  <span>
+                    Subscribed{brandName ? ` to ${brandName}` : ""}!
+                  </span>
                 </p>
               )}
             </form>
 
-            {/* Social Icons */}
-            <div className="flex items-center justify-center md:justify-start gap-3 pt-3">
-              {SOCIAL_LINKS.map(({ name, icon: Icon, href }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  className="w-11 h-11 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:-translate-y-1 active:scale-95 hover:bg-[#ce893b] hover:border-[#ce893b] hover:text-black transition-all duration-300 shadow-xs dark:shadow-none"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex items-center justify-center md:justify-start gap-3 pt-3">
+                {socialLinks.map((item, idx) => {
+                  const Icon = resolveSocialIcon(item.icon_class || "");
+                  const label =
+                    item.icon_class
+                      ?.replace(/^fa[bslr]?\s+fa-/i, "")
+                      .replace(/-/g, " ") || `Social ${idx + 1}`;
+
+                  return (
+                    <a
+                      key={`social-${idx}-${item.url}`}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="w-11 h-11 rounded-full bg-white dark:bg-white/5 border border-stone-200 dark:border-white/10 flex items-center justify-center text-stone-700 dark:text-stone-300 hover:-translate-y-1 active:scale-95 hover:bg-[#ce893b] hover:border-[#ce893b] hover:text-black transition-all duration-300 shadow-xs dark:shadow-none"
+                    >
+                      <Icon size={18} />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="border-t border-stone-200 dark:border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 tracking-wide">
-          <p>&copy; {new Date().getFullYear()} Khazen Cafe. All rights reserved.</p>
-          <p className="text-stone-500">
-            Crafted with{" "}
-            <span className="text-[#b87328] dark:text-[#ce893b]">♥</span> for
-            coffee lovers
-          </p>
-        </div>
+        {/* Bottom Bar */}
+        {(settings?.copyright_text || settings?.developer?.text) && (
+          <div className="border-t border-stone-200 dark:border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 tracking-wide">
+            {settings?.copyright_text ? (
+              <p>{settings.copyright_text}</p>
+            ) : (
+              <span />
+            )}
+
+            {settings?.developer?.text && (
+              settings.developer.url ? (
+                <a
+                  href={settings.developer.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-stone-500 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors"
+                >
+                  {settings.developer.text}
+                </a>
+              ) : (
+                <p className="text-stone-500">{settings.developer.text}</p>
+              )
+            )}
+          </div>
+        )}
       </div>
     </footer>
   );

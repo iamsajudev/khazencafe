@@ -34,7 +34,7 @@ export default function OrderSuccessComponent() {
     }, []);
 
     return (
-        <div ref={containerRef} className="min-h-screen bg-[#0a0a0a] pb-24">
+        <div ref={containerRef} className="min-h-screen bg-white dark:bg-[#0a0a0a] pb-24">
             <PageHeader
                 title="Order Confirmed"
                 breadcrumbs={[{ label: "Home", href: "/" }, { label: "Order Success" }]}

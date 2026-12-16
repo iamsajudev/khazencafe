@@ -40,11 +40,17 @@ const EMPTY_FORM = {
 
 const ADDRESS_API_BASE = "https://admin.khazencafe.com/api/v1/account/addresses";
 
-function getAuthToken(authState: any): string | null {
+function getAuthToken(authState: unknown): string | null {
+    const state = typeof authState === "object" && authState !== null
+        ? authState as Record<string, unknown>
+        : null;
+    const user = typeof state?.user === "object" && state.user !== null
+        ? state.user as Record<string, unknown>
+        : null;
     const storeToken =
-        authState?.token ||
-        authState?.accessToken ||
-        authState?.user?.token ||
+        state?.token ||
+        state?.accessToken ||
+        user?.token ||
         null;
     if (storeToken && typeof storeToken === "string") {
         return storeToken.replace(/^Bearer\s+/i, "").trim();
@@ -61,7 +67,7 @@ function getAuthToken(authState: any): string | null {
     return null;
 }
 
-function parseJsonSafely(text: string): any {
+function parseJsonSafely(text: string): unknown {
     const trimmed = text.trim();
     if (!trimmed || trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
         throw new Error("Server returned an unexpected HTML response instead of JSON.");
@@ -73,9 +79,12 @@ function parseJsonSafely(text: string): any {
     }
 }
 
-function extractApiErrorMessage(json: any, status: number): string {
-    if (json?.errors && typeof json.errors === "object") {
-        const messages = Object.values(json.errors)
+function extractApiErrorMessage(json: unknown, status: number): string {
+    const record = typeof json === "object" && json !== null
+        ? json as Record<string, unknown>
+        : null;
+    if (record?.errors && typeof record.errors === "object") {
+        const messages = Object.values(record.errors as Record<string, unknown>)
             .flat()
             .map((m) => String(m).trim())
             .filter(Boolean);
@@ -83,8 +92,8 @@ function extractApiErrorMessage(json: any, status: number): string {
             return messages.join(" • ");
         }
     }
-    if (json?.message) {
-        return String(json.message);
+    if (record?.message) {
+        return String(record.message);
     }
     return `Request failed with status ${status}`;
 }
@@ -117,7 +126,7 @@ async function callAddressApi(
     pathSuffix: string,
     options: RequestInit = {},
     token?: string | null
-): Promise<any> {
+): Promise<unknown> {
     const url = `${ADDRESS_API_BASE}${pathSuffix}`;
     const headers: Record<string, string> = {
         Accept: "application/json",
@@ -148,40 +157,49 @@ async function callAddressApi(
     return json;
 }
 
-function normalizeAddressItem(item: any, idx: number): Address {
+function normalizeAddressItem(item: unknown, idx: number): Address {
+    const record = typeof item === "object" && item !== null
+        ? item as Record<string, unknown>
+        : {};
     return {
-        id: item?.id ?? idx,
+        id: (record.id as number | string | undefined) ?? idx,
         name: String(
-            item?.name || item?.full_name || item?.recipient_name || ""
+            record.name || record.full_name || record.recipient_name || ""
         ).trim(),
-        phone: String(item?.phone || "").trim(),
+        phone: String(record.phone || "").trim(),
         line1: String(
-            item?.line1 || item?.address_line_1 || item?.address || ""
+            record.line1 || record.address_line_1 || record.address || ""
         ).trim(),
-        line2: item?.line2 ? String(item.line2).trim() : "",
-        city: String(item?.city || "").trim(),
-        state: String(item?.state || "").trim(),
-        postal_code: String(item?.postal_code || item?.zip || "").trim(),
+        line2: record.line2 ? String(record.line2).trim() : "",
+        city: String(record.city || "").trim(),
+        state: String(record.state || "").trim(),
+        postal_code: String(record.postal_code || record.zip || "").trim(),
         country_code: String(
-            item?.country_code || item?.country || "IN"
+            record.country_code || record.country || "IN"
         ).trim(),
         is_default: Boolean(
-            item?.is_default === true ||
-                item?.is_default === 1 ||
-                item?.is_default === "1"
+            record.is_default === true ||
+                record.is_default === 1 ||
+                record.is_default === "1"
         ),
     };
 }
 
-function extractAddressList(json: any): Address[] {
-    const rawList: any[] = Array.isArray(json)
+function extractAddressList(json: unknown): Address[] {
+    const record = typeof json === "object" && json !== null
+        ? json as Record<string, unknown>
+        : null;
+    const data = typeof record?.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
+    const rawList: unknown[] = Array.isArray(json)
         ? json
-        : Array.isArray(json?.data)
-          ? json.data
-          : Array.isArray(json?.addresses)
-            ? json.addresses
-            : Array.isArray(json?.data?.addresses)
-              ? json.data.addresses
+        : Array.isArray(record?.data)
+          ? record.data
+          : Array.isArray(record?.addresses)
+            ? record.addresses
+            : Array.isArray(data?.addresses)
+              ? data.addresses
               : [];
 
     return rawList.map((item, idx) => normalizeAddressItem(item, idx));
@@ -209,8 +227,8 @@ export default function AddressPageComponent() {
         try {
             const json = await callAddressApi("", { method: "GET" }, token);
             setAddresses(extractAddressList(json));
-        } catch (err: any) {
-            setError(err?.message || "Failed to load addresses.");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Failed to load addresses.");
         } finally {
             setIsLoading(false);
         }
@@ -221,7 +239,7 @@ export default function AddressPageComponent() {
             router.push("/login");
             return;
         }
-        fetchAddresses();
+        void Promise.resolve().then(fetchAddresses);
     }, [isAuthenticated, router, fetchAddresses]);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -256,8 +274,8 @@ export default function AddressPageComponent() {
             setEditingAddress(null);
             setFormData(EMPTY_FORM);
             await fetchAddresses();
-        } catch (err: any) {
-            setError(err?.message || "Failed to save address.");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Failed to save address.");
         } finally {
             setIsSaving(false);
         }
@@ -273,8 +291,8 @@ export default function AddressPageComponent() {
                 token
             );
             await fetchAddresses();
-        } catch (err: any) {
-            setError(err?.message || "Failed to delete address.");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Failed to delete address.");
         }
     };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { ReactLenis } from "lenis/react";
+import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import RouteLoader from "@/components/ui/RouteLoader";
 
@@ -24,11 +24,11 @@ export default function RootLayout({
         className={`${inter.className} bg-white text-stone-900 dark:bg-[#0a0a0a] dark:text-stone-100 antialiased transition-colors duration-300`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ReactLenis root>
+          <SmoothScroll>
             <RouteLoader />
             <ScrollToTop />
             {children}
-          </ReactLenis>
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

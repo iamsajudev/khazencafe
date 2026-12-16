@@ -16,7 +16,7 @@ export default function QuickViewModal() {
     useEffect(() => {
         if (isQuickViewOpen) {
             document.body.style.overflow = "hidden";
-            setQuantity(1);
+            queueMicrotask(() => setQuantity(1));
         } else {
             document.body.style.overflow = "unset";
         }

@@ -34,12 +34,12 @@ export default function ProfilePageComponent() {
         if (!isAuthenticated) {
             router.push("/login");
         } else if (user) {
-            setFormData({
+            queueMicrotask(() => setFormData({
                 name: user.name || "",
                 email: user.email || "",
                 phone: user.phone || "",
                 address: (user as { address?: string }).address || "",
-            });
+            }));
         }
     }, [isAuthenticated, user, router]);
 
@@ -65,8 +65,8 @@ export default function ProfilePageComponent() {
 
             setIsSuccess(true);
             setTimeout(() => setIsSuccess(false), 3000);
-        } catch (err: any) {
-            setError(err?.message || "Failed to update profile.");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Failed to update profile.");
         } finally {
             setIsLoading(false);
         }

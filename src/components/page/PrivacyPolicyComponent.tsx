@@ -31,17 +31,23 @@ function formatDateLabel(raw?: string | null): string | undefined {
     });
 }
 
-function unwrapPagePayload(json: any, fallbackTitle: string): LegalPageData | null {
+function unwrapPagePayload(json: unknown, fallbackTitle: string): LegalPageData | null {
     if (!json || typeof json !== "object") return null;
 
+    const record = json as Record<string, unknown>;
+    const data = typeof record.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
+    const page = typeof record.page === "object" && record.page !== null
+        ? record.page as Record<string, unknown>
+        : null;
+    const dataPage = typeof data?.page === "object" && data.page !== null
+        ? data.page as Record<string, unknown>
+        : null;
     const root =
-        json?.page && typeof json.page === "object"
-            ? json.page
-            : json?.data?.page && typeof json.data.page === "object"
-              ? json.data.page
-              : json?.data && typeof json.data === "object" && !Array.isArray(json.data)
-                ? json.data
-                : json;
+        page ||
+        dataPage ||
+        (data && !Array.isArray(data) ? data : record);
 
     const rawContent =
         root?.content ||
@@ -56,10 +62,13 @@ function unwrapPagePayload(json: any, fallbackTitle: string): LegalPageData | nu
 
     return {
         title: String(root?.title || root?.name || fallbackTitle).trim(),
-        subtitle: root?.subtitle || root?.excerpt || root?.summary || undefined,
+        subtitle:
+            typeof (root?.subtitle || root?.excerpt || root?.summary) === "string"
+                ? String(root?.subtitle || root?.excerpt || root?.summary)
+                : undefined,
         content: String(rawContent || "").trim(),
-        updatedAt: formatDateLabel(root?.updated_at || root?.published_at),
-        effectiveDate: formatDateLabel(root?.effective_from || root?.effective_date),
+        updatedAt: formatDateLabel(String(root?.updated_at || root?.published_at || "")),
+        effectiveDate: formatDateLabel(String(root?.effective_from || root?.effective_date || "")),
     };
 }
 

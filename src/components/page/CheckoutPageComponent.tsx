@@ -68,7 +68,7 @@ export default function CheckoutPageComponent() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] pb-24">
+        <div className="min-h-screen bg-white dark:bg-[#0a0a0a] pb-24">
             <PageHeader
                 title="Checkout"
                 breadcrumbs={[{ label: "Home", href: "/" }, { label: "Checkout" }]}

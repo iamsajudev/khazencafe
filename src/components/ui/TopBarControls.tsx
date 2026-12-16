@@ -122,9 +122,17 @@ export default function TopBarControls() {
         if (typeof document === "undefined" || typeof window === "undefined") return;
         if (document.getElementById("google-translate-script")) return;
 
-        (window as any).googleTranslateElementInit = () => {
-            if ((window as any).google?.translate?.TranslateElement) {
-                new (window as any).google.translate.TranslateElement(
+        const googleWindow = window as Window & {
+            googleTranslateElementInit?: () => void;
+            google?: {
+                translate?: {
+                    TranslateElement: new (options: Record<string, unknown>, element: string) => unknown;
+                };
+            };
+        };
+        googleWindow.googleTranslateElementInit = () => {
+            if (googleWindow.google?.translate?.TranslateElement) {
+                new googleWindow.google.translate.TranslateElement(
                     {
                         pageLanguage: "en",
                         includedLanguages: INCLUDED_LANGUAGES,
@@ -152,14 +160,14 @@ export default function TopBarControls() {
             ? savedLang
             : "en";
 
-        setLang(resolvedLang);
+        queueMicrotask(() => setLang(resolvedLang));
         window.localStorage.setItem("khazen_lang", resolvedLang);
         syncTranslateCookie(resolvedLang);
 
         const savedCur =
             (window.localStorage.getItem("khazen_currency") as CurrencyCode) || "USD";
         if (CURRENCIES.some((c) => c.code === savedCur)) {
-            setCurrency(savedCur);
+            queueMicrotask(() => setCurrency(savedCur));
         }
 
         ensureScriptLoaded();

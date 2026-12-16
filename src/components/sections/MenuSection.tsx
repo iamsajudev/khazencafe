@@ -240,7 +240,7 @@ export default function MenuSection() {
 
     useEffect(() => {
         if (tabs.length > 0 && !tabs.some((t) => t.key === activeTab)) {
-            setActiveTab(tabs[0].key);
+            queueMicrotask(() => setActiveTab(tabs[0].key));
         }
     }, [tabs, activeTab]);
 

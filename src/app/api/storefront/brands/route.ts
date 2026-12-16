@@ -11,9 +11,10 @@ export async function GET() {
 
     const data = await response.json();
     return NextResponse.json(data, { status: response.status });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to load brands";
     return NextResponse.json(
-      { message: error?.message || "Failed to load brands" },
+      { message },
       { status: 500 }
     );
   }

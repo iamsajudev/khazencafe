@@ -3,18 +3,25 @@ import { NextResponse } from "next/server";
 const API_BASE_URL = "https://admin.khazencafe.com/api/v1";
 const CACHE_TTL_MS = 30000;
 
-let cachedCategories: { data: any[]; expiresAt: number } | null = null;
-let cachedAllProducts: { payload: any; expiresAt: number } | null = null;
-const cachedPageProducts = new Map<string, { payload: any; expiresAt: number }>();
+type JsonRecord = Record<string, unknown>;
+type ProductRecord = JsonRecord & { [key: string]: unknown };
+type CategoryRecord = JsonRecord & { id?: number | string; name?: string; slug?: string };
 
-function extractItems(payload: any): any[] {
+let cachedCategories: { data: CategoryRecord[]; expiresAt: number } | null = null;
+let cachedAllProducts: { payload: JsonRecord; expiresAt: number } | null = null;
+const cachedPageProducts = new Map<string, { payload: JsonRecord; expiresAt: number }>();
+
+function extractItems(payload: unknown): ProductRecord[] {
     if (Array.isArray(payload)) return payload;
-    if (Array.isArray(payload?.data)) return payload.data;
-    if (Array.isArray(payload?.products)) return payload.products;
+    if (typeof payload === "object" && payload !== null) {
+        const record = payload as JsonRecord;
+        if (Array.isArray(record.data)) return record.data as ProductRecord[];
+        if (Array.isArray(record.products)) return record.products as ProductRecord[];
+    }
     return [];
 }
 
-async function safeFetchJson(url: string): Promise<any | null> {
+async function safeFetchJson(url: string): Promise<unknown | null> {
     try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 10000);
@@ -33,42 +40,45 @@ async function safeFetchJson(url: string): Promise<any | null> {
     }
 }
 
-async function getCategoriesCached(): Promise<any[]> {
+async function getCategoriesCached(): Promise<CategoryRecord[]> {
     const now = Date.now();
     if (cachedCategories && cachedCategories.expiresAt > now) {
         return cachedCategories.data;
     }
 
     const json = await safeFetchJson(`${API_BASE_URL}/categories`);
-    const list = extractItems(json);
+    const list = extractItems(json) as CategoryRecord[];
     if (list.length > 0) {
         cachedCategories = { data: list, expiresAt: now + CACHE_TTL_MS };
     }
     return list;
 }
 
-function enrichProduct(product: any, categories: any[]) {
+function enrichProduct(product: ProductRecord, categories: CategoryRecord[]) {
+    const category = typeof product.category === "object" && product.category !== null
+        ? product.category as CategoryRecord
+        : null;
     const catId =
-        product?.primary_category_id ??
-        product?.category_id ??
-        product?.category?.id ??
+        product.primary_category_id ??
+        product.category_id ??
+        category?.id ??
         null;
 
     const matchedCat = categories.find(
-        (cat: any) => catId !== null && Number(cat.id) === Number(catId)
+        (cat) => catId !== null && Number(cat.id) === Number(catId)
     );
 
     return {
         ...product,
         primary_category_id: catId !== null ? Number(catId) : null,
         category_slug:
-            product?.category_slug ?? matchedCat?.slug ?? product?.category?.slug ?? null,
+            product.category_slug ?? matchedCat?.slug ?? category?.slug ?? null,
         category_name:
-            product?.category_name ?? matchedCat?.name ?? product?.category?.name ?? null,
+            product.category_name ?? matchedCat?.name ?? category?.name ?? null,
     };
 }
 
-async function fetchAllProductPages(categories: any[]) {
+async function fetchAllProductPages(categories: CategoryRecord[]): Promise<JsonRecord> {
     const now = Date.now();
     if (cachedAllProducts && cachedAllProducts.expiresAt > now) {
         return cachedAllProducts.payload;
@@ -83,8 +93,12 @@ async function fetchAllProductPages(categories: any[]) {
     }
 
     const firstItems = extractItems(firstJson);
+    const firstRecord = firstJson as JsonRecord;
+    const meta = typeof firstRecord.meta === "object" && firstRecord.meta !== null
+        ? firstRecord.meta as JsonRecord
+        : null;
     const lastPage = Math.min(
-        Number(firstJson?.meta?.last_page || firstJson?.last_page || 1),
+        Number(meta?.last_page || firstRecord.last_page || 1),
         20
     );
 
@@ -112,7 +126,7 @@ async function fetchAllProductPages(categories: any[]) {
         meta: {
             current_page: 1,
             last_page: 1,
-            total: Number(firstJson?.meta?.total || enrichedAll.length),
+            total: Number(meta?.total || enrichedAll.length),
         },
     };
 
@@ -154,8 +168,8 @@ export async function GET(req: Request) {
         enrichProduct(product, categories)
     );
 
-    const responsePayload = {
-        ...prodData,
+    const responsePayload: JsonRecord = {
+        ...(prodData as JsonRecord),
         data: enrichedProducts,
     };
 

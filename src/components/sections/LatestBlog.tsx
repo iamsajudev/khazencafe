@@ -165,12 +165,18 @@ export default function LatestBlog() {
         const categoryMap = new Map<string, string>();
         if (catRes && catRes.ok) {
           const catJson = await catRes.json();
-          const catList: any[] = Array.isArray(catJson)
-            ? catJson
-            : Array.isArray(catJson?.data)
-              ? catJson.data
-              : Array.isArray(catJson?.data?.categories)
-                ? catJson.data.categories
+          const catRecord = typeof catJson === "object" && catJson !== null
+            ? catJson as Record<string, unknown>
+            : null;
+          const catData = typeof catRecord?.data === "object" && catRecord.data !== null
+            ? catRecord.data as Record<string, unknown>
+            : null;
+          const catList: Record<string, unknown>[] = Array.isArray(catJson)
+            ? catJson as Record<string, unknown>[]
+            : Array.isArray(catRecord?.data)
+              ? catRecord.data as Record<string, unknown>[]
+              : Array.isArray(catData?.categories)
+                ? catData.categories as Record<string, unknown>[]
                 : [];
 
           for (const c of catList) {

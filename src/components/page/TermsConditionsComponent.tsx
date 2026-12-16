@@ -33,17 +33,23 @@ function formatDateLabel(raw?: string | null): string | undefined {
     });
 }
 
-function unwrapPagePayload(json: any, fallbackTitle: string): LegalPageData | null {
+function unwrapPagePayload(json: unknown, fallbackTitle: string): LegalPageData | null {
     if (!json || typeof json !== "object") return null;
 
+    const record = json as Record<string, unknown>;
+    const data = typeof record.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
+    const page = typeof record.page === "object" && record.page !== null
+        ? record.page as Record<string, unknown>
+        : null;
+    const dataPage = typeof data?.page === "object" && data.page !== null
+        ? data.page as Record<string, unknown>
+        : null;
     const root =
-        json?.page && typeof json.page === "object"
-            ? json.page
-            : json?.data?.page && typeof json.data.page === "object"
-                ? json.data.page
-                : json?.data && typeof json.data === "object" && !Array.isArray(json.data)
-                    ? json.data
-                    : json;
+        page ||
+        dataPage ||
+        (data && !Array.isArray(data) ? data : record);
 
     const rawContent =
         root?.body_html ||
@@ -57,26 +63,29 @@ function unwrapPagePayload(json: any, fallbackTitle: string): LegalPageData | nu
         return null;
     }
 
+    const seo = typeof root?.seo === "object" && root.seo !== null
+        ? root.seo as Record<string, unknown>
+        : null;
     const seoDesc =
-        root?.seo && typeof root.seo === "object"
-            ? root.seo.meta_description || root.seo.og_description
+        typeof (seo?.meta_description || seo?.og_description) === "string"
+            ? String(seo?.meta_description || seo?.og_description)
             : undefined;
 
     return {
         title: String(root?.title || root?.name || fallbackTitle).trim(),
         subtitle:
-            root?.subtitle ||
-            root?.excerpt ||
-            root?.summary ||
+            (typeof (root?.subtitle || root?.excerpt || root?.summary) === "string"
+                ? String(root?.subtitle || root?.excerpt || root?.summary)
+                : undefined) ||
             (typeof seoDesc === "string" && seoDesc.trim() ? seoDesc.trim() : undefined),
         content: String(rawContent || "").trim(),
         version:
             root?.version !== null && root?.version !== undefined && String(root.version).trim() !== ""
                 ? String(root.version).trim()
                 : undefined,
-        updatedAt: formatDateLabel(root?.updated_at || root?.published_at),
-        effectiveDate: formatDateLabel(root?.effective_date || root?.effective_from),
-        expirationDate: formatDateLabel(root?.expiration_date),
+        updatedAt: formatDateLabel(String(root?.updated_at || root?.published_at || "")),
+        effectiveDate: formatDateLabel(String(root?.effective_date || root?.effective_from || "")),
+        expirationDate: formatDateLabel(String(root?.expiration_date || "")),
     };
 }
 

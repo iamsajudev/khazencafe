@@ -16,13 +16,16 @@ import {
 const RESET_PASSWORD_URL =
   "https://admin.khazencafe.com/api/v1/auth/reset-password";
 
-function parseJsonSafely(text: string): any {
+function parseJsonSafely(text: string): Record<string, unknown> | null {
   const trimmed = text.trim();
   if (!trimmed || trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
     return null;
   }
   try {
-    return JSON.parse(trimmed);
+    const parsed: unknown = JSON.parse(trimmed);
+    return typeof parsed === "object" && parsed !== null
+      ? parsed as Record<string, unknown>
+      : null;
   } catch {
     return null;
   }
@@ -46,11 +49,11 @@ export default function ResetPasswordComponent() {
     const queryEmail = searchParams.get("email") || "";
     const queryToken = searchParams.get("token") || "";
     if (queryEmail || queryToken) {
-      setFormData((prev) => ({
+      queueMicrotask(() => setFormData((prev) => ({
         ...prev,
         email: queryEmail || prev.email,
         token: queryToken || prev.token,
-      }));
+      })));
     }
   }, [searchParams]);
 
@@ -102,14 +105,15 @@ export default function ResetPasswordComponent() {
       }
 
       setSuccessMessage(
-        json?.message ||
-          "Your password has been reset successfully. Redirecting to login..."
+        typeof json?.message === "string"
+          ? json.message
+          : "Your password has been reset successfully. Redirecting to login..."
       );
       setTimeout(() => {
         router.push("/login");
       }, 1800);
-    } catch (err: any) {
-      setError(err?.message || "Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }

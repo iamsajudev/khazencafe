@@ -137,22 +137,36 @@ function getStatusStepIndex(statusRaw: string): number {
 }
 
 function normalizeTrackingPayload(
-    json: any,
+    json: unknown,
     fallbackQuery: string
 ): NormalizedTrackingOrder | null {
     if (!json) return null;
+    if (typeof json !== "object") return null;
+    const record = json as Record<string, unknown>;
+    const data = typeof record.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
+    const order = typeof record.order === "object" && record.order !== null
+        ? record.order as Record<string, unknown>
+        : null;
+    const dataOrder = typeof data?.order === "object" && data.order !== null
+        ? data.order as Record<string, unknown>
+        : null;
+    const tracking = typeof record.tracking === "object" && record.tracking !== null
+        ? record.tracking as Record<string, unknown>
+        : null;
 
     const root =
-        json?.order && typeof json.order === "object"
-            ? json.order
-            : json?.data?.order && typeof json.data.order === "object"
-                ? json.data.order
-                : json?.data && typeof json.data === "object" && !Array.isArray(json.data)
-                    ? json.data
-                    : json?.tracking && typeof json.tracking === "object"
-                        ? json.tracking
-                        : typeof json === "object" && !Array.isArray(json)
-                            ? json
+        order
+            ? order
+            : dataOrder
+                ? dataOrder
+                : data && !Array.isArray(data)
+                    ? data
+                    : tracking
+                        ? tracking
+                        : !Array.isArray(record)
+                            ? record
                             : null;
 
     if (!root) return null;
@@ -176,7 +190,7 @@ function normalizeTrackingPayload(
 
     const stepIndex = getStatusStepIndex(rawStatus);
 
-    const rawHistories: any[] = Array.isArray(root.histories)
+    const rawHistories: Record<string, unknown>[] = Array.isArray(root.histories)
         ? root.histories
         : Array.isArray(root.status_histories)
             ? root.status_histories
@@ -192,9 +206,11 @@ function normalizeTrackingPayload(
                 title: String(
                     h.status || h.title || h.label || `Step ${idx + 1}`
                 ),
-                description: h.note || h.comment || h.description || undefined,
+                description: typeof (h.note || h.comment || h.description) === "string"
+                    ? String(h.note || h.comment || h.description)
+                    : undefined,
                 timestamp: formatDateLabel(
-                    h.created_at || h.updated_at || h.date || h.timestamp
+                    String(h.created_at || h.updated_at || h.date || h.timestamp || "")
                 ),
                 completed: true,
                 active: idx === rawHistories.length - 1,
@@ -206,7 +222,7 @@ function normalizeTrackingPayload(
                 active: stepIndex === idx,
             }));
 
-    const rawItems: any[] = Array.isArray(root.items)
+    const rawItems: Record<string, unknown>[] = Array.isArray(root.items)
         ? root.items
         : Array.isArray(root.order_items)
             ? root.order_items
@@ -214,65 +230,77 @@ function normalizeTrackingPayload(
                 ? root.products
                 : [];
 
-    const items: NormalizedOrderItem[] = rawItems.map((it, idx) => ({
-        id: it.id ?? idx,
+    const items: NormalizedOrderItem[] = rawItems.map((it, idx) => {
+        const product = typeof it.product === "object" && it.product !== null
+            ? it.product as Record<string, unknown>
+            : null;
+        const featuredImage = typeof product?.featured_image === "object" && product.featured_image !== null
+            ? product.featured_image as Record<string, unknown>
+            : null;
+        return {
+        id: typeof it.id === "number" || typeof it.id === "string" ? it.id : idx,
         name: String(
-            it.product_name || it.name || it.product?.name || `Item #${idx + 1}`
+            it.product_name || it.name || product?.name || `Item #${idx + 1}`
         ),
         quantity: Number(it.quantity ?? it.qty ?? 1),
         price:
             formatMoney(
                 it.subtotal ?? it.total ?? it.unit_price ?? it.price ?? 0
             ) || "$0.00",
-        image:
-            it.image ||
-            it.image_url ||
-            it.product?.primary_image ||
-            it.product?.featured_image?.url ||
-            null,
-    }));
+        image: typeof (it.image || it.image_url || product?.primary_image || featuredImage?.url) === "string"
+            ? String(it.image || it.image_url || product?.primary_image || featuredImage?.url)
+            : null,
+        };
+    });
 
     const addrObj = root.shipping_address || root.address;
+    const addressRecord = typeof addrObj === "object" && addrObj !== null
+        ? addrObj as Record<string, unknown>
+        : null;
     const shippingAddress =
         typeof addrObj === "string"
             ? addrObj
-            : addrObj && typeof addrObj === "object"
+            : addressRecord
                 ? [
-                    addrObj.address_line_1 || addrObj.street || addrObj.address,
-                    addrObj.city,
-                    addrObj.state,
-                    addrObj.postal_code || addrObj.zip,
-                    addrObj.country,
+                    addressRecord.address_line_1 || addressRecord.street || addressRecord.address,
+                    addressRecord.city,
+                    addressRecord.state,
+                    addressRecord.postal_code || addressRecord.zip,
+                    addressRecord.country,
                 ]
-                    .filter(Boolean)
+                    .filter((value): value is string | number => value !== null && value !== undefined && value !== "")
+                    .map(String)
                     .join(", ")
                 : undefined;
 
+    const customer = typeof root.customer === "object" && root.customer !== null
+        ? root.customer as Record<string, unknown>
+        : null;
+
     return {
         orderNumber,
-        trackingCode: root.tracking_number || root.tracking_code || undefined,
+        trackingCode: typeof (root.tracking_number || root.tracking_code) === "string"
+            ? String(root.tracking_number || root.tracking_code)
+            : undefined,
         status: rawStatus,
-        paymentStatus: root.payment_status || undefined,
-        paymentMethod: root.payment_method || undefined,
-        createdAt: formatDateLabel(root.created_at || root.order_date),
+        paymentStatus: typeof root.payment_status === "string" ? root.payment_status : undefined,
+        paymentMethod: typeof root.payment_method === "string" ? root.payment_method : undefined,
+        createdAt: formatDateLabel(String(root.created_at || root.order_date || "")),
         estimatedDelivery: formatDateLabel(
-            root.estimated_delivery || root.expected_delivery_at
+            String(root.estimated_delivery || root.expected_delivery_at || "")
         ),
         customerName:
-            root.customer_name ||
-            root.customer?.name ||
-            root.billing_name ||
-            undefined,
+            typeof (root.customer_name || customer?.name || root.billing_name) === "string"
+                ? String(root.customer_name || customer?.name || root.billing_name)
+                : undefined,
         customerEmail:
-            root.customer_email ||
-            root.email ||
-            root.customer?.email ||
-            undefined,
+            typeof (root.customer_email || root.email || customer?.email) === "string"
+                ? String(root.customer_email || root.email || customer?.email)
+                : undefined,
         customerPhone:
-            root.customer_phone ||
-            root.phone ||
-            root.customer?.phone ||
-            undefined,
+            typeof (root.customer_phone || root.phone || customer?.phone) === "string"
+                ? String(root.customer_phone || root.phone || customer?.phone)
+                : undefined,
         shippingAddress,
         subtotal: formatMoney(root.subtotal),
         shippingFee: formatMoney(root.shipping_amount ?? root.shipping_cost),
@@ -384,9 +412,11 @@ export default function TrackingOrderComponent() {
             searchParams.get("email") || searchParams.get("phone") || "";
 
         if (paramOrder) {
-            setOrderInput(paramOrder);
-            if (paramContact) setContactInput(paramContact);
-            trackOrder(paramOrder, paramContact);
+            queueMicrotask(() => {
+                setOrderInput(paramOrder);
+                if (paramContact) setContactInput(paramContact);
+                trackOrder(paramOrder, paramContact);
+            });
         }
     }, [searchParams, trackOrder]);
 

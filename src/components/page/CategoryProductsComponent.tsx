@@ -40,9 +40,12 @@ interface ApiProduct {
     primary_image?: string | null;
     primary_category_id?: number | null;
     category_id?: number | null;
+    primary_category_slug?: string | null;
     category_slug?: string | null;
     category_name?: string | null;
     category?: { id?: number; name?: string; slug?: string } | null;
+    category_ids?: Array<number | string>;
+    categories?: Array<{ id?: number; name?: string; slug?: string }>;
     brand_id?: number | null;
     brand?: { id?: number; name?: string; slug?: string } | null;
     variants?: ApiVariant[];
@@ -87,10 +90,10 @@ const FALLBACK_PRODUCT_IMAGE =
 const FALLBACK_HEADER_IMAGE =
     "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1920&auto=format&fit=crop";
 
-const inFlightRequests = new Map<string, Promise<any>>();
-const responseCache = new Map<string, { data: any; expiresAt: number }>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
+const responseCache = new Map<string, { data: unknown; expiresAt: number }>();
 
-async function fetchJsonDeduped(url: string, ttlMs = 30000): Promise<any> {
+async function fetchJsonDeduped(url: string, ttlMs = 30000): Promise<unknown> {
     const now = Date.now();
     const cached = responseCache.get(url);
     if (cached && cached.expiresAt > now) {
@@ -122,10 +125,13 @@ async function fetchJsonDeduped(url: string, ttlMs = 30000): Promise<any> {
     return promise;
 }
 
-function extractList<T>(payload: any): T[] {
+function extractList<T>(payload: unknown): T[] {
     if (Array.isArray(payload)) return payload;
-    if (Array.isArray(payload?.data)) return payload.data;
-    if (Array.isArray(payload?.products)) return payload.products;
+    if (typeof payload === "object" && payload !== null) {
+        const record = payload as Record<string, unknown>;
+        if (Array.isArray(record.data)) return record.data as T[];
+        if (Array.isArray(record.products)) return record.products as T[];
+    }
     return [];
 }
 
@@ -261,14 +267,16 @@ export default function CategoryProductsComponent({
         const catNameSlug = normalizeSlug(currentCategory?.name || "");
 
         return allProducts
-            .filter((item: any) => {
+            .filter((item) => {
                 const candidateIds: number[] = [];
                 for (const rawId of [
                     item.primary_category_id,
                     item.category_id,
                     item.category?.id,
                     ...(Array.isArray(item.category_ids) ? item.category_ids : []),
-                    ...(Array.isArray(item.categories) ? item.categories.map((c: any) => c?.id) : []),
+                    ...(Array.isArray(item.categories)
+                        ? item.categories.map((c) => c?.id)
+                        : []),
                 ]) {
                     if (rawId !== null && rawId !== undefined && rawId !== "") {
                         const num = Number(rawId);
@@ -284,7 +292,7 @@ export default function CategoryProductsComponent({
                     item.category_name,
                     item.category?.name,
                     ...(Array.isArray(item.categories)
-                        ? item.categories.flatMap((c: any) => [c?.slug, c?.name])
+                        ? item.categories.flatMap((c) => [c?.slug, c?.name])
                         : []),
                 ]) {
                     const norm = normalizeSlug(String(rawSlugVal || ""));
@@ -410,7 +418,7 @@ export default function CategoryProductsComponent({
         FALLBACK_HEADER_IMAGE;
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] pb-24">
+        <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-[#0a0a0a] dark:text-stone-100 pb-24 transition-colors duration-300">
             <PageHeader
                 title={categoryTitle}
                 subtitle={
@@ -426,17 +434,17 @@ export default function CategoryProductsComponent({
             />
 
             <div className="max-w-[1400px] mx-auto px-4 md:px-8 mt-12">
-                {/* Top bar: Back link + Count + Search + Sort */}
-                <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 mb-8 bg-[#121212] p-4 rounded-2xl border border-white/5">
+                {/* Top bar: Back link + Count + Brand + Sort + Search */}
+                <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 mb-8 bg-white dark:bg-[#121212] p-4 rounded-2xl border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none transition-colors">
                     <div className="flex flex-wrap items-center justify-between lg:justify-start gap-4">
                         <Link
                             href="/menu"
-                            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-300 hover:text-[#ce893b] transition-colors bg-white/5 px-4 py-2.5 rounded-xl border border-white/10"
+                            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 hover:text-[#ce893b] dark:hover:text-[#ce893b] transition-colors bg-stone-100 dark:bg-white/5 px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10"
                         >
                             <ArrowLeft size={15} /> All Menu
                         </Link>
 
-                        <p className="text-sm text-stone-400">
+                        <p className="text-sm text-stone-600 dark:text-stone-400">
                             Showing{" "}
                             <span className="text-[#ce893b] font-bold">
                                 {filteredProducts.length}
@@ -446,13 +454,15 @@ export default function CategoryProductsComponent({
                                 {categoryProducts.length}
                             </span>{" "}
                             products in{" "}
-                            <span className="text-white font-semibold">{categoryTitle}</span>
+                            <span className="text-stone-900 dark:text-white font-semibold">
+                                {categoryTitle}
+                            </span>
                         </p>
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                         {availableBrands.length > 1 && (
-                            <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+                            <div className="flex items-center gap-2 bg-stone-100 dark:bg-white/5 border border-stone-200 dark:border-white/10 rounded-xl px-3 py-2">
                                 <SlidersHorizontal
                                     size={15}
                                     className="text-[#ce893b] shrink-0"
@@ -465,16 +475,19 @@ export default function CategoryProductsComponent({
                                         )
                                     }
                                     aria-label="Filter by brand"
-                                    className="bg-transparent text-white text-sm focus:outline-none cursor-pointer"
+                                    className="bg-transparent text-stone-900 dark:text-white text-sm focus:outline-none cursor-pointer"
                                 >
-                                    <option value="" className="bg-[#121212]">
+                                    <option
+                                        value=""
+                                        className="bg-white dark:bg-[#121212] text-stone-900 dark:text-white"
+                                    >
                                         All Brands
                                     </option>
                                     {availableBrands.map((b) => (
                                         <option
                                             key={b.id}
                                             value={b.id}
-                                            className="bg-[#121212]"
+                                            className="bg-white dark:bg-[#121212] text-stone-900 dark:text-white"
                                         >
                                             {b.name}
                                         </option>
@@ -485,17 +498,30 @@ export default function CategoryProductsComponent({
 
                         <select
                             value={sortBy}
-                            onChange={(e) => setSortBy(e.target.value as any)}
+                            onChange={(e) =>
+                                setSortBy(
+                                    e.target.value as "default" | "price-asc" | "price-desc"
+                                )
+                            }
                             aria-label="Sort products"
-                            className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm focus:outline-none focus:border-[#ce893b] cursor-pointer"
+                            className="bg-stone-100 dark:bg-white/5 border border-stone-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-stone-900 dark:text-white text-sm focus:outline-none focus:border-[#ce893b] cursor-pointer"
                         >
-                            <option value="default" className="bg-[#121212]">
+                            <option
+                                value="default"
+                                className="bg-white dark:bg-[#121212] text-stone-900 dark:text-white"
+                            >
                                 Sort: Featured
                             </option>
-                            <option value="price-asc" className="bg-[#121212]">
+                            <option
+                                value="price-asc"
+                                className="bg-white dark:bg-[#121212] text-stone-900 dark:text-white"
+                            >
                                 Price: Low to High
                             </option>
-                            <option value="price-desc" className="bg-[#121212]">
+                            <option
+                                value="price-desc"
+                                className="bg-white dark:bg-[#121212] text-stone-900 dark:text-white"
+                            >
                                 Price: High to Low
                             </option>
                         </select>
@@ -503,14 +529,14 @@ export default function CategoryProductsComponent({
                         <div className="relative sm:w-64">
                             <Search
                                 size={18}
-                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500"
+                                className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500"
                             />
                             <input
                                 type="text"
                                 placeholder={`Search in ${categoryTitle}...`}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-11 pr-4 text-white text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
+                                className="w-full bg-stone-100 dark:bg-white/5 border border-stone-200 dark:border-white/10 rounded-xl py-2.5 pl-11 pr-4 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:border-[#ce893b] transition-colors"
                             />
                         </div>
                     </div>
@@ -530,10 +556,11 @@ export default function CategoryProductsComponent({
                                 <Link
                                     key={cat.id}
                                     href={`/category/${cat.slug || catSlug}`}
-                                    className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${isCurrent
-                                        ? "bg-[#ce893b] text-black"
-                                        : "bg-[#121212] text-stone-400 border border-white/10 hover:text-white hover:border-[#ce893b]/50"
-                                        }`}
+                                    className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                                        isCurrent
+                                            ? "bg-[#ce893b] text-black shadow-sm"
+                                            : "bg-white dark:bg-[#121212] text-stone-700 dark:text-stone-400 border border-stone-200 dark:border-white/10 hover:text-stone-900 dark:hover:text-white hover:border-[#ce893b]/60"
+                                    }`}
                                 >
                                     {cat.name}
                                 </Link>
@@ -548,11 +575,11 @@ export default function CategoryProductsComponent({
                         <div className="w-10 h-10 border-4 border-[#ce893b] border-t-transparent rounded-full animate-spin mx-auto" />
                     </div>
                 ) : filteredProducts.length === 0 ? (
-                    <div className="text-center py-24 bg-[#121212] rounded-2xl border border-white/5 px-4">
-                        <h3 className="text-2xl font-bold text-white mb-2">
+                    <div className="text-center py-24 bg-white dark:bg-[#121212] rounded-2xl border border-stone-200 dark:border-white/10 px-4 shadow-sm dark:shadow-none">
+                        <h3 className="text-2xl font-bold text-stone-900 dark:text-white mb-2">
                             No products found in {categoryTitle}
                         </h3>
-                        <p className="text-stone-400 mb-6">
+                        <p className="text-stone-600 dark:text-stone-400 mb-6">
                             Try clearing your search or brand filter, or explore other
                             categories.
                         </p>
@@ -571,7 +598,7 @@ export default function CategoryProductsComponent({
                             )}
                             <Link
                                 href="/shop"
-                                className="px-5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors"
+                                className="px-5 py-2.5 rounded-xl bg-stone-100 dark:bg-white/10 text-stone-900 dark:text-white text-xs font-bold uppercase tracking-wider hover:bg-stone-200 dark:hover:bg-white/20 transition-colors"
                             >
                                 Browse All Shop
                             </Link>
@@ -585,9 +612,9 @@ export default function CategoryProductsComponent({
                         {filteredProducts.map((item) => (
                             <div
                                 key={item.id}
-                                className="category-product-card group relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/50 transition-colors duration-500 flex flex-col"
+                                className="category-product-card group relative bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b] dark:hover:border-[#ce893b]/60 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-500 flex flex-col"
                             >
-                                <div className="relative h-60 overflow-hidden">
+                                <div className="relative h-60 overflow-hidden bg-stone-100 dark:bg-stone-900">
                                     <Link
                                         href={`/product/${item.slug || item.id}`}
                                         className="block w-full h-full"
@@ -599,11 +626,11 @@ export default function CategoryProductsComponent({
                                         />
                                     </Link>
 
-                                    <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg z-10">
+                                    <div className="absolute top-4 left-4 bg-[#ce893b] text-black text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md z-10">
                                         {item.tag}
                                     </div>
 
-                                    <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/10 z-10">
+                                    <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/15 z-10">
                                         <Star
                                             size={12}
                                             className="text-[#ce893b] fill-[#ce893b]"
@@ -614,6 +641,7 @@ export default function CategoryProductsComponent({
                                     <div className="absolute top-14 right-4 flex flex-col gap-2 z-20">
                                         <button
                                             type="button"
+                                            aria-label="Toggle wishlist"
                                             onClick={() => {
                                                 if (isInWishlist(item.id)) {
                                                     removeFromWishlist(item.id);
@@ -628,10 +656,11 @@ export default function CategoryProductsComponent({
                                                     });
                                                 }
                                             }}
-                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer ${isInWishlist(item.id)
-                                                ? "bg-[#ce893b] text-black"
-                                                : "bg-white text-black hover:bg-[#ce893b]"
-                                                }`}
+                                            className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all duration-500 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer ${
+                                                isInWishlist(item.id)
+                                                    ? "bg-[#ce893b] text-black"
+                                                    : "bg-white dark:bg-stone-900 text-stone-900 dark:text-white border border-stone-200 dark:border-white/15 hover:bg-[#ce893b] hover:text-black dark:hover:bg-[#ce893b] dark:hover:text-black"
+                                            }`}
                                         >
                                             <Heart
                                                 size={16}
@@ -641,6 +670,7 @@ export default function CategoryProductsComponent({
 
                                         <button
                                             type="button"
+                                            aria-label="Quick view"
                                             onClick={() =>
                                                 openQuickView({
                                                     id: item.id,
@@ -653,7 +683,7 @@ export default function CategoryProductsComponent({
                                                     tag: item.tag,
                                                 })
                                             }
-                                            className="w-10 h-10 rounded-full bg-white text-black hover:bg-[#ce893b] flex items-center justify-center transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer"
+                                            className="w-10 h-10 rounded-full bg-white dark:bg-stone-900 text-stone-900 dark:text-white border border-stone-200 dark:border-white/15 hover:bg-[#ce893b] hover:text-black dark:hover:bg-[#ce893b] dark:hover:text-black flex items-center justify-center shadow-md transition-all duration-500 delay-75 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 cursor-pointer"
                                         >
                                             <Eye size={16} />
                                         </button>
@@ -661,17 +691,17 @@ export default function CategoryProductsComponent({
                                 </div>
 
                                 <div className="p-6 flex flex-col flex-grow">
-                                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#ce893b] transition-colors">
+                                    <h3 className="text-xl font-bold text-stone-900 dark:text-white mb-2 group-hover:text-[#ce893b] transition-colors">
                                         <Link href={`/product/${item.slug || item.id}`}>
                                             {item.name}
                                         </Link>
                                     </h3>
-                                    <p className="text-sm text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
+                                    <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-6 flex-grow line-clamp-2">
                                         {item.description}
                                     </p>
 
-                                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-                                        <span className="text-2xl font-black text-white">
+                                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-stone-200 dark:border-white/10">
+                                        <span className="text-2xl font-black text-stone-900 dark:text-white">
                                             {item.price}
                                         </span>
                                         <button
@@ -685,7 +715,7 @@ export default function CategoryProductsComponent({
                                                 });
                                                 openCart();
                                             }}
-                                            className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black cursor-pointer rounded-lg"
+                                            className="group/btn relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-[#ce893b] text-[#b87328] dark:text-[#ce893b] text-xs font-bold uppercase tracking-wider overflow-hidden transition-colors duration-300 hover:text-black dark:hover:text-black cursor-pointer rounded-lg"
                                         >
                                             <span className="absolute inset-0 bg-[#ce893b] origin-left scale-x-0 group-hover/btn:scale-x-100 transition-transform duration-300 ease-out" />
                                             <span className="relative z-10 flex items-center gap-1.5">

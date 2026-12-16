@@ -168,9 +168,9 @@ export default function MenuPageComponent() {
 
                 setRawProducts(prodList);
                 setCategories(catList);
-            } catch (err: any) {
+            } catch (err: unknown) {
                 if (active) {
-                    setError(err?.message || "Failed to load menu items.");
+                    setError(err instanceof Error ? err.message : "Failed to load menu items.");
                 }
             } finally {
                 if (active) {
@@ -273,7 +273,7 @@ export default function MenuPageComponent() {
 
     // ক্যাটাগরি বা সার্চ পরিবর্তন হলে পেজ ১-এ রিসেট
     useEffect(() => {
-        setCurrentPage(1);
+        queueMicrotask(() => setCurrentPage(1));
     }, [activeCategory, searchQuery]);
 
     // ফিল্টারিং লজিক

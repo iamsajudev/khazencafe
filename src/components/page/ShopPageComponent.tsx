@@ -69,7 +69,10 @@ interface FilterSidebarProps {
 function scrollPageToTopSmooth(duration = 700) {
   if (typeof window === "undefined") return;
 
-  const w = window as any;
+  const w = window as Window & {
+    lenis?: { scrollTo?: (top: number, options?: { duration?: number }) => void };
+    __lenis?: { scrollTo?: (top: number, options?: { duration?: number }) => void };
+  };
   const lenisInstance = w.lenis || w.__lenis;
 
   if (lenisInstance && typeof lenisInstance.scrollTo === "function") {
@@ -386,8 +389,8 @@ export default function ShopPageComponent() {
           setLastPage(1);
           setTotalProducts(newProducts.length);
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to load products.");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to load products.");
       } finally {
         setIsLoading(false);
         setIsPageSwitching(false);
@@ -398,10 +401,12 @@ export default function ShopPageComponent() {
 
   // প্রোডাক্ট লোড
   useEffect(() => {
-    fetchProducts(
-      currentPage,
-      hasActiveFilter,
-      currentPage > 1 && !hasActiveFilter
+    void Promise.resolve().then(() =>
+      fetchProducts(
+        currentPage,
+        hasActiveFilter,
+        currentPage > 1 && !hasActiveFilter
+      )
     );
   }, [currentPage, hasActiveFilter, fetchProducts]);
 
@@ -570,7 +575,7 @@ export default function ShopPageComponent() {
     const pages = [];
     const maxVisible = 5;
     let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
-    let end = Math.min(lastPage, start + maxVisible - 1);
+    const end = Math.min(lastPage, start + maxVisible - 1);
 
     if (end - start + 1 < maxVisible) {
       start = Math.max(1, end - maxVisible + 1);

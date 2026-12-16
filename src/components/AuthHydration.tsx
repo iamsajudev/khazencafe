@@ -9,7 +9,7 @@ export default function AuthHydration({ children }: { children: React.ReactNode 
 
     useEffect(() => {
         // Zustand যখন LocalStorage থেকে ডাটা লোড করবে, তখন useEffect রান হবে
-        setIsHydrated(true);
+        queueMicrotask(() => setIsHydrated(true));
     }, []);
 
     // হাইড্রেশন শেষ না হলে কিছুই দেখাবে না (বা একটি লোডার দেখাতে পারেন)

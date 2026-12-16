@@ -42,11 +42,16 @@ interface NormalizedFaqItem {
     sortOrder: number;
 }
 
-function extractFaqList(json: any): ApiFaqItem[] {
+function extractFaqList(json: unknown): ApiFaqItem[] {
     if (Array.isArray(json)) return json;
-    if (Array.isArray(json?.data)) return json.data;
-    if (Array.isArray(json?.faqs)) return json.faqs;
-    if (Array.isArray(json?.data?.faqs)) return json.data.faqs;
+    if (typeof json !== "object" || json === null) return [];
+    const record = json as Record<string, unknown>;
+    if (Array.isArray(record.data)) return record.data as ApiFaqItem[];
+    if (Array.isArray(record.faqs)) return record.faqs as ApiFaqItem[];
+    if (typeof record.data === "object" && record.data !== null) {
+        const data = record.data as Record<string, unknown>;
+        if (Array.isArray(data.faqs)) return data.faqs as ApiFaqItem[];
+    }
     return [];
 }
 

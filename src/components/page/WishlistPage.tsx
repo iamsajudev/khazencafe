@@ -74,9 +74,9 @@ export default function WishlistPage() {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {wishlistItems.map((item) => {
-                            const href = toProductHref(item as any);
+                            const href = toProductHref(item);
                             const numericPrice = parsePriceNumber(
-                                (item as any).priceNum ?? item.price
+                                item.priceNum ?? item.price
                             );
 
                             return (

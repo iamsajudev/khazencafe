@@ -9,7 +9,7 @@ function RouteLoaderContent() {
 
     // Route pathname change hole loader off
     useEffect(() => {
-        setIsNavigating(false);
+        queueMicrotask(() => setIsNavigating(false));
     }, [pathname]);
 
     // Internal link click korlei instant loader show

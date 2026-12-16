@@ -114,17 +114,22 @@ function extractPostImage(post: ApiBlogPost): string {
     );
 }
 
-function extractList<T>(json: any, nestedKeys: string[] = []): T[] {
+function extractList<T>(json: unknown, nestedKeys: string[] = []): T[] {
     if (Array.isArray(json)) return json;
-    if (Array.isArray(json?.data)) return json.data;
+    if (typeof json !== "object" || json === null) return [];
+    const record = json as Record<string, unknown>;
+    if (Array.isArray(record.data)) return record.data as T[];
+    const data = typeof record.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
     for (const key of nestedKeys) {
-        if (Array.isArray(json?.[key])) return json[key];
-        if (Array.isArray(json?.data?.[key])) return json.data[key];
+        if (Array.isArray(record[key])) return record[key] as T[];
+        if (Array.isArray(data?.[key])) return data[key] as T[];
     }
     return [];
 }
 
-async function fetchJsonFromEndpoints(endpoints: string[]): Promise<any> {
+async function fetchJsonFromEndpoints(endpoints: string[]): Promise<unknown> {
     for (const endpoint of endpoints) {
         try {
             const res = await fetch(endpoint, { cache: "no-store" });
@@ -251,9 +256,9 @@ export default function BlogPageComponent() {
 
                 setPosts(normalized);
                 setCategories(["All", ...categoryNames]);
-            } catch (err: any) {
+            } catch (err: unknown) {
                 if (active) {
-                    setError(err?.message || "Failed to load blog posts.");
+                    setError(err instanceof Error ? err.message : "Failed to load blog posts.");
                 }
             } finally {
                 if (active) {

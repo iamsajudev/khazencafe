@@ -24,7 +24,7 @@ export default function OrderHistoryComponent() {
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
     useEffect(() => {
-        setIsMounted(true);
+        queueMicrotask(() => setIsMounted(true));
         if (!isAuthenticated) {
             router.push("/login");
         }

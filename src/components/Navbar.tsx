@@ -25,6 +25,7 @@ import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import TopBarControls from "./ui/TopBarControls";
+import { fetchSiteSettings, type SiteSettings } from "@/lib/settings";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -36,6 +37,9 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const [settings, setSettings] = useState<SiteSettings | null>(null);
+  const [whiteLogoError, setWhiteLogoError] = useState(false);
+  const [blackLogoError, setBlackLogoError] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -51,14 +55,36 @@ export default function Navbar() {
   const totalWishlistItems = wishlistItems.length;
 
   useEffect(() => {
-    setIsMounted(true);
+    let active = true;
+
+    async function loadSettings() {
+      const data = await fetchSiteSettings();
+      if (active && data) {
+        setSettings(data);
+        setWhiteLogoError(false);
+        setBlackLogoError(false);
+      }
+    }
+
+    loadSettings();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    queueMicrotask(() => setIsMounted(true));
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsUserDropdownOpen(false);
       }
     };
@@ -77,29 +103,55 @@ export default function Navbar() {
     setIsUserDropdownOpen(false);
   };
 
+  const primaryPhone =
+    settings?.contact?.phones?.[0]?.phone ||
+    settings?.contact?.phones?.[0]?.title ||
+    "";
+  const primaryEmail = settings?.contact?.emails?.[0]?.email || "";
+  const brandName = settings?.website_name || settings?.site_title || "";
+
+  const lightLogo = !blackLogoError ? settings?.branding?.site_logo_black || "" : "";
+  const darkLogo = !whiteLogoError ? settings?.branding?.site_logo_white || "" : "";
+
   return (
     <header className="fixed -top-0.5 left-0 w-full z-50 transition-all duration-300">
       {/* টপ বার */}
       <div
-        className={`relative z-40 border-b text-[12px] transition-all duration-300 ${isScrolled
-          ? "h-0 opacity-0 py-0 border-transparent overflow-hidden pointer-events-none"
-          : "h-[36px] opacity-100 overflow-visible"
-          } bg-gradient-to-r from-[#faf8f5] via-[#f5efe6] to-[#faf8f5] text-stone-700 border-stone-200/90 dark:from-[#0a0a0a] dark:via-[#0a0a0a] dark:to-[#0a0a0a] dark:text-gray-300 dark:border-white/10`}
+        className={`relative z-40 border-b text-[12px] transition-all duration-300 ${
+          isScrolled
+            ? "h-0 opacity-0 py-0 border-transparent overflow-hidden pointer-events-none"
+            : "h-[36px] opacity-100 overflow-visible"
+        } bg-gradient-to-r from-[#faf8f5] via-[#f5efe6] to-[#faf8f5] text-stone-700 border-stone-200/90 dark:from-[#0a0a0a] dark:via-[#0a0a0a] dark:to-[#0a0a0a] dark:text-gray-300 dark:border-white/10`}
       >
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-full flex justify-between items-center relative z-40">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors cursor-pointer">
-              <Phone size={13} /> (208) 555-0112
-            </span>
-            <span className="hidden sm:flex items-center gap-1.5 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors cursor-pointer">
-              <Mail size={13} /> hello@khazencafe.com
-            </span>
+            {primaryPhone && (
+              <a
+                href={`tel:${primaryPhone.replace(/[^+\d]/g, "")}`}
+                className="flex items-center gap-1.5 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors"
+              >
+                <Phone size={13} /> {primaryPhone}
+              </a>
+            )}
+            {primaryEmail && (
+              <a
+                href={`mailto:${primaryEmail}`}
+                className="hidden sm:flex items-center gap-1.5 hover:text-[#b87328] dark:hover:text-[#ce893b] transition-colors"
+              >
+                <Mail size={13} /> {primaryEmail}
+              </a>
+            )}
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 font-medium text-stone-800 dark:text-gray-300">
-            Free delivery &amp; 40% Discount for next 3 orders! Place your 1st order in.
-            <ArrowUpRight size={13} className="text-[#b87328] dark:text-[#ce893b]" />
-          </div>
+          {settings?.site_motto && (
+            <div className="hidden md:flex items-center gap-1.5 font-medium text-stone-800 dark:text-gray-300">
+              {settings.site_motto}
+              <ArrowUpRight
+                size={13}
+                className="text-[#b87328] dark:text-[#ce893b]"
+              />
+            </div>
+          )}
 
           {/* Tracking Orders + Working Language & Currency Dropdowns */}
           <TopBarControls />
@@ -108,10 +160,11 @@ export default function Navbar() {
 
       {/* মেইন নেভবার */}
       <div
-        className={`relative z-20 w-full overflow-x-clip transition-all duration-300 ${isScrolled
-          ? "bg-gradient-to-b from-[#faf8f5]/95 via-[#f7f2ea]/95 to-[#f2eadf]/95 dark:from-black/45 dark:via-black/40 dark:to-black/35 backdrop-blur-md shadow-md"
-          : "bg-gradient-to-b from-[#faf8f5]/90 via-[#f6f0e6]/80 to-transparent dark:from-transparent dark:via-transparent dark:to-transparent backdrop-blur-[2px] dark:backdrop-blur-none py-0"
-          }`}
+        className={`relative z-20 w-full overflow-x-clip transition-all duration-300 ${
+          isScrolled
+            ? "bg-gradient-to-b from-[#faf8f5]/95 via-[#f7f2ea]/95 to-[#f2eadf]/95 dark:from-black/45 dark:via-black/40 dark:to-black/35 backdrop-blur-md shadow-md"
+            : "bg-gradient-to-b from-[#faf8f5]/90 via-[#f6f0e6]/80 to-transparent dark:from-transparent dark:via-transparent dark:to-transparent backdrop-blur-[2px] dark:backdrop-blur-none py-0"
+        }`}
       >
         {/* ফুটারের মতো লাইট মোড গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
         <div
@@ -120,17 +173,46 @@ export default function Navbar() {
         />
 
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex justify-between items-center relative z-10">
-          <Link href="/" className="flex items-center z-20 relative group">
-            <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[100px] flex justify-start items-center transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/KhazenCaffeLogo.png"
-                alt="Khazen Cafe Logo"
-                fill
-                priority
-                className="object-contain object-left origin-left"
-              />
-            </div>
-          </Link>
+          {(lightLogo || darkLogo || brandName) && (
+            <Link href="/" className="flex items-center z-20 relative group">
+              {lightLogo || darkLogo ? (
+                <div className="relative w-[200px] h-[60px] md:w-[240px] md:h-[100px] flex justify-start items-center transition-transform duration-300 group-hover:scale-105">
+                  {lightLogo && (
+                    <Image
+                      src={lightLogo}
+                      alt={brandName || "Logo"}
+                      fill
+                      priority
+                      onError={() => setBlackLogoError(true)}
+                      className={
+                        darkLogo
+                          ? "object-contain object-left origin-left dark:hidden"
+                          : "object-contain object-left origin-left"
+                      }
+                    />
+                  )}
+                  {darkLogo && (
+                    <Image
+                      src={darkLogo}
+                      alt={brandName || "Logo"}
+                      fill
+                      priority
+                      onError={() => setWhiteLogoError(true)}
+                      className={
+                        lightLogo
+                          ? "object-contain object-left origin-left hidden dark:block"
+                          : "object-contain object-left origin-left"
+                      }
+                    />
+                  )}
+                </div>
+              ) : (
+                <span className="py-5 text-xl font-bold tracking-wide text-stone-900 dark:text-white">
+                  {brandName}
+                </span>
+              )}
+            </Link>
+          )}
 
           {/* ডেস্কটপ মেনু */}
           <nav className="hidden lg:flex items-center gap-9 text-[14px] font-medium tracking-wide text-stone-800 dark:text-gray-300">
@@ -193,13 +275,14 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                className={`flex items-center justify-center transition-colors relative cursor-pointer ${isAuthenticated
-                  ? "px-4 py-2 rounded-full gap-2 bg-white/90 hover:bg-white text-stone-900 border border-stone-200 shadow-2xs dark:bg-white/5 dark:hover:bg-white/10 dark:text-white dark:border-white/10 dark:shadow-none"
-                  : "w-10 h-10 rounded-full " +
-                  (isUserDropdownOpen
-                    ? "bg-[#ce893b] text-black"
-                    : "text-stone-900 hover:bg-stone-200/80 dark:text-white dark:hover:bg-white/10")
-                  }`}
+                className={`flex items-center justify-center transition-colors relative cursor-pointer ${
+                  isAuthenticated
+                    ? "px-4 py-2 rounded-full gap-2 bg-white/90 hover:bg-white text-stone-900 border border-stone-200 shadow-2xs dark:bg-white/5 dark:hover:bg-white/10 dark:text-white dark:border-white/10 dark:shadow-none"
+                    : "w-10 h-10 rounded-full " +
+                      (isUserDropdownOpen
+                        ? "bg-[#ce893b] text-black"
+                        : "text-stone-900 hover:bg-stone-200/80 dark:text-white dark:hover:bg-white/10")
+                }`}
               >
                 <User size={19} strokeWidth={1.5} />
                 {isAuthenticated && (
@@ -211,10 +294,11 @@ export default function Navbar() {
 
               {/* ড্রপডাউন মেনু */}
               <div
-                className={`absolute right-0 mt-3 w-56 bg-gradient-to-b from-[#faf8f5] to-white dark:from-[#121212] dark:to-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 transform origin-top-right ${isUserDropdownOpen
-                  ? "scale-100 opacity-100 visible"
-                  : "scale-95 opacity-0 invisible"
-                  }`}
+                className={`absolute right-0 mt-3 w-56 bg-gradient-to-b from-[#faf8f5] to-white dark:from-[#121212] dark:to-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 transform origin-top-right ${
+                  isUserDropdownOpen
+                    ? "scale-100 opacity-100 visible"
+                    : "scale-95 opacity-0 invisible"
+                }`}
               >
                 {isAuthenticated ? (
                   <>
@@ -285,7 +369,7 @@ export default function Navbar() {
                 ) : (
                   <div className="p-4">
                     <p className="text-stone-900 dark:text-white font-bold text-sm mb-1">
-                      Welcome to Khazen Cafe
+                      Welcome{brandName ? ` to ${brandName}` : ""}
                     </p>
                     <p className="text-stone-500 text-xs mb-4">
                       Login to access your account.
@@ -334,8 +418,11 @@ export default function Navbar() {
 
       {/* মোবাইল মেনু */}
       <div
-        className={`lg:hidden bg-gradient-to-b from-[#faf8f5] to-[#f4ede2] dark:from-[#0a0a0a] dark:to-[#0a0a0a] border-b border-stone-200 dark:border-white/10 transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? "max-h-[600px] py-6 opacity-100" : "max-h-0 py-0 opacity-0"
-          }`}
+        className={`lg:hidden bg-gradient-to-b from-[#faf8f5] to-[#f4ede2] dark:from-[#0a0a0a] dark:to-[#0a0a0a] border-b border-stone-200 dark:border-white/10 transition-all duration-300 overflow-hidden ${
+          isMobileMenuOpen
+            ? "max-h-[600px] py-6 opacity-100"
+            : "max-h-0 py-0 opacity-0"
+        }`}
       >
         <nav className="flex flex-col items-center gap-6 text-lg font-medium text-stone-800 dark:text-gray-300">
           {NAV_LINKS.map((item) => (

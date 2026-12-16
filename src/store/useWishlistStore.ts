@@ -4,8 +4,10 @@ import { persist } from 'zustand/middleware';
 export interface WishlistItem {
     id: number;
     name: string;
+    slug?: string;
     category: string;
     price: string;
+    priceNum?: number;
     image: string;
     inStock: boolean;
 }

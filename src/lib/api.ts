@@ -36,9 +36,9 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
 
         return data;
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         // নেটওয়ার্ক এরর বা অন্যান্য সমস্যা ক্যাচ করুন
-        if (error.name === 'TypeError' && error.message.includes('fetch')) {
+        if (error instanceof Error && error.name === 'TypeError' && error.message.includes('fetch')) {
             throw new Error('Network error. Please check your internet connection and API URL.');
         }
         throw error;

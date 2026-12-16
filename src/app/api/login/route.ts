@@ -51,10 +51,11 @@ export async function POST(req: Request) {
         });
 
         return res;
-    } catch (error: any) {
-        console.error("Login API Error:", error.message);
+    } catch (error: unknown) {
+        const message = error instanceof Error ? error.message : "Internal Server Error";
+        console.error("Login API Error:", message);
         return NextResponse.json(
-            { message: error.message || 'Internal Server Error' },
+            { message },
             { status: 500 }
         );
     }

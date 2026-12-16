@@ -194,30 +194,44 @@ function extractTags(post: ApiBlogPost): string[] {
     return tags.length > 0 ? tags : ["Coffee", "Brewing", "Lifestyle"];
 }
 
-function extractPostList(json: any): ApiBlogPost[] {
+function extractPostList(json: unknown): ApiBlogPost[] {
     if (Array.isArray(json)) return json;
-    if (Array.isArray(json?.data)) return json.data;
-    if (Array.isArray(json?.posts)) return json.posts;
-    if (Array.isArray(json?.data?.posts)) return json.data.posts;
+    if (typeof json === "object" && json !== null) {
+        const record = json as Record<string, unknown>;
+        if (Array.isArray(record.data)) return record.data as ApiBlogPost[];
+        if (Array.isArray(record.posts)) return record.posts as ApiBlogPost[];
+        if (typeof record.data === "object" && record.data !== null) {
+            const data = record.data as Record<string, unknown>;
+            if (Array.isArray(data.posts)) return data.posts as ApiBlogPost[];
+        }
+    }
     return [];
 }
 
-function unwrapSinglePost(json: any, targetSlug: string): ApiBlogPost | null {
+function unwrapSinglePost(json: unknown, targetSlug: string): ApiBlogPost | null {
     if (!json) return null;
+    if (typeof json !== "object") return null;
+    const record = json as Record<string, unknown>;
+    const data = typeof record.data === "object" && record.data !== null
+        ? record.data as Record<string, unknown>
+        : null;
 
     const candidate =
-        json?.data && !Array.isArray(json.data)
-            ? json.data?.post && typeof json.data.post === "object"
-                ? json.data.post
-                : json.data
-            : json?.post && typeof json.post === "object"
-                ? json.post
-                : !Array.isArray(json) && typeof json === "object" && (json.title || json.slug)
-                    ? json
+        data && !Array.isArray(record.data)
+            ? data.post && typeof data.post === "object"
+                ? data.post
+                : data
+            : record.post && typeof record.post === "object"
+                ? record.post
+                : !Array.isArray(json) && (record.title || record.slug)
+                    ? record
                     : null;
 
-    if (candidate && (candidate.title || candidate.name)) {
-        return candidate;
+    if (candidate && typeof candidate === "object") {
+        const candidateRecord = candidate as Record<string, unknown>;
+        if (candidateRecord.title || candidateRecord.name) {
+            return candidate as ApiBlogPost;
+        }
     }
 
     const list = extractPostList(json);
@@ -260,8 +274,10 @@ export default function BlogDetailsComponent({
 
     useEffect(() => {
         if (!slug) {
-            setIsLoading(false);
-            setError("Article slug is missing.");
+            queueMicrotask(() => {
+                setIsLoading(false);
+                setError("Article slug is missing.");
+            });
             return;
         }
 
