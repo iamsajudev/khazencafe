@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -180,7 +181,9 @@ export default function ProductShowcase() {
               className="showcase-card group relative h-[450px] lg:h-[500px] rounded-3xl overflow-hidden flex flex-col justify-end p-8 md:p-10 bg-white dark:bg-stone-900 border border-stone-200 dark:border-white/10 hover:border-[#ce893b]/60 shadow-sm hover:shadow-lg dark:shadow-none transition-all duration-500"
             >
               <div className="absolute inset-0 w-full h-full overflow-hidden bg-stone-200 dark:bg-gray-900">
-                <img
+                <OptimizedImage
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110 opacity-75 dark:opacity-70 group-hover:opacity-95 dark:group-hover:opacity-90"

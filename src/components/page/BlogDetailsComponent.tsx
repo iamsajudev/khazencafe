@@ -16,6 +16,7 @@ import {
     BookOpen,
 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 interface MediaAsset {
     id?: number | string;
@@ -500,7 +501,11 @@ export default function BlogDetailsComponent({
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-full bg-[#ce893b]/20 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] font-bold overflow-hidden">
                                     {post.author?.avatar ? (
-                                        <img
+                                        <OptimizedImage
+                                            fill={false}
+                                            width={40}
+                                            height={40}
+                                            sizes="40px"
                                             src={post.author.avatar}
                                             alt={post.author.name || "Author"}
                                             className="w-full h-full object-cover"
@@ -576,7 +581,9 @@ export default function BlogDetailsComponent({
 
                         {/* ফিচার ইমেজ */}
                         <div className="relative w-full h-[300px] md:h-[460px] rounded-3xl overflow-hidden mb-10 bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 shadow-xs dark:shadow-none">
-                            <img
+                            <OptimizedImage
+                                fill
+                                sizes="(max-width: 768px) 100vw, 70vw"
                                 src={heroImage}
                                 alt={
                                     (typeof post.featured_image === "object" &&
@@ -613,9 +620,11 @@ export default function BlogDetailsComponent({
                                     {galleryImages.map((img, idx) => (
                                         <div
                                             key={`${img.id ?? idx}-${img.url}`}
-                                            className="h-52 rounded-2xl overflow-hidden bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10"
+                                            className="relative h-52 rounded-2xl overflow-hidden bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10"
                                         >
-                                            <img
+                                            <OptimizedImage
+                                                fill
+                                                sizes="(max-width: 768px) 50vw, 25vw"
                                                 src={img.url || FALLBACK_BLOG_IMAGE}
                                                 alt={img.alt || `${title} ${idx + 1}`}
                                                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
@@ -649,7 +658,11 @@ export default function BlogDetailsComponent({
                         <div className="mt-12 p-6 bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 rounded-2xl flex items-center gap-4 shadow-xs dark:shadow-none transition-colors duration-300">
                             <div className="w-16 h-16 rounded-full bg-[#ce893b]/20 flex items-center justify-center text-[#b87328] dark:text-[#ce893b] font-black text-2xl shrink-0 overflow-hidden">
                                 {post.author?.avatar ? (
-                                    <img
+                                    <OptimizedImage
+                                        fill={false}
+                                        width={64}
+                                        height={64}
+                                        sizes="64px"
                                         src={post.author.avatar}
                                         alt={post.author.name || "Author"}
                                         className="w-full h-full object-cover"
@@ -712,8 +725,10 @@ export default function BlogDetailsComponent({
                                             href={`/blog/${encodeURIComponent(rel.slug)}`}
                                             className="group flex items-start gap-4 pb-5 border-b border-stone-200/80 dark:border-white/5 last:pb-0 last:border-0"
                                         >
-                                            <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[#faf8f5] dark:bg-stone-900 border border-stone-200 dark:border-white/10">
-                                                <img
+                                            <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[#faf8f5] dark:bg-stone-900 border border-stone-200 dark:border-white/10">
+                                                <OptimizedImage
+                                                    fill
+                                                    sizes="80px"
                                                     src={rel.image}
                                                     alt={rel.title}
                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

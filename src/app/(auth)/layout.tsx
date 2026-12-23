@@ -10,7 +10,9 @@ export default function AuthLayout({
         <div className="min-h-screen flex bg-[#0a0a0a]">
             {/* বাম দিক: ইমেজ (ডেস্কটপে) */}
             <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-                <img
+                <Image
+                    fill
+                    sizes="50vw"
                     src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1920&auto=format&fit=crop"
                     alt="Cafe Interior"
                     className="absolute inset-0 w-full h-full object-cover"

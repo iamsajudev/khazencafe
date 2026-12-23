@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Instagram, Facebook, MessageCircle, ArrowRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(useGSAP);
 
@@ -151,7 +152,11 @@ export default function Hero() {
         ref={imageContainerRef}
         className="absolute inset-0 w-full h-full scale-110"
       >
-        <img
+        <OptimizedImage
+          fill
+          sizes="100vw"
+          preload
+          fetchPriority="high"
           key={currentSlide}
           src={active.image}
           alt={`${active.eyebrow} ${active.headingLine1} ${active.headingLine2}`}

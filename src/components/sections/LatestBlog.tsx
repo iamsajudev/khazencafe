@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -368,7 +369,9 @@ export default function LatestBlog() {
               >
                 {/* ইমেজ সেকশন */}
                 <div className="relative h-60 overflow-hidden bg-stone-200 dark:bg-stone-900">
-                  <img
+                  <OptimizedImage
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     src={blog.image}
                     alt={blog.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

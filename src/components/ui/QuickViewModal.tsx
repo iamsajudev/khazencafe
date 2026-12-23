@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { X, Star, ShoppingBag, Heart, Minus, Plus } from "lucide-react";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 
@@ -83,7 +84,8 @@ export default function QuickViewModal() {
                 <div className="grid grid-cols-1 md:grid-cols-2 max-h-[85vh] overflow-y-auto md:overflow-hidden">
                     {/* বাম দিক: ইমেজ */}
                     <div className="relative h-[300px] md:h-full min-h-[400px] overflow-hidden bg-[#faf8f5] dark:bg-[#121212]">
-                        <img
+                        <OptimizedImage
+                            fill
                             src={activeProduct.image}
                             alt={activeProduct.name}
                             className="w-full h-full object-cover"

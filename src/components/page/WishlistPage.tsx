@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Trash2, ShoppingBag, Heart } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import { useWishlistStore } from "@/store/useWishlistStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useCartStore } from "@/store/useCartStore";
 
 function toProductHref(item: { id: number; slug?: string; name: string }): string {
@@ -89,7 +90,9 @@ export default function WishlistPage() {
                                             href={href}
                                             className="block w-full h-full"
                                         >
-                                            <img
+                                            <OptimizedImage
+                                                fill
+                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                                 src={item.image}
                                                 alt={item.name}
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

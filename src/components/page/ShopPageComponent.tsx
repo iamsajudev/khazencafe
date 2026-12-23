@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
@@ -711,7 +712,8 @@ export default function ShopPageComponent() {
                             href={`/product/${item.slug}`}
                             className="block w-full h-full"
                           >
-                            <img
+                            <OptimizedImage
+                              fill
                               src={img}
                               alt={item.name}
                               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

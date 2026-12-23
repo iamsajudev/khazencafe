@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -246,7 +247,9 @@ export default function CategoryProduct() {
                 className={`mosaic-item group relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none transition-colors duration-300 ${cat.span}`}
               >
                 {/* ইমেজ */}
-                <img
+                <OptimizedImage
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   src={cat.image}
                   alt={cat.title}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"

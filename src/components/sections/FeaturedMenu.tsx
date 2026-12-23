@@ -8,6 +8,7 @@ import { Plus, Star, ArrowRight, Heart, Eye } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -264,7 +265,9 @@ export default function FeaturedMenu() {
                 className="menu-card group relative bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/60 shadow-sm hover:shadow-lg dark:shadow-none transition-all duration-500 flex flex-col cursor-pointer"
               >
                 <div className="relative h-60 overflow-hidden bg-stone-200 dark:bg-stone-900">
-                  <img
+                  <OptimizedImage
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

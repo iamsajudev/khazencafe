@@ -17,6 +17,7 @@ import {
     Zap,
 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 
@@ -42,6 +43,7 @@ interface ApiProduct {
     image?: string | null;
     image_url?: string | null;
     images?: (string | { url?: string; image_url?: string })[] | null;
+    gallery?: (string | { url?: string; image_url?: string })[] | null;
     primary_category_id?: number | null;
     category_slug?: string | null;
     category_name?: string | null;
@@ -154,6 +156,15 @@ function extractImages(item: ApiProduct): string[] {
 
     if (Array.isArray(item.images)) {
         for (const img of item.images) {
+            if (typeof img === "string") pushUrl(img);
+            else if (img && typeof img === "object") {
+                pushUrl(img.url || img.image_url);
+            }
+        }
+    }
+
+    if (Array.isArray(item.gallery)) {
+        for (const img of item.gallery) {
             if (typeof img === "string") pushUrl(img);
             else if (img && typeof img === "object") {
                 pushUrl(img.url || img.image_url);
@@ -557,7 +568,9 @@ export default function ProductDetailsComponent({
                     {/* বাম দিক: ইমেজ গ্যালারি */}
                     <div className="flex flex-col gap-4">
                         <div className="relative h-[400px] md:h-[600px] rounded-3xl overflow-hidden bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 shadow-xs dark:shadow-none group">
-                            <img
+                            <OptimizedImage
+                                fill
+                                sizes="(max-width: 768px) 100vw, 50vw"
                                 src={mainImage}
                                 alt={product.name}
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -581,7 +594,9 @@ export default function ProductDetailsComponent({
                                                 : "border-stone-200 dark:border-transparent hover:border-stone-400 dark:hover:border-white/30 opacity-75 hover:opacity-100"
                                             }`}
                                     >
-                                        <img
+                                        <OptimizedImage
+                                            fill
+                                            sizes="(max-width: 768px) 25vw, 12vw"
                                             src={img}
                                             alt={`${product.name} thumbnail ${idx + 1}`}
                                             className="w-full h-full object-cover"
@@ -963,7 +978,9 @@ export default function ProductDetailsComponent({
                                                 href={`/product/${rel.slug || rel.id}`}
                                                 className="block w-full h-full"
                                             >
-                                                <img
+                                                <OptimizedImage
+                                                    fill
+                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                                     src={rel.image}
                                                     alt={rel.name}
                                                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

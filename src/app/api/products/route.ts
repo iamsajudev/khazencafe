@@ -11,6 +11,16 @@ let cachedCategories: { data: CategoryRecord[]; expiresAt: number } | null = nul
 let cachedAllProducts: { payload: JsonRecord; expiresAt: number } | null = null;
 const cachedPageProducts = new Map<string, { payload: JsonRecord; expiresAt: number }>();
 
+function getImageUrl(image: unknown): string | null {
+    if (typeof image === "string") return image.trim() || null;
+    if (typeof image === "object" && image !== null) {
+        const record = image as JsonRecord;
+        const url = record.url ?? record.image_url;
+        return typeof url === "string" ? url.trim() || null : null;
+    }
+    return null;
+}
+
 function extractItems(payload: unknown): ProductRecord[] {
     if (Array.isArray(payload)) return payload;
     if (typeof payload === "object" && payload !== null) {
@@ -70,6 +80,17 @@ function enrichProduct(product: ProductRecord, categories: CategoryRecord[]) {
 
     return {
         ...product,
+        primary_image: getImageUrl(product.primary_image),
+        variants: Array.isArray(product.variants)
+            ? product.variants.map((variant) => {
+                if (typeof variant !== "object" || variant === null) return variant;
+                const variantRecord = variant as JsonRecord;
+                return {
+                    ...variantRecord,
+                    image_url: getImageUrl(variantRecord.image_url),
+                };
+            })
+            : product.variants,
         primary_category_id: catId !== null ? Number(catId) : null,
         category_slug:
             product.category_slug ?? matchedCat?.slug ?? category?.slug ?? null,

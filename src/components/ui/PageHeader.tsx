@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 interface BreadcrumbItem {
     label: string;
@@ -23,7 +24,9 @@ export default function PageHeader({
         <div className="relative w-full bg-[#faf8f5] dark:bg-[#121212] border-b border-stone-200/80 dark:border-white/10 pt-32 pb-24 px-4 md:px-8 overflow-hidden transition-colors duration-300">
             {/* ব্যাকগ্রাউন্ড ইমেজ এবং ওভারলে */}
             <div className="absolute inset-0 z-0">
-                <img
+                <OptimizedImage
+                    fill
+                    sizes="100vw"
                     src={bgImage}
                     alt="Header Background"
                     className="w-full h-full object-cover opacity-20 dark:opacity-30 transition-opacity duration-300"

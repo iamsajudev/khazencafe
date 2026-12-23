@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useOrderStore, Order } from "@/store/useOrderStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 export default function OrderHistoryComponent() {
     const router = useRouter();
@@ -118,7 +119,11 @@ export default function OrderHistoryComponent() {
                                     key={item.id}
                                     className="flex items-center gap-4"
                                 >
-                                    <img
+                                    <OptimizedImage
+                                        fill={false}
+                                        width={64}
+                                        height={64}
+                                        sizes="64px"
                                         src={item.image}
                                         alt={item.name}
                                         className="w-16 h-16 rounded-lg object-cover border border-stone-200 dark:border-white/10"
@@ -242,7 +247,11 @@ export default function OrderHistoryComponent() {
                                             key={item.id}
                                             className="flex gap-4"
                                         >
-                                            <img
+                                            <OptimizedImage
+                                                fill={false}
+                                                width={64}
+                                                height={64}
+                                                sizes="64px"
                                                 src={item.image}
                                                 alt={item.name}
                                                 className="w-16 h-16 rounded-lg object-cover border border-stone-200 dark:border-white/10"

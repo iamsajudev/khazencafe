@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Instagram } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 const INSTA_IMAGES = [
   "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=600&auto=format&fit=crop",
@@ -83,7 +84,9 @@ export default function InstagramFeed() {
               aria-label={`Khazen Cafe Instagram post ${idx + 1}`}
               className="group relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] shrink-0 overflow-hidden bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-white/5"
             >
-              <img
+              <OptimizedImage
+                fill
+                sizes="(max-width: 768px) 200px, 280px"
                 src={img}
                 alt="Instagram"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -104,7 +107,9 @@ export default function InstagramFeed() {
               aria-label={`Khazen Cafe Instagram post ${idx + 1}`}
               className="group relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] shrink-0 overflow-hidden bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-white/5"
             >
-              <img
+              <OptimizedImage
+                fill
+                sizes="(max-width: 768px) 200px, 280px"
                 src={img}
                 alt="Instagram"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

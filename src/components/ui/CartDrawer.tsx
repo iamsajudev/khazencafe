@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { X, Trash2, Plus, Minus, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { useCartStore } from "@/store/useCartStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 export default function CartDrawer() {
   const { isCartOpen, closeCart, cartItems, removeFromCart, updateQuantity } = useCartStore();
@@ -72,7 +73,11 @@ export default function CartDrawer() {
           ) : (
             cartItems.map((item) => (
               <div key={item.id} className="flex gap-4 border border-white/5 bg-[#121212] p-3 rounded-xl">
-                <img
+                <OptimizedImage
+                  fill={false}
+                  width={80}
+                  height={80}
+                  sizes="80px"
                   src={item.image}
                   alt={item.name}
                   className="w-20 h-20 object-cover rounded-lg border border-white/10"

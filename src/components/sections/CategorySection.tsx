@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -350,7 +351,9 @@ export default function CategorySection() {
                 >
                   {/* ইমেজ কন্টেইনার */}
                   <div className="absolute inset-0 bg-stone-200 dark:bg-gray-900">
-                    <img
+                    <OptimizedImage
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       src={category.image}
                       alt={category.title}
                       draggable={false}

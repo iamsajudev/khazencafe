@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
     ArrowUpRight,
     Play,
@@ -162,7 +163,9 @@ export default function CallToAction() {
 
                         <div className="relative w-[290px] h-[370px] sm:w-[320px] sm:h-[410px] rounded-[36px] p-2 bg-gradient-to-b from-stone-900/15 via-stone-900/5 to-transparent dark:from-white/20 dark:via-white/5 dark:to-transparent backdrop-blur-md shadow-2xl">
                             <div className="relative w-full h-full rounded-[28px] overflow-hidden border border-stone-200/80 dark:border-white/10">
-                                <img
+                                <OptimizedImage
+                                    fill
+                                    sizes="320px"
                                     src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=900&auto=format&fit=crop"
                                     alt="Artisan latte art pour"
                                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"

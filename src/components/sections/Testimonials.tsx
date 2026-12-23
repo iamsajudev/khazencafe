@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -157,7 +158,11 @@ export default function Testimonials() {
 
             {/* কাস্টমার ইনফো */}
             <div className="flex flex-col items-center">
-              <img
+              <OptimizedImage
+                fill={false}
+                width={64}
+                height={64}
+                sizes="64px"
                 src={current.image}
                 alt={current.name}
                 className="w-16 h-16 rounded-full object-cover border-2 border-[#ce893b]/50 dark:border-[#ce893b]/30 mb-4"

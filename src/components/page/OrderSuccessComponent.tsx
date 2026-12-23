@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { CheckCircle2, Package, MapPin, CreditCard, ArrowRight, Home, ShoppingBag, Truck } from "lucide-react";
 import { useOrderStore } from "@/store/useOrderStore";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 export default function OrderSuccessComponent() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -80,7 +81,15 @@ export default function OrderSuccessComponent() {
                                 <div className="space-y-3">
                                     {latestOrder.items.map((item) => (
                                         <div key={item.id} className="flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/5">
-                                            <img src={item.image} alt={item.name} className="w-14 h-14 rounded-lg object-cover" />
+                                            <OptimizedImage
+                                                fill={false}
+                                                width={56}
+                                                height={56}
+                                                sizes="56px"
+                                                src={item.image}
+                                                alt={item.name}
+                                                className="w-14 h-14 rounded-lg object-cover"
+                                            />
                                             <div className="flex-1">
                                                 <p className="text-white font-bold text-sm">{item.name}</p>
                                                 <p className="text-stone-500 text-xs">Qty: {item.quantity}</p>

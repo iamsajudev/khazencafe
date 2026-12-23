@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
     Calendar,
     Clock,
@@ -74,7 +75,9 @@ export default function Reservation() {
         >
             {/* ফুল-স্ক্রিন ব্যাকগ্রাউন্ড ইমেজ */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
-                <img
+                <OptimizedImage
+                    fill
+                    sizes="100vw"
                     src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1920&auto=format&fit=crop"
                     alt="Cafe Interior"
                     className="reservation-bg absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-40 transition-opacity duration-300"

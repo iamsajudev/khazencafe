@@ -18,6 +18,7 @@ import {
     MapPin,
 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -225,7 +226,11 @@ export default function AboutPageComponent() {
 
                     {/* ইমেজ */}
                     <div className="relative h-[400px] md:h-[600px] rounded-3xl overflow-hidden bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 shadow-lg dark:shadow-none">
-                        <img
+                        <OptimizedImage
+                            fill={false}
+                            width={1200}
+                            height={900}
+                            sizes="(max-width: 768px) 100vw, 50vw"
                             src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1000&auto=format&fit=crop"
                             alt="Barista at work"
                             className="about-hero-img absolute inset-0 w-full h-[120%] object-cover -top-[10%]"
@@ -284,7 +289,9 @@ export default function AboutPageComponent() {
                                 >
                                     {/* ইমেজ */}
                                     <div className="value-img w-full lg:w-1/2 relative h-[300px] md:h-[450px] rounded-3xl overflow-hidden group bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 shadow-sm dark:shadow-none">
-                                        <img
+                                        <OptimizedImage
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 50vw"
                                             src={value.image}
                                             alt={value.title}
                                             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"

@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, Heart, Eye, Plus } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useQuickViewStore } from "@/store/useQuickViewStore";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -279,7 +280,9 @@ export default function PremiumCollection() {
                 className="premium-card group relative h-[400px] rounded-3xl overflow-hidden flex flex-col justify-end p-6 bg-white dark:bg-[#0a0a0a] border border-stone-200 dark:border-white/10 shadow-sm dark:shadow-none transition-colors duration-300"
               >
                 {/* ইমেজ */}
-                <img
+                <OptimizedImage
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   src={item.image}
                   alt={item.title}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"

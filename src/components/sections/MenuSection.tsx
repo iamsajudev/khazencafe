@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Star } from "lucide-react";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -393,8 +394,10 @@ export default function MenuSection() {
                             className="menu-item group flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/5 hover:border-[#ce893b]/50 transition-all duration-300 shadow-xs hover:shadow-[0_10px_40px_rgba(206,137,59,0.12)]"
                         >
                             {/* ছোট গোলাকার ইমেজ */}
-                            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-2 border-stone-200 dark:border-white/10 group-hover:border-[#ce893b] transition-colors duration-300 bg-stone-100 dark:bg-stone-900">
-                                <img
+                            <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-2 border-stone-200 dark:border-white/10 group-hover:border-[#ce893b] transition-colors duration-300 bg-stone-100 dark:bg-stone-900">
+                                <OptimizedImage
+                                    fill
+                                    sizes="96px"
                                     src={item.image}
                                     alt={item.name}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

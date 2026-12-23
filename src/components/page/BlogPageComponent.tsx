@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight, Search } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 interface MediaAsset {
     id?: number | string;
@@ -360,7 +361,9 @@ export default function BlogPageComponent() {
                                 className="group flex flex-col bg-white dark:bg-[#121212] border border-stone-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-[#ce893b]/60 shadow-xs hover:shadow-lg dark:shadow-none transition-all duration-500"
                             >
                                 <div className="relative h-60 overflow-hidden bg-[#faf8f5] dark:bg-stone-900">
-                                    <img
+                                    <OptimizedImage
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                         src={post.image}
                                         alt={post.title}
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
